@@ -10,7 +10,7 @@ SQL Workbench/J is a free tool that can be downloaded from [here](http://www.sql
   1. For **Library**, enter the path to the H2 Java library.
 
 <p align='center'>
-<img src='../../wiki/img/sql_configure_driver.png' />
+<img src='img/sql_configure_driver.png' />
 </p>
 
 **Viewing H2 SQL databases:**
@@ -22,17 +22,17 @@ SQL Workbench/J is a free tool that can be downloaded from [here](http://www.sql
   1. Click **OK** to connect to the H2 SQL database.
 
 <p align='center'>
-<img src='../../wiki/img/sql_connect_database.png' />
+<img src='img/sql_connect_database.png' />
 </p>
 
 The **Database Explorer** tab can now be used to view/browse the data:
 
 <p align='center'>
-<img src='../../wiki/img/sql_browsing_table.png' />
+<img src='img/sql_browsing_table.png' />
 </p>
 
 The **Statement** tab can be used to execute SQL statements in the database:
 
 <p align='center'>
-<img src='../../wiki/img/sql_search_data.png' />
+<img src='img/sql_search_data.png' />
 </p>
