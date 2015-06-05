@@ -126,4 +126,4 @@ Imported /tmp/galileo_parents.dot to var3
 ---
 
 
-  * [An illustration of the use of the query command.](QueryExample.md)
+  * [An illustration of the use of the query command.](QueryExample)
