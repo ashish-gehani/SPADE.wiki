@@ -1,6 +1,4 @@
-<a href='Hidden comment: 
 * [Architecture Overview of architecture]
-'></a>
 
   * [Setting up SPADE](Installation.md)
     * [Requirements](Prerequisites.md)
