@@ -6,6 +6,6 @@ Neoclipse allows users to connect to and visualize Neo4j graph databases. To beg
   1. In the **Connections** window, create a new connection by clicking on the **New Connection** toolbar button.
   1. Enter the desired name for the database.
   1. For **URI**, enter the path to the Neo4j database on your disk.
-  1. Click **OK** to save the connection settings.<p align='center'><img src='http://data-provenance.googlecode.com/svn/wiki/img/neoclipse_create_connection.png' /></p>
+  1. Click **OK** to save the connection settings.<p align='center'><img src='img/neoclipse_create_connection.png' /></p>
   1. In the **Connections** window, select the newly-created connection.
-  1. In the **Database graph** window, click on the **Start/Connect database** toolbar button. The Neo4j graph database will now appear in this window.<p align='center'><img src='http://data-provenance.googlecode.com/svn/wiki/img/neoclipse_browse_database.png' /></p>
+  1. In the **Database graph** window, click on the **Start/Connect database** toolbar button. The Neo4j graph database will now appear in this window.<p align='center'><img src='img/neoclipse_browse_database.png' /></p>

@@ -6,7 +6,6 @@ To start the SPADE server, use the following command (in the `SPADE/bin` directo
 spade-start.sh
 ```
 
-<a href='Hidden comment: 
 This will start the SPADE server as a background process. Note that the server allows multiple startup options. To start as a foreground process, use the following:
 
 ```
@@ -30,7 +29,6 @@ To see whether SPADE is currently running or not, use the following command:
 ```
 spade-server status
 ```
-'></a>
 
 ---
 

@@ -45,7 +45,7 @@ echo type:WasControlledBy from:2 to:user >> /tmp/spade_pipe
 If the `Graphviz` storage had been added, the resulting graph would be:
 
 <p align='center'>
-<img src='http://data-provenance.googlecode.com/svn/wiki/img/QueryData.gif' />
+<img src='img/QueryData.gif' />
 </p>
 
 Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449/) convention of using octagons for **Agent** vertices, rectangles for **Process** vertices, and ellipses for **Artifact** vertices is followed. In addition, the graph elements are colored with the following semantics:
@@ -68,6 +68,7 @@ Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449
 
 The graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved with:
 
+
 ```
 -> graph1 = getLineage(1, 10, ancestors)
 Time taken for query: 389 ms
@@ -78,7 +79,7 @@ Exported graph1 to /tmp/ancestors.dot
 The file `/tmp/ancestors.dot` is in [Graphviz](http://www.graphviz.org) format. When rendered it looks like this:
 
 <p align='center'>
-<img src='http://data-provenance.googlecode.com/svn/wiki/img/QueryExampleAncestors.gif' />
+<img src='img/QueryExampleAncestors.gif' />
 </p>
 
 
@@ -97,5 +98,5 @@ Exported graph2 to /tmp/descendants.dot
 When rendered, it looks like this:
 
 <p align='center'>
-<img src='http://data-provenance.googlecode.com/svn/wiki/img/QueryExampleDescendants.gif' />
+<img src='img/QueryExampleDescendants.gif' />
 </p>

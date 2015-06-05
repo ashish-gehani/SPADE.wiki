@@ -25,8 +25,8 @@ To send provenance metadata to the SPADE server through the `DSL` reporter, each
 
 To send a vertex, write a line of the below form to the pipe:
 
-| **`type:<Agent|Process|Artifact>  id:<unique identifier>  <key>:<value>  ... <key>:<value>`** |
-|:----------------------------------------------------------------------------------------------|
+**`type:<Agent|Process|Artifact>  id:<unique identifier>  <key>:<value>  ... <key>:<value>`**
+
 
 Depending on whether the value associated with the key `type` is `Agent`, `Process`, or `Artifact`, a corresponding Open Provenance Model vertex will be created. The `unique identifier` is used to disambiguate a vertex so that it can be referred to as the endpoint of an edge. Each `<key>:<value` pair (of which there can be an arbitrary number) is turned into an annotation on the vertex.
 
@@ -56,8 +56,7 @@ echo type:Process id:2 filename:index.html owner:user >> /tmp/spade_pipe
 
 To send an edge, write a line of the below form to the pipe:
 
-| **`type:<Used|WasGeneratedBy|WasTriggeredBy|WasDerivedFrom|WasControlledBy>  from:<unique identifier>  to:<unique identifier>  <key>:<value>  ... <key>:<value>`** |
-|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+**`type:<Used|WasGeneratedBy|WasTriggeredBy|WasDerivedFrom|WasControlledBy>  from:<unique identifier>  to:<unique identifier>  <key>:<value>  ... <key>:<value>`**
 
 The `unique identifier` value associated with the `from` key determines which vertex is the source of the edge, while the `unique identifier` value associated with the `to` key determines which vertex is the destination of the edge.
 
