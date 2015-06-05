@@ -1,1 +1,28 @@
-Welcome to the SPADE wiki!
+* [Setting up SPADE](Installation)
+  * [Requirements](Prerequisites)
+  * [Downloading and compiling](Compiling)
+  * [Starting and controlling SPADE](ControlClient)
+* [Storing provenance](Storage)
+  * [Storing provenance in a graph database](Neo4j)
+  * [Storing provenance in a relational database](SQL)
+  * [Creating Graphviz output](Graphviz)
+* [Collecting provenance](Reporting)
+  * Collecting provenance across the operating system
+    * [On Mac OS X](OpenBSM)
+    * [On Linux](LinuxAudit)
+    * [On Android](Android)
+  * Limiting collection to a part of the filesystem
+    * [On Mac OS X](MacFUSE)
+    * [On Linux](LinuxFUSE)
+  * [Collecting provenance from an external application](Pipe)
+  * [Adding provenance instrumentation during compilation](LLVM)
+  * [Using SPADE's provenance reporting API](ReporterAPI)
+  * Filtering provenance
+    * [Available filters](Filters)
+    * [Using filters](UsingFilters)
+* [Viewing provenance](DBTools)
+  * [Viewing provenance in a relational database](SQLWorkbench)
+  * [Viewing provenance in a graph database](Neoclipse)
+* [Querying SPADE](QueryClient)
+  * [Example illustrating provenance querying](QueryExample)
+
