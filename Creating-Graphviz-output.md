@@ -1,5 +1,3 @@
-# _Creating Graphviz output_ #
-
 SPADE includes support for the sever to send all the provenance metadata to a single file in [Graphviz](http://www.graphviz.org) _dot_ format.
 
 In order to do this, add the Graphviz storage before sending the relevant provenance metadata to the server:
