@@ -8,9 +8,9 @@
   * [Creating Graphviz output](Creating Graphviz output)
 * [Collecting provenance](Collecting provenance)
   * Collecting provenance across the operating system
-    * [On Mac OS X](OpenBSM)
-    * [On Linux](LinuxAudit)
-    * [On Android](Android)
+    * [On Mac OS X](Collecting system wide provenance on Mac OS X)
+    * [On Linux](Collecting system wide provenance on Linux)
+    * [On Android](SPADE for Android)
   * Limiting collection to a part of the filesystem
     * [On Mac OS X](MacFUSE)
     * [On Linux](LinuxFUSE)
