@@ -1,4 +1,4 @@
-To create a reporter that sends information programmatically to the SPADE server, create a class in the `spade.reporter.*` package that extends the [spade.core.AbstractReporter](../../src/spade/core/AbstractReporter.java) class. For example, to activate a class named `myReporter`, use:
+To create a reporter that sends information programmatically to the SPADE server, create a class in the `spade.reporter.*` package that extends the [spade.core.AbstractReporter](../../SPADE/blob/master/src/spade/core/AbstractReporter.java) class. For example, to activate a class named `myReporter`, use:
 
 ```
 -> add reporter myReporter arguments
