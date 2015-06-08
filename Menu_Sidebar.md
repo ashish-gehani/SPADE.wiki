@@ -1,6 +1,6 @@
 * [Setting up SPADE](Setting\ up\ SPADE)
   * [Requirements](Requirements)
-  * [Downloading and compiling](Compiling)
+  * [Downloading and compiling](Downloading\ and\ compiling)
   * [Starting and controlling SPADE](ControlClient)
 * [Storing provenance](Storage)
   * [Storing provenance in a graph database](Neo4j)
