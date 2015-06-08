@@ -2,7 +2,7 @@
   * [Requirements](Requirements)
   * [Downloading and compiling](Downloading\ and\ compiling)
   * [Starting and controlling SPADE](Starting\ and\ controlling\ SPADE)
-* [Storing provenance](Storage)
+* [Storing provenance](Storing\ provenance)
   * [Storing provenance in a graph database](Neo4j)
   * [Storing provenance in a relational database](SQL)
   * [Creating Graphviz output](Graphviz)
