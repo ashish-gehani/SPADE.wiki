@@ -68,7 +68,7 @@ gzip -dc < script.tar.gz | mysql -u {user} -p {password}
 
 ### Viewing the H2 SQL database ###
 
-To browse the H2 SQL database without importing the SQL script into an existing database, follow the instructions [here](DBTools.md).
+To browse the H2 SQL database without importing the SQL script into an existing database, follow the instructions [here](Storing\ provenance).
 
 ### Generating the provenance traces ###
 
