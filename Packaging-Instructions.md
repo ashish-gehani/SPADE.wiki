@@ -1,5 +1,3 @@
-## Packaging Instructions ##
-
 Below are instructions for creating SPADE packages for deployment on Mac or Linux:
 
 ### Mac OS X ###
