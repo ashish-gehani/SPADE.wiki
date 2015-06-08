@@ -1,5 +1,3 @@
-# _Querying SPADE_ #
-
 SPADE supports three classes of queries. These are invoked using the SPADE query client which is started with the following command:
 
 ```
