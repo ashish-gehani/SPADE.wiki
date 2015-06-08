@@ -1,5 +1,3 @@
-# _Starting and controlling SPADE_ #
-
 To start the SPADE server, use the following command (in the `SPADE/bin` directory):
 
 ```
