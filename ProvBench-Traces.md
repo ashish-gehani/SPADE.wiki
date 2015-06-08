@@ -1,5 +1,3 @@
-# ProvBench Traces #
-
 Below are provenance traces collected from three applications (Apache, BLAST, PostMark), each run on three operating systems (Linux, Mac OS X, and Windows). Each trace was collected using **SPADE** with a Linux / Mac OS X / Windows reporter and H2 SQL storage.
 
 For more information about the workloads, please see:
