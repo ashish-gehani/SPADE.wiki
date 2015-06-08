@@ -16,44 +16,44 @@ The provenance traces are provided in compressed SQL script format. This can be 
 <tr>
 <th align='left'>Apache</th>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Linux/Apache/script.tar.gz'>SQL script</a>,<br>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Linux/Apache/linux_apache_h2.tar.gz'>H2 database</a>
+<a href='Linux/Apache/script.tar.gz'>SQL script</a>,<br>
+<a href='Linux/Apache/linux_apache_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Mac/Apache/script.tar.gz'>SQL script</a>,<br>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Mac/Apache/mac_apache_h2.tar.gz'>H2 database</a>
+<a href='Mac/Apache/script.tar.gz'>SQL script</a>,<br>
+<a href='Mac/Apache/mac_apache_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Windows/Apache/script.tar.gz'>SQL script</a>,<br>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Windows/Apache/windows_apache_h2.tar.gz'>H2 database</a>
+<a href='Windows/Apache/script.tar.gz'>SQL script</a>,<br>
+<a href='Windows/Apache/windows_apache_h2.tar.gz'>H2 database</a>
 </td>
 </tr>
 <tr>
 <th align='left'>BLAST</th>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Linux/Blast/script.tar.gz'>SQL script</a>,<br>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Linux/Blast/linux_blast_h2.tar.gz'>H2 database</a>
+<a href='Linux/Blast/script.tar.gz'>SQL script</a>,<br>
+<a href='Linux/Blast/linux_blast_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Mac/Blast/script.tar.gz'>SQL script</a>,<br>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Mac/Blast/mac_blast_h2.tar.gz'>H2 database</a>
+<a href='Mac/Blast/script.tar.gz'>SQL script</a>,<br>
+<a href='Mac/Blast/mac_blast_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Windows/Blast/script.tar.gz'>SQL script</a>,<br>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Windows/Blast/windows_blast_h2.tar.gz'>H2 database</a>
+<a href='Windows/Blast/script.tar.gz'>SQL script</a>,<br>
+<a href='Windows/Blast/windows_blast_h2.tar.gz'>H2 database</a>
 </td>
 </tr>
 <tr>
 <th align='left'>PostMark</th>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Linux/Postmark/script.tar.gz'>SQL script</a>, <a href='http://data-provenance.googlecode.com/svn/wiki/traces/Linux/Postmark/linux_postmark_h2.tar.gz'>H2 database</a>
+<a href='Linux/Postmark/script.tar.gz'>SQL script</a>, <a href='Linux/Postmark/linux_postmark_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Mac/Postmark/script.tar.gz'>SQL script</a>, <a href='http://data-provenance.googlecode.com/svn/wiki/traces/Mac/Postmark/mac_postmark_h2.tar.gz'>H2 database</a>
+<a href='Mac/Postmark/script.tar.gz'>SQL script</a>, <a href='Mac/Postmark/mac_postmark_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Windows/Postmark/script.tar.gz'>SQL script</a>,<br>
-<a href='http://data-provenance.googlecode.com/svn/wiki/traces/Windows/Postmark/windows_postmark_h2.tar.gz'>H2 database</a>
+<a href='Windows/Postmark/script.tar.gz'>SQL script</a>,<br>
+<a href='Windows/Postmark/windows_postmark_h2.tar.gz'>H2 database</a>
 </td>
 </tr>
 </table>
