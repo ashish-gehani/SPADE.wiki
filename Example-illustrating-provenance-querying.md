@@ -49,7 +49,16 @@ If the `Graphviz` storage had been added, the resulting graph would be:
 Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449/) convention of using octagons for **Agent** vertices, rectangles for **Process** vertices, and ellipses for **Artifact** vertices is followed. In addition, the graph elements are colored with the following semantics:
 
 
-
+<table><thead><th> <b>Color</b> </th><th> <b>OPM</b> meaning </th></thead><tbody>
+<tr><td> pink         </td><td> Agent              </td></tr>
+<tr><td> light blue   </td><td> Process            </td></tr>
+<tr><td> yellow       </td><td> Artifact           </td></tr>
+<tr><td> purple       </td><td> WasControlledBy    </td></tr>
+<tr><td> green        </td><td> Used               </td></tr>
+<tr><td> red          </td><td> WasGeneratedBy     </td></tr>
+<tr><td> dark blue    </td><td> WasTriggeredBy     </td></tr>
+<tr><td> orange       </td><td> WasDerivedFrom     </td></tr>
+</tbody></table>
 
 ---
 
