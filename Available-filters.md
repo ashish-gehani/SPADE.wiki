@@ -1,5 +1,7 @@
+<!--
 # _Filtering provenance_ #
 
+-->
 We provide a set of filters to manipulate provenance metadata before it is committed to storage. They are described below:
 
 
