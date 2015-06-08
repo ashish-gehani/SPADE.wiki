@@ -1,4 +1,3 @@
-# SPADE with LogicBlox as storage #
 This page will guide you on how to setup LogicBlox as a storage for SPADE.
 
 ## Requirements ##
