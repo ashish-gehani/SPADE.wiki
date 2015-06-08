@@ -1,5 +1,3 @@
-# _Example illustrating provenance querying_ #
-
 The example below illustrates the use of the query client.
 
 
