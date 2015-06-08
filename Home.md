@@ -25,8 +25,6 @@
   * [Viewing provenance in a graph database (Neoclipse)](Viewing provenance in a graph database)
 * [Querying SPADE (QueryClient)](Querying SPADE)
   * [Example illustrating provenance querying](Example illustrating provenance querying)
-
-
 * Miscellaneous
   * [Overview of SPADE's architecture](Overview of SPADE's architecture)
   * [Android Audit](Android Audit)
