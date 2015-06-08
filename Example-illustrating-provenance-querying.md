@@ -64,19 +64,7 @@ Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449
 ---
 
 
-The graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved with:
-```
--> graph1 = getLineage(1, 10, ancestors)
-Time taken for query: 389 ms
--> export graph1 /tmp/ancestors.dot
-Exported graph1 to /tmp/ancestors.dot
-```
-The file `/tmp/ancestors.dot` is in [Graphviz](http://www.graphviz.org) format. When rendered it looks like this:
-
-<p align='center'>
-<img src='img/QueryExampleAncestors.gif' />
-</p>
-
+Hello
 
 ---
 
