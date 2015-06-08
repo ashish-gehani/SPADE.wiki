@@ -4,7 +4,7 @@ Below are instructions for creating SPADE packages for deployment on Mac or Linu
 
 ### Mac OS X ###
 
-For packaging on Mac OS X, it is assumed that you have MacPorts installed on your system. MacPorts can be found at http://www.macports.org/. The MacPorts guide's section on [Local Portfile Repositories](http://guide.macports.org/#development.local-repositories) describes the steps to set up a local portfile. For this purpose, you can download [SPADE's portfile](../../conf/Portfile). Once the local port is added to the PortIndex as per the instructions in the guide, it becomes available for installing and packaging:
+For packaging on Mac OS X, it is assumed that you have MacPorts installed on your system. MacPorts can be found at http://www.macports.org/. The MacPorts guide's section on [Local Portfile Repositories](http://guide.macports.org/#development.local-repositories) describes the steps to set up a local portfile. For this purpose, you can download [SPADE's portfile](../../SPADE/conf/Portfile). Once the local port is added to the PortIndex as per the instructions in the guide, it becomes available for installing and packaging:
 
 ```
 sudo port install spade
