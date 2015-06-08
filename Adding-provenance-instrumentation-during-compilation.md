@@ -1,5 +1,3 @@
-# _Adding provenance instrumentation during compilation_ #
-
 Provenance instrumentation (at function call level) can be added automatically to a target application during its compilation using our LLVM-based tools. The LLVM framework [http://llvm.org](LLVM.md) allows compile-time optimization of any program written in a range of source languages, including C, C++, and Java. Using the LLVM toolchain, a program can be converted into an intermediate representation, referred to as _bitcode_. The LLVM optimizer is then used to transform the bitcode, to track the provenance of function calls in the program. Finally, the bitcode is converted into native code and linked to create an executable for the target hardware architecture.
 
 **NOTE:** This tool is very limited. Each file of a program must be instrumented separately. Values of function call arguments are only reported for primitive types.
