@@ -12,8 +12,8 @@
     * [On Linux](Collecting system wide provenance on Linux)
     * [On Android](SPADE for Android)
   * Limiting collection to a part of the filesystem
-    * [On Mac OS X](MacFUSE)
-    * [On Linux](LinuxFUSE)
+    * [On Mac OS X](Limiting filesystem provenance collection on Mac OS X)
+    * [On Linux](Limiting filesystem provenance collection on Linux)
   * [Collecting provenance from an external application](Pipe)
   * [Adding provenance instrumentation during compilation](LLVM)
   * [Using SPADE's provenance reporting API](ReporterAPI)
