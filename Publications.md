@@ -38,7 +38,7 @@ Below papers did not use SPADEv2.
 
   * Ashish Gehani and Ulf Lindqvist, **Bonsai: Balanced Lineage Authentication**, _23rd Annual Computer Security Applications Conference (ACSAC), IEEE Computer Society_, 2007. [[PDF](http://www.csl.sri.com/users/gehani/papers/ACSAC-2007.Bonsai.pdf)]
 
-* Ashish Gehani and Ulf Lindqvist, *VEIL: A System for Certifying Video Provenance*, _9th IEEE International Symposium on Multimedia (ISM)_, 2007. [[PDF](http://www.csl.sri.com/users/gehani/papers/ISM-2007.VEIL.pdf)]
+* Ashish Gehani and Ulf Lindqvist, **VEIL: A System for Certifying Video Provenance**, _9th IEEE International Symposium on Multimedia (ISM)_, 2007. [[PDF](http://www.csl.sri.com/users/gehani/papers/ISM-2007.VEIL.pdf)]
 
 ---
 
