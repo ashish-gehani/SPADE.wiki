@@ -18,8 +18,8 @@
   * [Adding provenance instrumentation during compilation](Adding provenance instrumentation during compilation)
   * [Using SPADE's provenance reporting API](Using SPADE's provenance reporting API)
   * Filtering provenance
-    * [Available filters](Filters)
-    * [Using filters](UsingFilters)
+    * [Available filters](Available filters)
+    * [Using filters](Using filters)
 * [Viewing provenance](DBTools)
   * [Viewing provenance in a relational database](SQLWorkbench)
   * [Viewing provenance in a graph database](Neoclipse)
