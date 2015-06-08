@@ -16,44 +16,44 @@ The provenance traces are provided in compressed SQL script format. This can be 
 <tr>
 <th align='left'>Apache</th>
 <td align='center'>
-<a href='Linux/Apache/script.tar.gz'>SQL script</a>,<br>
-<a href='Linux/Apache/linux_apache_h2.tar.gz'>H2 database</a>
+<a href='traces/Linux/Apache/script.tar.gz'>SQL script</a>,<br>
+<a href='traces/Linux/Apache/linux_apache_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='Mac/Apache/script.tar.gz'>SQL script</a>,<br>
-<a href='Mac/Apache/mac_apache_h2.tar.gz'>H2 database</a>
+<a href='traces/Mac/Apache/script.tar.gz'>SQL script</a>,<br>
+<a href='traces/Mac/Apache/mac_apache_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='Windows/Apache/script.tar.gz'>SQL script</a>,<br>
-<a href='Windows/Apache/windows_apache_h2.tar.gz'>H2 database</a>
+<a href='traces/Windows/Apache/script.tar.gz'>SQL script</a>,<br>
+<a href='traces/Windows/Apache/windows_apache_h2.tar.gz'>H2 database</a>
 </td>
 </tr>
 <tr>
 <th align='left'>BLAST</th>
 <td align='center'>
-<a href='Linux/Blast/script.tar.gz'>SQL script</a>,<br>
-<a href='Linux/Blast/linux_blast_h2.tar.gz'>H2 database</a>
+<a href='traces/Linux/Blast/script.tar.gz'>SQL script</a>,<br>
+<a href='traces/Linux/Blast/linux_blast_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='Mac/Blast/script.tar.gz'>SQL script</a>,<br>
-<a href='Mac/Blast/mac_blast_h2.tar.gz'>H2 database</a>
+<a href='traces/Mac/Blast/script.tar.gz'>SQL script</a>,<br>
+<a href='traces/Mac/Blast/mac_blast_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='Windows/Blast/script.tar.gz'>SQL script</a>,<br>
-<a href='Windows/Blast/windows_blast_h2.tar.gz'>H2 database</a>
+<a href='traces/Windows/Blast/script.tar.gz'>SQL script</a>,<br>
+<a href='traces/Windows/Blast/windows_blast_h2.tar.gz'>H2 database</a>
 </td>
 </tr>
 <tr>
 <th align='left'>PostMark</th>
 <td align='center'>
-<a href='Linux/Postmark/script.tar.gz'>SQL script</a>, <a href='Linux/Postmark/linux_postmark_h2.tar.gz'>H2 database</a>
+<a href='traces/Linux/Postmark/script.tar.gz'>SQL script</a>, <a href='traces/Linux/Postmark/linux_postmark_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='Mac/Postmark/script.tar.gz'>SQL script</a>, <a href='Mac/Postmark/mac_postmark_h2.tar.gz'>H2 database</a>
+<a href='traces/Mac/Postmark/script.tar.gz'>SQL script</a>, <a href='traces/Mac/Postmark/mac_postmark_h2.tar.gz'>H2 database</a>
 </td>
 <td align='center'>
-<a href='Windows/Postmark/script.tar.gz'>SQL script</a>,<br>
-<a href='Windows/Postmark/windows_postmark_h2.tar.gz'>H2 database</a>
+<a href='traces/Windows/Postmark/script.tar.gz'>SQL script</a>,<br>
+<a href='traces/Windows/Postmark/windows_postmark_h2.tar.gz'>H2 database</a>
 </td>
 </tr>
 </table>
