@@ -1,5 +1,5 @@
-* [Setting up SPADE](Installation)
-  * [Requirements](Prerequisites)
+* [Setting up SPADE](Setting\ up\ SPADE)
+  * [Requirements](Requirements)
   * [Downloading and compiling](Compiling)
   * [Starting and controlling SPADE](ControlClient)
 * [Storing provenance](Storage)
