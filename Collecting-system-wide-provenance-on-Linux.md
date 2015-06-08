@@ -1,5 +1,3 @@
-# _Collecting system-wide provenance on Linux_ #
-
 The Audit reporter is built automatically when the `make` command is issued.
 
 Before this reporter can be used, the following commands must be executed. These commands only need to be executed once after SPADE is compiled.
