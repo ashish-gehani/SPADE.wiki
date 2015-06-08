@@ -20,9 +20,9 @@
   * Filtering provenance
     * [Available filters](Available filters)
     * [Using filters](Using filters)
-* [Viewing provenance](DBTools)
-  * [Viewing provenance in a relational database](SQLWorkbench)
-  * [Viewing provenance in a graph database](Neoclipse)
-* [Querying SPADE](QueryClient)
-  * [Example illustrating provenance querying](QueryExample)
+* [Viewing provenance](Viewing provenance)
+  * [Viewing provenance in a relational database](Viewing provenance in a relational database)
+  * [Viewing provenance in a graph database](Viewing provenance in a graph database)
+* [Querying SPADE](Querying SPADE)
+  * [Example illustrating provenance querying](Example illustrating provenance querying)
 
