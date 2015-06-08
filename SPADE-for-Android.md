@@ -1,5 +1,3 @@
-# SPADE for Android #
-
 This page will guide you through setting up SPADE for use with Android.
 
 ## Requirements ##
