@@ -26,7 +26,6 @@
 * [Querying SPADE (QueryClient)](Querying SPADE)
   * [Example illustrating provenance querying](Example illustrating provenance querying)
 * Miscellaneous
-  * [Overview of SPADE's architecture](Overview of SPADE's architecture)
   * [Android Audit](Android Audit)
   * [SPADE with LogicBlox as storage](SPADE with LogicBlox as storage)
   * [Packaging Instructions](Packaging Instructions)
