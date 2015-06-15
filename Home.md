@@ -27,7 +27,6 @@
   * [Example illustrating provenance querying](Example illustrating provenance querying)
 * Miscellaneous
   * [Android Audit](Android Audit)
-  * [SPADE with LogicBlox as storage](SPADE with LogicBlox as storage)
   * [Packaging Instructions](Packaging Instructions)
   * [ProvBench Traces](ProvBench Traces)
   * [Publications](Publications)
