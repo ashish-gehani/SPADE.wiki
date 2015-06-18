@@ -12,3 +12,4 @@
 | <img src="photos/Rajharhia.jpg" width="140px"/> | <a href="https://cs.stanford.edu/people/adityar/">Aditya Rajgarhia</a> | Student, Stanford University<br />(was Student Associate, SRI)
 | <img src="photos/Tariq.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/dawoodtariq">Dawood Tariq</a> | Software Engineer, Microsoft<br />(was International Fellow, SRI)
 | <img src="photos/Zhang.jpg" width="140px"/>     | <a href="http://csc.lsu.edu/~zhang/">Jian Zhang</a> | Assistant Professor, Louisiana State University
+| TODO     | <a href="http://www.csl.sri.com/people/mason">ian.alistair.mason</a> | Senior Computer Scientist, SRI
