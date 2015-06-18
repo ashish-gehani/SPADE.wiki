@@ -12,7 +12,7 @@
 | <img src="photos/Rajharhia.jpg" width="140px"/> | <a href="https://cs.stanford.edu/people/adityar/">Aditya Rajgarhia</a> | Student, Stanford University<br />(was Student Associate, SRI)
 | <img src="photos/Tariq.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/dawoodtariq">Dawood Tariq</a> | Software Engineer, Microsoft<br />(was International Fellow, SRI)
 | <img src="photos/Zhang.jpg" width="140px"/>     | <a href="http://csc.lsu.edu/~zhang/">Jian Zhang</a> | Assistant Professor, Louisiana State University
-| TODO     | <a href="http://www.csl.sri.com/people/mason">ian.alistair.mason</a> | Senior Computer Scientist, SRI
+| TODO     | <a href="http://www.csl.sri.com/people/mason">Ian Alistair Mason</a> | Senior Computer Scientist, SRI
 | TODO     | <a href="#">Muhammad Zaman</a> | Student, Lahore University of Management Sciences<br />(was Visiting Fellow, SRI)
 | TODO     | <a href="http://www.csl.sri.com/people/hasanat/">Hasanat Kazmi</a> | International Fellow, SRI
 | TODO     | <a href="https://www.linkedin.com/in/mstamat">Manolis Stamatogiannakis</a> | International Fellow, SRI
