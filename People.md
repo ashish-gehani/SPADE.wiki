@@ -19,3 +19,4 @@
 | TODO     | <a href="https://www.linkedin.com/pub/zaeem-asif/9/bb6/162">Zaeem Asif</a> | Student, Lahore University of Management Sciences
 | TODO     | <a href="https://www.ci.uchicago.edu/profile/252">Tanu Malik</a> | Research Associate, University of Chicago
 | TODO     | <a href="http://web.engr.illinois.edu/~tahir2/">Rashid Tahir Khan</a> | Student, University of Illinois at Urbana-Champaign
+| TODO     | <a href="http://lums.edu.pk/faculty-details.php/fareed.zaffar">Fareed Zaffar</a> | Assistant Professor, Lahore University of Management Sciences<br />(was International Fellow, SRI)
