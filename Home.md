@@ -30,3 +30,4 @@
   * [Packaging Instructions](Packaging Instructions)
   * [ProvBench Traces](ProvBench Traces)
   * [Publications](Publications)
+  * [People](People)
