@@ -1,0 +1,13 @@
+|:-----------|:-----------:|:------------:|
+| <img src="photos/Ali.jpg" width="140px"/>       | <a href="http://www.linkedin.com/pub/maisem-ali/14/9ba/25">Maisem Ali</a> | Software Development Engineer, Microsoft<br />(was International Fellow, SRI)
+| <img src="photos/Baig.jpg" width="140px"/>      | <a href="http://www.cs.stonybrook.edu/~mbaig/">Basim Baig</a> | Student, Stony Brook University<br />(was International Fellow, SRI)
+| <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Senior Computer Scientist, SRI
+| <img src="photos/Husted.jpg" width="140px"/>    | <a href="http://www.cs.indiana.edu/~nhusted/">Nathaniel Husted</a> | Student, Indiana University at Bloomington<br />(was Student Associate, SRI)
+| <img src="photos/Kim.jpg" width="140px"/>       | <a href="http://www.csl.sri.com/people/kim">Minyoung Kim</a> | Computer Scientist, SRI
+| <img src="photos/Kirchner.jpg" width="140px"/>  | Kirchner | TODO
+| <img src="photos/Moore.jpg" width="140px"/>     | <a href="http://thinkmoore.net/">Scott Moore</a> | Student, Harvard University<br />( was Student Associate, SRI)
+| <img src="photos/Nistor.jpg" width="140px"/>    | <a href="http://www.cs.cmu.edu/~lnistor/">Ligia Nistor</a> | Student, Carnegie Mellon University<br />(was Student Associate, SRI)
+| <img src="photos/Qureshi.jpg" width="140px"/>   | <a href="https://www.linkedin.com/in/sharjeelqureshi">Sharjeel Qureshi</a> | Software Engineer, Google<br />(was International Fellow, SRI)
+| <img src="photos/Rajharhia.jpg" width="140px"/> | Rajharhia | TODO
+| <img src="photos/Tariq.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/dawoodtariq">Dawood Tariq</a> | Software Engineer, Microsoft<br />(was International Fellow, SRI)
+| <img src="photos/Zhang.jpg" width="140px"/>     | Zhang | International Fellow 
