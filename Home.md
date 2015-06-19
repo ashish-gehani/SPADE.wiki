@@ -27,7 +27,5 @@
   * [Example illustrating provenance querying](Example illustrating provenance querying)
 * Miscellaneous
   * [Android Audit](Android Audit)
-  * [Packaging Instructions](Packaging Instructions)
   * [ProvBench Traces](ProvBench Traces)
-  * [Publications](Publications)
-  * [People](People)
+  * [Packaging Instructions](Packaging Instructions)
