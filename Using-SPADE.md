@@ -21,9 +21,9 @@
     * [Available filters](Available filters)
     * [Using filters](Using filters)
 * [Viewing provenance](Viewing provenance)
-  * [Viewing provenance in a relational database (SQLWorkbench)](Viewing provenance in a relational database)
+  * [Viewing provenance in a relational database (SQL Workbench)](Viewing provenance in a relational database)
   * [Viewing provenance in a graph database (Neoclipse)](Viewing provenance in a graph database)
-* [Querying SPADE (QueryClient)](Querying SPADE)
+* [Querying SPADE (Dig)](Querying SPADE)
   * [Example illustrating provenance querying](Example illustrating provenance querying)
 * Miscellaneous
   * [Android Audit](Android Audit)
