@@ -14,9 +14,9 @@
   * Limiting collection to a part of the filesystem
     * [On Mac OS X (MacFUSE)](Limiting filesystem provenance collection on Mac OS X)
     * [On Linux (LinuxFUSE)](Limiting filesystem provenance collection on Linux)
-  * [Collecting provenance from an external application (Pipe)](Collecting provenance from an external application)
+  * [Collecting provenance from an external application (DSL)](Collecting provenance from an external application)
   * [Adding provenance instrumentation during compilation (LLVM)](Adding provenance instrumentation during compilation)
-  * [Using SPADE's provenance reporting API (ReporterAPI)](Using SPADE's provenance reporting API)
+  * [Using SPADE's provenance reporting API (Reporter API)](Using SPADE's provenance reporting API)
   * Filtering provenance
     * [Available filters](Available filters)
     * [Using filters](Using filters)
