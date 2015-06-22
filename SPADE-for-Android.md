@@ -43,7 +43,7 @@ When prompted to create a custom hardware profile, just press the `Enter` key to
 
 Check out SPADE from the source code repository by executing the following command in the terminal window:
 ```
-svn checkout http://data-provenance.googlecode.com/svn/trunk/SPADE/
+git clone https://github.com/ashish-gehani/SPADE.git
 ```
 This command will create a new `SPADE` directory and download the required files into it. To compile the SPADE code, navigate to this newly created directory and configure the package before executing the `make` command as follows:
 ```
