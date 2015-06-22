@@ -9,7 +9,8 @@
   1. Use `./start.sh` to launch the emulator
 
 ### Setting up SPADE ###
-  1. Download SPADE using the following command: `svn checkout -r 538 https://data-provenance.googlecode.com/svn/trunk/SPADE/`
+<!--  1. Download SPADE using the following command: `svn checkout -r 538 https://data-provenance.googlecode.com/svn/trunk/SPADE/`-->
+  1. Download SPADE using the following command: `git clone https://github.com/ashish-gehani/SPADE.git`
   1. Edit the Makefile and change the path on line 5 to point to your `android-sdk/platform-tools` directory
   1. Use `make android-build` to build SPADE.
   1. Use `make android-deploy` to deploy SPADE to the emulator. (The emulator must already be running for this rule to execute successfully.)
