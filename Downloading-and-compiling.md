@@ -9,7 +9,6 @@ After fulfilling the necessary requirements for your system, the following steps
 First, use the following command to download SPADE. Ensure that you use the revision number specified in the command as the latest version of the source code may not be stable:
 
 ```
-<!--svn -r 1006 export http://data-provenance.googlecode.com/svn/trunk/SPADE/-->
 git clone https://github.com/ashish-gehani/SPADE.git
 ```
 
@@ -32,7 +31,6 @@ make
 Enter the Cygwin terminal and use the following command to download the SPADE source files:
 
 ```
-<!-- svn -r 1006 export http://data-provenance.googlecode.com/svn/trunk/SPADE/ ->
 git clone https://github.com/ashish-gehani/SPADE.git
 ```
 
