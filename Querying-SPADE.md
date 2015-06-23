@@ -1,7 +1,7 @@
 SPADE supports three classes of queries. These are invoked using the SPADE query client which is started with the following command:
 
 ```
-dig.sh
+spade dig
 ```
 
 The following will appear:
