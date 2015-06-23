@@ -26,6 +26,5 @@
 * [Querying SPADE (Dig)](Querying SPADE)
   * [Example illustrating provenance querying](Example illustrating provenance querying)
 * Miscellaneous
-  * [Android Audit](Android Audit)
   * [ProvBench Traces](ProvBench Traces)
   * [Packaging Instructions](Packaging Instructions)
