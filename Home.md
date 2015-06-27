@@ -10,8 +10,8 @@
   * Collecting provenance across the operating system
     * [On Mac OS X (OpenBSM)](Collecting system wide provenance on Mac OS X)
     * [On Linux (Audit)](Collecting system wide provenance on Linux)
-    * [On Windows (Process Monitor)](Collecting provenance on Windows)
-    * [On Android](SPADE for Android)
+    * [On Windows (Process Monitor)](Collecting system wide provenance on Windows)
+    * [On Android](Collecting system wide provenance on Android)
   * Limiting collection to a part of the filesystem
     * [On Mac OS X (MacFUSE)](Limiting filesystem provenance collection on Mac OS X)
     * [On Linux (LinuxFUSE)](Limiting filesystem provenance collection on Linux)
