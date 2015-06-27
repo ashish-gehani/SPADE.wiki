@@ -11,7 +11,7 @@ sudo chmod ug+s lib/spadeOpenBSM
 ---
 
 
-The argument is unused when starting this reporter:
+No argument is needed when starting this reporter:
 
 ```
 -> add reporter OpenBSM
