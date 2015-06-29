@@ -1,31 +1,24 @@
-* [Setting up SPADE](Setting up SPADE)
-  * [Requirements](Requirements)
-  * [Downloading and compiling](Downloading and compiling)
-  * [Starting and controlling SPADE (ControlClient)](Starting and controlling SPADE)
-* [Storing provenance](Storing provenance)
-  * [Storing provenance in a graph database (Neo4j)](Storing provenance in a graph database)
-  * [Storing provenance in a relational database (SQL)](Storing provenance in a relational database)
-  * [Creating Graphviz output (Graphviz)](Creating Graphviz output)
-* [Collecting provenance](Collecting provenance)
-  * Collecting provenance across the operating system
-    * [On Mac OS X (OpenBSM)](Collecting system wide provenance on Mac OS X)
-    * [On Linux (Audit)](Collecting system wide provenance on Linux)
-    * [On Windows (Process Monitor)](Collecting system wide provenance on Windows)
-    * [On Android](Collecting system wide provenance on Android)
-  * Limiting collection to a part of the filesystem
-    * [On Mac OS X (MacFUSE)](Limiting filesystem provenance collection on Mac OS X)
-    * [On Linux (LinuxFUSE)](Limiting filesystem provenance collection on Linux)
-  * [Collecting provenance from an external application (DSL)](Collecting provenance from an external application)
-  * [Adding provenance instrumentation during compilation (LLVM)](Adding provenance instrumentation during compilation)
-  * [Using SPADE's provenance reporting API (Reporter API)](Using SPADE's provenance reporting API)
-  * Filtering provenance
-    * [Available filters](Available filters)
-    * [Using filters](Using filters)
-* [Viewing provenance](Viewing provenance)
-  * [Viewing provenance in a relational database (SQL Workbench)](Viewing provenance in a relational database)
-  * [Viewing provenance in a graph database (Neoclipse)](Viewing provenance in a graph database)
-* [Querying SPADE (Dig)](Querying SPADE)
-  * [Example illustrating provenance querying](Example illustrating provenance querying)
-* Miscellaneous
-  * [ProvBench Traces](ProvBench Traces)
-  * [Packaging Instructions](Packaging Instructions)
+Data is continuously transformed by computation. Understanding the origins of a piece of data can help in a variety of circumstances. For example, the data's history can facilitate fault analysis, decide how much the data should be trusted, or aid in profiling applications.
+
+**SPADE** provides functionality to track and analyze the provenance of data that arises from multiple sources, distributed over the wide area, and at varied levels of abstraction.
+
+
+# Cross-Platform #
+
+**SPADE** provides a cross-platform distributed data provenance collection, filtration, storage, and querying service. It includes support for collecting provenance from the Linux, Mac OS X, and Windows operating systems. **SPADE** uses the auditing functionality of each operating system, which remains stable across various releases, to transparently record the provenance of all data. Installation can be performed with a pre-built package or from source code. <br /><img src='../../wiki/img/frontpage_platforms.png'><br />
+
+#Easy to Deploy #
+
+**SPADE** automates the generation and collection of data provenance at the operating system level. It provides a broad view of activity across all the computers it is installed on in a distributed system. **SPADE** does this without requiring applications or the operating systems to be modified. It reports information about the name, owner, group, parent, host, creation time, command line, and environment variables of each process. It also reports the name, path, host, size, and modification time of files read or written during a computation. All this information can be collected with a few simple commands. <br /><img src='../../wiki/img/frontpage_easy.png'> <br />
+
+#Flexible Querying #
+
+**SPADE** supports the use of Boolean, wildcard, fuzzy, proximity, range, boosting, and group operators when searching local provenance records. It also supports graph and relational (SQL) queries over local provenance. Provenance collected by **SPADE** can also be inspected with third-party tools, such as Neoclipse and SQL Workbench. Finally, the **SPADE** query tool can transparently resolve path and lineage queries that span multiple hosts in a distributed system. <br /><img src='../../wiki/img/frontpage_query.png'><br />
+
+#Modular and Extensible #
+
+**SPADE** is designed to be extensible in four ways. A _reporter_ can be implemented to collect provenance activity about a new domain of interest. A new _filter_ can be written to perform novel transformations on provenance events. A new _storage_ system can be added to record provenance in a different format. A new _sketch_ can be designed to optimize the distributed querying. <br /><img src='../../wiki/img/frontpage_modular.png' width='250px'> <br />
+
+---
+
+Please use the links in the sidebar on the right to learn how to use **SPADE** to collect, filter, store, and query your provenance records.
