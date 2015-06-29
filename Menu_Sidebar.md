@@ -26,3 +26,6 @@
   * [In a graph database](Viewing provenance in a graph database)
 * [Querying SPADE](Querying SPADE)
   * [Example illustrating provenance querying](Example illustrating provenance querying)
+* Miscellaneous
+  * [ProvBench Traces](ProvBench Traces)
+  * [Packaging Instructions](Packaging Instructions)
