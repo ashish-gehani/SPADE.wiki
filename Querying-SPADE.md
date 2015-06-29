@@ -1,4 +1,4 @@
-SPADE supports three classes of queries. These are invoked using the SPADE query client which is started with the following command:
+SPADE supports several types of queries. They are invoked using the query client, which is started with the following command:
 
 ```
 spade dig
@@ -40,7 +40,7 @@ For example, to query for all vertices that have the annotation `date:02-15-1564
 Time taken for query: 158 ms
 ```
 
-In the case of `Neo4j`, the expressions can use the full [Lucene query syntax](http://lucene.apache.org/core/old_versioned_docs/versions/3_5_0/queryparsersyntax.html), including wildcards, lexicographic ranges, Boolean operators, fuzzy matching, and proximity searches.
+In the case that the Neo4j storage is in use, the expressions can utilize the full [Lucene query syntax](http://lucene.apache.org/core/old_versioned_docs/versions/3_5_0/queryparsersyntax.html), including wildcards, lexicographic ranges, Boolean operators, fuzzy matching, and proximity searches.
 
 
 ---
@@ -48,7 +48,7 @@ In the case of `Neo4j`, the expressions can use the full [Lucene query syntax](h
 
 ### Finding paths between vertices ###
 
-The `getPaths` class of queries lets the user find all paths between two vertices. The first argument is the source vertex identifier and the second argument is the destination vertex identifier. The maximum path length is specified in the third argument. For example, to find paths from vertex 2 to vertex 5 having a maximum length of 10, the following query could be used:
+The `getPaths()` class of queries lets the user find all paths between two vertices. The first argument is the source vertex identifier and the second argument is the destination vertex identifier. The maximum path length is specified in the third argument. For example, to find paths from vertex 2 to vertex 5 having a maximum length of 10, the following query could be used:
 
 ```
 -> var2 = getPaths(2, 5, 10)
