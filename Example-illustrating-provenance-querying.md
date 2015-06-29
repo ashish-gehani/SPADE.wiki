@@ -4,7 +4,7 @@ The example below illustrates the use of the query client.
 ---
 
 
-After the SPADE server has been started, add the `Neo4j` storage and `DSL` reporter using the control client:
+After the SPADE server has been started, add the **Neo4j** storage and **DSL** reporter using the SPADE controller (invoked with `spade control`):
 
 ```
 -> add storage Neo4j /tmp/spade_database
@@ -62,8 +62,7 @@ Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449
 
 ---
 
-
-The graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved with:
+Using the SPADE query client (invoked with `spade dig`), the graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved:
 ```
 -> graph1 = getLineage(1, 10, ancestors)
 Time taken for query: 389 ms
