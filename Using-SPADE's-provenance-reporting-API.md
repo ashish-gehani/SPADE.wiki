@@ -4,7 +4,7 @@ To create a reporter that sends information programmatically to the SPADE server
 -> add reporter myReporter arguments
 ```
 
-This will cause the server to invoke the _**spade.reporter.myReporter.launch()**_ method and pass the `arguments` string to it. Note that `myReporter` must be in the `spade.reporter.*` package and the Java class must be stored in the `SPADE/src/spade/reporter` directory. The server will load the `spade.reporter.myReporter` class dynamically when the above command is issued in the SPADE controller.
+This will cause the server to invoke the _`spade.reporter.myReporter.launch()`_ method and pass the `arguments` string to it. Note that `myReporter` must be in the `spade.reporter.*` package and the Java class must be stored in the `SPADE/src/spade/reporter` directory. The server will load the `spade.reporter.myReporter` class dynamically when the above command is issued in the SPADE controller.
 
 Similarly, the reporter can be deactivated while the server is running:
 
@@ -12,7 +12,7 @@ Similarly, the reporter can be deactivated while the server is running:
 -> remove reporter myReporter
 ```
 
-The above command will cause the SPADE server to invoke the _**spade.reporter.myReporter.shutdown()**_ method. It will also be called when the SPADE server is exiting.
+The above command will cause the SPADE server to invoke the _`spade.reporter.myReporter.shutdown()`_ method, which will also be called when the SPADE server is exiting.
 
 
 ---
@@ -29,14 +29,14 @@ import spade.vertex.opm.Artifact;
 Artifact artifact = new Artifact();
 ```
 
-  * Optionally, add key-value pair annotations to the vertex using the _addAnnotation()_ method that the vertex subclass inherits from the `spade.core.AbstractVertex` class:
+  * Optionally, add key-value pair annotations to the vertex using the _`addAnnotation()`_ method that the vertex subclass inherits from the `spade.core.AbstractVertex` class:
 
 ```
 artifact.addAnnotation("file name", "/etc/passwd");
 artifact.addAnnotation("modification time", "04:20:00 am");
 ```
 
-  * Send the vertex to the server using the _putVertex()_ method that the reporter subclass inherits from the `spade.core.AbstractReporter` class:
+  * Send the vertex to the server using the _`putVertex()`_ method that the reporter subclass inherits from the `spade.core.AbstractReporter` class:
 
 ```
 putVertex(artifact);
@@ -59,13 +59,13 @@ Used used = new Used(process, file);
 
 In the above example, the variable `process` must be an instance of `spade.vertex.opm.Process` and the variable `file` must be an instance of `spade.vertex.opm.Artifact`.
 
-  * Optionally, add key-value pair annotations to the edge using the _addAnnotation()_ method that the edge subclass inherits from the `spade.core.AbstractEdge` class:
+  * Optionally, add key-value pair annotations to the edge using the _`addAnnotation()`_ method that the edge subclass inherits from the `spade.core.AbstractEdge` class:
 
 ```
 used.addAnnotation("I/O time", "42ms");
 ```
 
-  * Send the edge to the server using the _putEdge()_ method that the reporter subclass inherits from the `spade.core.AbstractReporter` class:
+  * Send the edge to the server using the _`putEdge()`_ method that the reporter subclass inherits from the `spade.core.AbstractReporter` class:
 
 ```
 putEdge(artifact);
