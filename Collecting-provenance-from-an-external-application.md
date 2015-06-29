@@ -28,7 +28,7 @@ To send a vertex, write a line of the below form to the pipe:
 
 Depending on whether the value associated with the key `type` is `Agent`, `Process`, or `Artifact`, a corresponding Open Provenance Model vertex will be created. The _unique identifier_ is used to disambiguate a vertex so that it can be referred to as the endpoint of an edge. Each **<key>:<value>** pair (of which there can be an arbitrary number) is turned into an annotation on the vertex.
 
-(Note that the **type:<Agent|Process|Artifact>** and **id:<unique identifier>** elements are only used to tell the DSL reporter what vertices / edges to create, and are not committed to storage.)
+(Note that the **type:\<Agent|Process|Artifact\>** and **id:\<unique identifier\>** elements are only used to tell the DSL reporter what vertices / edges to create, and are not committed to storage.)
 
 
 ---
@@ -64,7 +64,7 @@ If the key `type` is `WasTriggeredBy`, the key `from` must be associated with a 
 If the key `type` is `WasDerivedFrom`, the key `from` must be associated with a value that is the unique identifier of an `Artifact` vertex, and the key `to` must be associated with a value that is the unique identifier of an `Artifact` vertex.
 If the key `type` is `WasControlledBy`, the key `from` must be associated with a value that is the unique identifier of a `Process` vertex, and the key `to` must be associated with a value that is the unique identifier of an `Agent` vertex.
 
-All the remaining **<key>:<value>** pairs are turned into annotations on the edge.
+All the remaining **\<key\>:\<value\>** pairs are turned into annotations on the edge.
 
 
 ---
@@ -76,7 +76,7 @@ Continuing the example above, the fact that the `firefox` process read the `inde
 echo type:Used from:1 to:2 time:0420 >> /tmp/spade_pipe
 ```
 
-Note that the keys `type`, `id`, `from`, and `to` are reserved and cannot be used as annotation keys. Spaces (' ') and colons (:) can be used in the remaining keys and in all values by escaping them using a backslash (\). For example, instead of the value _0420_, a value _4:20 am_ can be sent by writing it as `4\:20\ am`.
+Note that the keys `type`, `id`, `from`, and `to` are reserved and cannot be used as annotation keys. Spaces (' ') and colons (:) can be used in the remaining keys and in all values by escaping them using a backslash (\\). For example, instead of the value _0420_, a value _4:20 am_ can be sent by writing it as `4\:20\ am`.
 
 To record provenance from within an application, simply print or write the information to the named pipe.
 
@@ -84,7 +84,7 @@ To record provenance from within an application, simply print or write the infor
 ---
 
 
-Reporters can be added and removed while the SPADE server is running. For example, the provenance metadata being written to the named pipe created by the DSL reporter will no longer be sent to the SPADE server after this:
+Reporters can be added and removed while the SPADE server is running. For example, the provenance metadata being written to the named pipe created by the DSL reporter will no longer be sent to the SPADE kernel after this:
 
 ```
 -> remove reporter DSL
