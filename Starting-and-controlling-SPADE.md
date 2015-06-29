@@ -4,10 +4,10 @@ To start the SPADE server, use the following command (in the `SPADE/bin` directo
 spade start
 ```
 
-This will start the SPADE server as a daemon. To start as a foreground process, use the following:
+This will start the SPADE server as a daemon. To instead start SPADE as a foreground process, use the following:
 
 ```
-spade nodaemon
+spade debug
 ```
 
 
@@ -17,7 +17,7 @@ spade nodaemon
 To start the controller used to configure the SPADE server, execute the following command (in the `SPADE/bin` directory):
 
 ```
-spade controller
+spade control
 ```
 
 The following will appear:
