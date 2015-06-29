@@ -1,8 +1,8 @@
 This page will guide you through setting up SPADE for use with Android.
 
-## Requirements ##
+## Emulation Platform Requirements ##
 
-Please ensure that you have the following installed on your system:
+Please ensure that you have the following installed on your Linux / Mac OS X system:
 
   * `gcc`
   * `make`
@@ -11,7 +11,7 @@ Please ensure that you have the following installed on your system:
   * Android SDK
   * Graphviz
 
-## Setting up Android SDK ##
+## Setting up the Android SDK ##
 
 Download the Android SDK:
 
