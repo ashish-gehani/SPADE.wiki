@@ -28,7 +28,7 @@ To send a vertex, write a line of the below form to the pipe:
 
 Depending on whether the value associated with the key `type` is `Agent`, `Process`, or `Artifact`, a corresponding Open Provenance Model vertex will be created. The _unique identifier_ is used to disambiguate a vertex so that it can be referred to as the endpoint of an edge. Each **<key>:<value>** pair (of which there can be an arbitrary number) is turned into an annotation on the vertex.
 
-(Note that the `type:<Agent|Process|Artifact>` and `id:<unique identifier>` elements are only used to tell the DSL reporter what vertices / edges to create, and are not committed to storage.)
+(Note that the **type:<Agent|Process|Artifact>** and **id:<unique identifier>** elements are only used to tell the DSL reporter what vertices / edges to create, and are not committed to storage.)
 
 
 ---
@@ -56,7 +56,7 @@ To send an edge, write a line of the below form to the pipe:
 
 **`type:<Used|WasGeneratedBy|WasTriggeredBy|WasDerivedFrom|WasControlledBy>  from:<unique identifier>  to:<unique identifier>  <key>:<value>  ... <key>:<value>`**
 
-The **unique identifier** value associated with the `from` key determines which vertex is the source of the edge, while the **unique identifier** value associated with the `to` key determines which vertex is the destination of the edge.
+The **<unique identifier>** value associated with the `from` key determines which vertex is the source of the edge, while the **<unique identifier>** value associated with the `to` key determines which vertex is the destination of the edge.
 
 If the key `type` is `Used`, the key `from` must be associated with a value that is the unique identifier of a `Process` vertex, and the key `to` must be associated with a value that is the unique identifier of an `Artifact` vertex.
 If the key `type` is `WasGeneratedBy`, the key `from` must be associated with a value that is the unique identifier of an `Artifact` vertex, and the key `to` must be associated with a value that is the unique identifier of an `Process` vertex.
