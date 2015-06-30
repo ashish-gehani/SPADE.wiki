@@ -29,11 +29,11 @@ Provenance instrumentation (at function call level) can be added automatically t
              
                ./llvmTrace.sh <inputFile>.bc  <FunctionNamesFile> <outputFile.bc>
 
-Parameters:
+    Parameters:
 
-inputFile: Name of the input bitcode module (excluding the .bc extension)
-FunctionNamesFile: Name of the file with the function names to monitor. A reverse reach-ability analysis is performed on the function list to extract all functions that need to be instrumented. If no specific function monitoring is required. The flag "-no-monitor" can be supplied instead; this would instrument all functions in the input bitcode module. 
-outputFile: Name of the output bitcode module (excluding the .bc extension)
+   * inputFile: Name of the input bitcode module (excluding the .bc extension)
+   * FunctionNamesFile: Name of the file with the function names to monitor. A reverse reach-ability analysis is performed on the function list to extract all functions that need to be instrumented. If no specific function monitoring is required. The flag "-no-monitor" can be supplied instead; this would instrument all functions in the input bitcode module. 
+  * outputFile: Name of the output bitcode module (excluding the .bc extension)
 
   1. Add the LLVM reporter to the SPADE kernel. (Use `add reporter LLVM` in the SPADE control client).
   1. Run the target application. Function call level provenance will silenty be reported to the SPADE kernel.
