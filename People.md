@@ -7,7 +7,7 @@
 | <img src="photos/Kazmi.jpg" width="140px"/>     | <a href="http://www.csl.sri.com/people/hasanat/">Hasanat Kazmi</a> | International Fellow, SRI
 | <img src="photos/Kim.jpg" width="140px"/>       | <a href="http://www.csl.sri.com/people/kim">Minyoung Kim</a> | Computer Scientist, SRI
 | <img src="photos/Kirchner.jpg" width="140px"/>  | <a href="">Florent Kirchner</a> | Head of Laboratory <br/> CEA <br/> (was Postdoctoral Fellow, SRI)
-|| <a href="http://www.csl.sri.com/people/mason">Ian Mason</a> | Senior Computer Scientist, SRI
+| <img src="photos/Mason.jpg" width="140px"/>  | <a href="http://www.csl.sri.com/people/mason">Ian Mason</a> | Senior Computer Scientist, SRI
 | <img src="photos/Moore.jpg" width="140px"/>     | <a href="http://thinkmoore.net/">Scott Moore</a> | Student <br/>  Harvard University <br/> ( was Student Associate, SRI)
 | <img src="photos/Nistor.jpg" width="140px"/>    | <a href="http://www.cs.cmu.edu/~lnistor/">Ligia Nistor</a> | Senior Member of Technical Staff <br/> Oracle <br/> (was Student Associate, SRI)
 | <img src="photos/Qureshi.jpg" width="140px"/>   | <a href="https://www.linkedin.com/in/sharjeelqureshi">Sharjeel Qureshi</a> | Software Engineer <br/> Google <br/> (was International Fellow, SRI)
