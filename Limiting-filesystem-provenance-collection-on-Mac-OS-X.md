@@ -1,9 +1,8 @@
 It may be preferable to only collect provenance about a limited part of the filesystem (that a target application is using, for example). Additionally, collecting fine-grained provenance, including I/O time, can impose significant overhead when done across the entire operating system. This reporter allows provenance collection to be limited to a subtree of the filesystem (which is `/tmp/mountPoint` in the example below).
 
 ### Requirements: ###
-  * MacFUSE (http://code.google.com/p/macfuse/) or
-  * Fuse4X (http://fuse4x.github.com/)
-
+  * [MacFUSE](http://code.google.com/p/macfuse/), or
+  * [Fuse4X](http://fuse4x.github.com/)
 
 ---
 
