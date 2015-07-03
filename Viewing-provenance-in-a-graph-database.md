@@ -1,4 +1,4 @@
-Neoclipse allows users to connect to and visualize Neo4j graph databases. To begin, download Neoclipse for your OS from [here](https://github.com/neo4j/neoclipse/downloads). Ensure that you download version 1.8 of Neoclipse as it must correspond to the version on Neo4j used by SPADE.
+Neoclipse allows users to connect to and visualize Neo4j graph databases. To begin, download [Neoclipse 1.8](https://github.com/neo4j/neoclipse/downloads) for your operating system. (Note that the version of Neoclipse must correspond to the version of Neo4j used by SPADE.)
 
   1. Start Neoclipse.
   1. In the **Connections** window, create a new connection by clicking on the **New Connection** toolbar button.
