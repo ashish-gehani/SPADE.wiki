@@ -2,7 +2,7 @@ Below are instructions for creating SPADE packages for deployment on Mac or Linu
 
 ### Mac OS X ###
 
-For packaging on Mac OS X, it is assumed that you have MacPorts installed on your system. MacPorts can be found at http://www.macports.org/. The MacPorts guide's section on [Local Portfile Repositories](http://guide.macports.org/#development.local-repositories) describes the steps to set up a local portfile. For this purpose, you can download [SPADE's portfile](../../SPADE/blob/master/conf/Portfile). Once the local port is added to the PortIndex as per the instructions in the guide, it becomes available for installing and packaging:
+For packaging on Mac OS X, it is assumed that you have [MacPorts](http://www.macports.org) installed on your system. The MacPorts guide's section on [local PortFile repositories](http://guide.macports.org/#development.local-repositories) describes the steps to create a PortFile. Instead, you can download [SPADE's PortFile](../../SPADE/blob/master/conf/Portfile). Once the local _port_ is added to the PortIndex as per the instructions in the guide, it becomes available for installing and packaging:
 
 ```
 sudo port install spade
@@ -18,8 +18,7 @@ For creating a Debian package for deployment on Linux, it is assumed that you ha
 
 ```
 git clone https://github.com/ashish-gehani/SPADE.git
-mv SPADE/ spade-2.0
-cd spade-2.0/
+cd SPADE
 dh_make --createorig
 cd debian/
 rm *.ex *.EX
