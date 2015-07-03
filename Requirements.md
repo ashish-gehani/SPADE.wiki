@@ -18,7 +18,7 @@ sudo apt-get install oracle-java8-installer
 
 ### Linux ###
 
-In addition to the JDK, building SPADE requires that you have Git installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/) and [FUSE development libraries](http://fuse.sourceforge.net/). On Ubuntu 14.04, all of these can be installed via the following command:
+In addition to the JDK, building SPADE requires that you have Git installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/) and [FUSE](http://fuse.sourceforge.net/). On Ubuntu 14.04, all of these can be installed via the following command:
 
 ```
 sudo apt-get install git libaudit-dev auditd libfuse-dev fuse
