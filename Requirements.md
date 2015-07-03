@@ -2,7 +2,7 @@
 # _Requirements_ #
 
 -->
-This page lists the requirements for setting up SPADE on various operating systems. In all cases, the Oracle Java Development Kit (JDK) is required to compile SPADE. This can be downloaded from http://www.oracle.com/technetwork/java/javase/downloads/index.html
+This page lists the requirements for setting up SPADE on various operating systems. In all cases, the Oracle Java Development Kit (JDK) is required to compile SPADE. This can be downloaded from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/).
 
 On Ubuntu 14.04, this can be installed with:
 
