@@ -60,10 +60,10 @@ The provenance traces are provided in compressed SQL script format. This can be 
 
 ### Importing into MySQL ###
 
-To import the provenance traces into MySQL, use the following command on Linux or Mac OS X, replacing `{user}` and `{password}` with your MySQL credentials:
+To import the provenance traces into MySQL, use the following command on Linux or Mac OS X, replacing `<user>` and `<password>` with your MySQL credentials:
 
 ```
-gzip -dc < script.tar.gz | mysql -u {user} -p {password}
+gzip -dc < script.tar.gz | mysql -u <user> -p <password>
 ```
 
 ### Viewing the H2 SQL database ###
