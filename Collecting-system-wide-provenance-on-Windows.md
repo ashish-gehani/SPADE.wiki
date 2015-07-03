@@ -1,4 +1,4 @@
-The ProcMon reporter uses input from the Process Monitor application on Microsoft Windows. Process Monitor is a monitoring tool that shows real-time file system, registry, and process/thread activity. It is available for download from https://technet.microsoft.com/en-us/library/bb896645.aspx.
+The ProcMon reporter uses input from the Process Monitor application on Microsoft Windows. Process Monitor is a monitoring tool that shows real-time file system, registry, and process/thread activity. It is available for download from [Microsoft](https://technet.microsoft.com/en-us/library/bb896645.aspx).
 
 To collect provenance on Windows using the ProcMon reporter, the following steps must be performed:
 
