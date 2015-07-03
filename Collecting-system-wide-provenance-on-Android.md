@@ -13,10 +13,10 @@ Please ensure that you have the following installed on your Linux / Mac OS X sys
 
 ## Setting up the Android SDK ##
 
-Download the Android SDK:
+The Android SDK is available for download on:
 
-  * For Mac OS X, [click here](http://dl.google.com/android/android-sdk_r22.0.5-macosx.zip).
-  * For Linux, [click here](http://dl.google.com/android/android-sdk_r22.0.5-linux.tgz).
+  * [Mac OS X](http://dl.google.com/android/android-sdk_r22.0.5-macosx.zip)
+  * [Linux](http://dl.google.com/android/android-sdk_r22.0.5-linux.tgz)
 
 Once the download is complete, extract the archive. This will create a new directory containing the Android SDK. On Mac OS X, this directory will be `android-sdk-macosx`. On Linux, it will be `android-sdk-linux`. We will assume `$ANDROID_SDK` is set to this directory. In the terminal window, navigate to this directory and run `./tools/android`:
 ```
