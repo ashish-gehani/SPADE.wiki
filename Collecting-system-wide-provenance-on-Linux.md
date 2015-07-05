@@ -1,4 +1,6 @@
-The Audit reporter is built automatically when the `make` command is issued.
+The Audit reporter collects provenance from across the operating system using the Linux kernel's audit event stream of system calls.
+
+This reporter is built automatically when SPADE's top-level `make` command is issued.
 
 Before this reporter can be used, the following commands must be executed. These commands only need to be executed once after SPADE is compiled.
 
@@ -11,7 +13,7 @@ sudo chown root lib/spadeLinuxAudit
 sudo chmod ug+s lib/spadeLinuxAudit
 ```
 
-Furthermore, to allow this reporter access to the audit stream, edit the file `/etc/audisp/plugins.d/af_unix.conf` and activate this plugin by changing the line that says
+Further, to allow this reporter access to the audit stream, edit the file `/etc/audisp/plugins.d/af_unix.conf` and activate this plugin by changing the line that says
 
 ```
 active = no
