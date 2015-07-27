@@ -4,7 +4,7 @@
 
 |Library|Origin|
 |---|---|
-|akuma-1.9.jar||
+|akuma-1.9.jar|[Akuma](http://akuma.kohsuke.org)|
 |asm-3.1.jar||
 |bcprov-jdk16-140.jar|[Bouncy Castle](https://www.bouncycastle.org)|
 |commons-beanutils-1.8.0.jar||
