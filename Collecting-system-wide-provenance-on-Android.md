@@ -1,4 +1,4 @@
-This page will guide you through setting up SPADE for use with Android.
+This page will guide you through setting up **SPADE** for use with Android.
 
 ## Emulation Platform Requirements ##
 
@@ -41,11 +41,11 @@ When prompted to create a custom hardware profile, just press the `Enter` key to
 
 ## Setting up SPADE ##
 
-Check out SPADE from the source code repository by executing the following command in the terminal window:
+Check out **SPADE** from the source code repository by executing the following command in the terminal window:
 ```
 git clone https://github.com/ashish-gehani/SPADE.git
 ```
-This command will create a new `SPADE` directory and download the required files into it. To compile the SPADE code, navigate to this newly created directory and configure the package before executing the `make` command as follows:
+This command will create a new `SPADE` directory and download the required files into it. To compile the **SPADE** code, navigate to this newly created directory and configure the package before executing the `make` command as follows:
 ```
 cd SPADE
 ./configure
@@ -58,15 +58,15 @@ The Android AVD that was created earlier can be launched in the emulator by exec
 ```
 emulator -avd SPADE_AVD -wipe-data &
 ```
-Once the emulator is started, SPADE can be launched in it by running the following command from the SPADE directory:
+Once the emulator is started, **SPADE** can be launched in it by running the following command from the `SPADE` directory:
 ```
 make android-start &
 ```
-To stop SPADE, execute the following:
+To stop **SPADE**, execute the following:
 ```
 make android-stop
 ```
-SPADE will capture provenance activity on the device from the moment it is started to the point at which it is stopped. To extract the provenance graph file that was generated for the activity during this period, use the following command:
+**SPADE** will capture provenance activity on the device from the moment it is started to the point at which it is stopped. To extract the provenance graph file that was generated for the activity during this period, use the following command:
 ```
 adb pull /sdcard/spade/audit.dot
 ```
