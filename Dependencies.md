@@ -30,7 +30,6 @@
 |jersey-server-1.9.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |jetty-6.1.25.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |jetty-util-6.1.25.jar|[Neo4j 1.9.2](http://neo4j.com)|
-|jna-4.1.0.jar||
 |jsr311-api-1.1.2.r612.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |logback-access-0.9.30.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |logback-classic-0.9.30.jar|[Neo4j 1.9.2](http://neo4j.com)|
