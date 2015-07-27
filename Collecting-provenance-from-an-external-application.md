@@ -1,10 +1,8 @@
-To let a user (or external application) start sending provenance information to SPADE with minimal effort, we have implemented a _DSL_ reporter. It creates a named pipe in the filesystem, to which a user (or external application) can send provenance information in a simple _domain specific language_ that we describe below.
-
+To let a user (or external application) start sending provenance information to **SPADE** with minimal effort, we have implemented a _DSL_ reporter. It creates a named pipe in the filesystem, to which a user (or external application) can send provenance information in a simple _domain specific language_ that we describe below.
 
 ---
 
-
-The DSL reporter is compiled along with SPADE. This reporter takes a single argument, which is the location in the filesystem where the pipe is to be created. Note that this must be done in the SPADE controller (after the SPADE server has been started):
+The DSL reporter is compiled along with **SPADE**. This reporter takes a single argument, which is the location in the filesystem where the pipe is to be created. Note that this must be done in the SPADE controller (after the **SPADE** server has been started):
 
 ```
 -> add reporter DSL /tmp/spade_pipe
@@ -13,11 +11,9 @@ Adding reporter DSL... done
 
 As long as no other object existed at that location (such as a file, directory, socket, or pipe), the DSL reporter will create a named pipe at that location (which is `/tmp/spade_pipe` in the above example).
 
-
 ---
 
-
-To send provenance metadata to the SPADE server through the DSL reporter, each vertex or edge must be described on a new line.
+To send provenance metadata to the **SPADE** server through the DSL reporter, each vertex or edge must be described on a new line.
 
 ### Sending a provenance vertex ###
 
@@ -46,9 +42,7 @@ Similarly, a provenance vertex can be created to describe that a data artifact h
 echo type:Process id:2 filename:index.html owner:user >> /tmp/spade_pipe
 ```
 
-
 ---
-
 
 ### Sending a provenance edge ###
 
@@ -66,9 +60,7 @@ If the key `type` is `WasControlledBy`, the key `from` must be associated with a
 
 All the remaining **\<key\>:\<value\>** pairs are turned into annotations on the edge.
 
-
 ---
-
 
 Continuing the example above, the fact that the `firefox` process read the `index.html` file at 4:20 am can be reported with a `Used` edge:
 
@@ -80,11 +72,9 @@ Note that the keys `type`, `id`, `from`, and `to` are reserved and cannot be use
 
 To record provenance from within an application, simply print or write the information to the named pipe.
 
-
 ---
 
-
-Reporters can be added and removed while the SPADE server is running. For example, the provenance metadata being written to the named pipe created by the DSL reporter will no longer be sent to the SPADE kernel after this:
+Reporters can be added and removed while the **SPADE** server is running. For example, the provenance metadata being written to the named pipe created by the DSL reporter will no longer be sent to the SPADE kernel after this:
 
 ```
 -> remove reporter DSL
