@@ -1,10 +1,8 @@
 The example below illustrates the use of the query client.
 
-
 ---
 
-
-After the SPADE server has been started, add the **Neo4j** storage and **DSL** reporter using the SPADE controller (invoked with `spade control`):
+After the **SPADE** server has been started, add the **Neo4j** storage and **DSL** reporter using the **SPADE** controller (invoked with `spade control`):
 
 ```
 -> add storage Neo4j /tmp/spade_database
@@ -14,9 +12,7 @@ Adding storage Neo4j... done
 Adding reporter DSL... done
 ```
 
-
 ---
-
 
 To create the provenance metadata needed for the example, use the following commands in terminal or shell to add the vertices and edges:
 
@@ -36,9 +32,7 @@ echo type:WasControlledBy from:2 to:user >> /tmp/spade_pipe
 
 (Note that the **Agent** vertex has a non-numeric `id`. This illustrates that a vertex's `id` key can have any value as long as it is unique.)
 
-
 ---
-
 
 If the `Graphviz` storage had been added, the resulting graph would be:
 
@@ -62,7 +56,7 @@ Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449
 
 ---
 
-Using the SPADE query client (invoked with `spade dig`), the graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved:
+Using the **SPADE** query client (invoked with `spade dig`), the graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved:
 ```
 -> graph1 = getLineage(1, 10, ancestors)
 Time taken for query: 389 ms
@@ -75,9 +69,7 @@ The file `/tmp/ancestors.dot` is in [Graphviz](http://www.graphviz.org) format. 
 <img src='img/QueryExampleAncestors.gif' />
 </p>
 
-
 ---
-
 
 Similarly, the graph in which the same vertex is part of the provenance can be retrieved with:
 
