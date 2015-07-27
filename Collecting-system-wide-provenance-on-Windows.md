@@ -6,11 +6,11 @@ To collect provenance on Windows using the ProcMon reporter, the following steps
 * Perform the tasks for which you want to collect provenance.
 * Stop Process Monitor.
 * Save Process Monitor's log file to disk. This saves the recorded system-wide activity to a single file.
-* In the SPADE controller, start the ProcMon reporter with the path to the saved file as an argument, which is `c:\ProcMon.log` in the example below:
+* In the **SPADE** controller, start the ProcMon reporter with the path to the saved file as an argument, which is `c:\ProcMon.log` in the example below:
 
 ```
 -> add reporter ProcMon c:\ProcMon.log
 Adding reporter ProcMon... done
 ```
 
-The ProcMon reporter will ingest the log file and send provenance information corresponding to the recorded activity to the SPADE kernel.
+The ProcMon reporter will ingest the log file and send provenance information corresponding to the recorded activity to the **SPADE** kernel.
