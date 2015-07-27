@@ -74,7 +74,7 @@ To record provenance from within an application, simply print or write the infor
 
 ---
 
-Reporters can be added and removed while the **SPADE** server is running. For example, the provenance metadata being written to the named pipe created by the DSL reporter will no longer be sent to the SPADE kernel after this:
+Reporters can be added and removed while the **SPADE** server is running. For example, the provenance metadata being written to the named pipe created by the DSL reporter will no longer be sent to the **SPADE** kernel after this:
 
 ```
 -> remove reporter DSL
