@@ -1,3 +1,7 @@
+**SPADE** uses a number of libraries that originated in external projects.
+
+(All such code is in the top-level `lib` directory.)
+
 |Library|Origin|
 |---|---|
 |akuma-1.9.jar||
@@ -34,16 +38,16 @@
 |lucene-core-3.6.2.jar||
 |mimepull-1.6.jar||
 |neo4j-cypher-1.9.2.jar|[Neo4j](http://neo4j.com)|
-|neo4j-cypher-plugin-1.9.2.jar|[Neo4j](http://neo4j.com|
-|neo4j-graph-algo-1.9.2.jar|[Neo4j](http://neo4j.com|
-|neo4j-graph-matching-1.9.2.jar|[Neo4j](http://neo4j.com|
-|neo4j-jmx-1.9.2.jar|[Neo4j](http://neo4j.com|
-|neo4j-kernel-1.9.2.jar|[Neo4j](http://neo4j.com|
-|neo4j-lucene-index-1.9.2.jar|[Neo4j](http://neo4j.com|
-|neo4j-server-1.9.2-static-web.jar|[Neo4j](http://neo4j.com|
-|neo4j-server-1.9.2.jar|[Neo4j](http://neo4j.com|
-|neo4j-shell-1.9.2.jar|[Neo4j](http://neo4j.com|
-|neo4j-udc-1.9.2.jar|[Neo4j](http://neo4j.com|
+|neo4j-cypher-plugin-1.9.2.jar|[Neo4j](http://neo4j.com)|
+|neo4j-graph-algo-1.9.2.jar|[Neo4j](http://neo4j.com)|
+|neo4j-graph-matching-1.9.2.jar|[Neo4j](http://neo4j.com)|
+|neo4j-jmx-1.9.2.jar|[Neo4j](http://neo4j.com)|
+|neo4j-kernel-1.9.2.jar|[Neo4j](http://neo4j.com)|
+|neo4j-lucene-index-1.9.2.jar|[Neo4j](http://neo4j.com)|
+|neo4j-server-1.9.2-static-web.jar|[Neo4j](http://neo4j.com)|
+|neo4j-server-1.9.2.jar|[Neo4j](http://neo4j.com)|
+|neo4j-shell-1.9.2.jar|[Neo4j](http://neo4j.com)|
+|neo4j-udc-1.9.2.jar|[Neo4j](http://neo4j.com)|
 |org.apache.servicemix.bundles.jline-0.9.94_1.jar||
 |restfb-1.6.14.jar|[RestFB](http://restfb.com)|
 |rhino-1.7R3.jar||
