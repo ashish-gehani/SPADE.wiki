@@ -1,6 +1,6 @@
 ### Adding filters ###
 
-SPADE supports the use of multiple filters for processing provenance metadata. A list of currently configured filters is maintained. At the outset this does not contain any filters. To add a filter, its name must be specified along with the location in the list where it should be inserted. To add a new filter and make it the first to process incoming provenance, it should be inserted into location 0. For example:
+**SPADE** supports the use of multiple filters for processing provenance metadata. A list of currently configured filters is maintained. At the outset this does not contain any filters. To add a filter, its name must be specified along with the location in the list where it should be inserted. To add a new filter and make it the first to process incoming provenance, it should be inserted into location 0. For example:
 
 ```
 -> add filter IORuns 0
@@ -21,11 +21,9 @@ At this point, CycleAvoidance is located at index 0 and IORuns is located at ind
 Adding filter GraphFinesse... done
 ```
 
-Based on the list maintained by SPADE, data provenance will first be transformed by CycleAvoidance, then GraphFinesse, and finally by IORuns, before being delivered to storage.
-
+Based on the list maintained by **SPADE**, data provenance will first be transformed by CycleAvoidance, then GraphFinesse, and finally by IORuns, before being delivered to storage.
 
 ---
-
 
 ### Removing filters ###
 
@@ -36,13 +34,11 @@ To remove a filter, simply specify the index:
 Removing filter GraphFinesse... done
 ```
 
-
 ---
-
 
 ### Listing filters ###
 
-To show the list of filters currently attached to SPADE, use the following command:
+To show the list of filters currently attached to **SPADE**, use the following command:
 
 ```
 -> list filters
