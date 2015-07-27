@@ -1,4 +1,4 @@
-Below are instructions for creating SPADE packages for deployment on Mac or Linux:
+Below are instructions for creating **SPADE** packages for deployment on Mac or Linux:
 
 ### Mac OS X ###
 
@@ -9,7 +9,7 @@ sudo port install spade
 port pkg spade
 ```
 
-The above steps will create a SPADE `pkg` file for deployment on Mac OS X systems.
+The above steps will create a **SPADE** `pkg` file for deployment on Mac OS X systems.
 
 
 ### Linux ###
