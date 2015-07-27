@@ -9,7 +9,7 @@ yum install fuse fuse-devel fuse-libs
 
 ---
 
-The LinuxFUSE reporter is built automatically with `make` in the top-level SPADE directory. Before this reporter can be used, the option **user\_allow\_other** _must_ be enabled in the file `/etc/fuse.conf`.
+The LinuxFUSE reporter is built automatically with `make` in the top-level **SPADE** directory. Before this reporter can be used, the option **user\_allow\_other** _must_ be enabled in the file `/etc/fuse.conf`.
 
 
 ---
