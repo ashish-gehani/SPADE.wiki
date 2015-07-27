@@ -1,10 +1,10 @@
 The Audit reporter collects provenance from across the operating system using the Linux kernel's audit event stream of system calls.
 
-This reporter is built automatically when SPADE's top-level `make` command is issued.
+This reporter is built automatically when **SPADE**'s top-level `make` command is issued.
 
-Before this reporter can be used, the following commands must be executed. These commands only need to be executed once after SPADE is compiled.
+Before this reporter can be used, the following commands must be executed. These commands only need to be executed once after **SPADE** is compiled.
 
-The first command allows SPADE to configure the audit rules needed to generate the provenance graph. The second command launches the audit daemon. Finally, the last two commands grant SPADE access to the audit stream:
+The first command allows **SPADE** to configure the audit rules needed to generate the provenance graph. The second command launches the audit daemon. Finally, the last two commands grant **SPADE** access to the audit stream:
 
 ```
 sudo chmod ug+s `which auditctl`
@@ -25,11 +25,9 @@ to
 active = yes
 ```
 
-
 ---
 
-
-To activate the transformation of the audit event stream into provenance records, the following command must be executed in the SPADE controller:
+To activate the transformation of the audit event stream into provenance records, the following command must be executed in the **SPADE** controller:
 
 ```
 -> add reporter Audit
