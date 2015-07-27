@@ -2,7 +2,7 @@
 # _Requirements_ #
 
 -->
-This page lists the requirements for setting up SPADE on various operating systems. In all cases, the Oracle Java Development Kit (JDK) is required to compile SPADE. This can be downloaded from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/).
+This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Oracle Java Development Kit (JDK) is required to compile **SPADE**. This can be downloaded from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/).
 
 On Ubuntu 14.04, this can be installed with:
 
@@ -18,7 +18,7 @@ sudo apt-get install oracle-java8-installer
 
 ### Linux ###
 
-In addition to the JDK, building SPADE requires that you have Git installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/) and [FUSE](http://fuse.sourceforge.net/). On Ubuntu 14.04, all of these can be installed via the following command:
+In addition to the JDK, building **SPADE** requires that you have Git installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/) and [FUSE](http://fuse.sourceforge.net/). On Ubuntu 14.04, all of these can be installed via the following command:
 
 ```
 sudo apt-get install git libaudit-dev auditd libfuse-dev fuse
@@ -36,19 +36,17 @@ sudo yum install git audit fuse-devel fuse-libs
 
 ### Mac OS X ###
 
-If you are using Mac OS X, you will need Git to retrieve the SPADE source files. [Fuse4X](http://fuse4x.github.com/) is required, unless you already have [MacFUSE](http://code.google.com/p/macfuse/) installed. Using [MacPorts](http://www.macports.org/), you can install the required packages with the following command:
+If you are using Mac OS X, you will need Git to retrieve the **SPADE** source files. [Fuse4X](http://fuse4x.github.com/) is required, unless you already have [MacFUSE](http://code.google.com/p/macfuse/) installed. Using [MacPorts](http://www.macports.org/), you can install the required packages with the following command:
 
 ```
 sudo port install git fuse4x
 ```
 
-
 ---
-
 
 ### Windows ###
 
-On Windows, SPADE can be installed using [Cygwin](http://www.cygwin.com/). Detailed instructions on setting up Cygwin can be found on its homepage. The following Cygwin packages are required:
+On Windows, **SPADE** can be installed using [Cygwin](http://www.cygwin.com/). Detailed instructions on setting up Cygwin can be found on its homepage. The following Cygwin packages are required:
 
   * `gcc` (under the `Devel` category)
   * `gcc-core` (under the `Devel` category)
