@@ -6,12 +6,9 @@ It may be preferable to only collect provenance about a limited part of the file
 
 ---
 
-
-The MacFUSE reporter is built automatically with `make` in the top-level SPADE directory.
-
+The MacFUSE reporter is built automatically with `make` in the top-level **SPADE** directory.
 
 ---
-
 
 To use this reporter, the argument must specify the path where the FUSE filesystem will be mounted:
 
@@ -20,4 +17,4 @@ To use this reporter, the argument must specify the path where the FUSE filesyst
 Adding reporter MacFUSE... done
 ```
 
-Provided that no file or directory already exists at `/tmp/mountPoint`, the above command will mount the FUSE filesystem at `/tmp/mountPoint`. Any filesystem events that occur in this subtree will be monitored by SPADE and their provenance recorded. Information about the processes that generate the filesystem activity will also be collected and reported.
+Provided that no file or directory already exists at `/tmp/mountPoint`, the above command will mount the FUSE filesystem at `/tmp/mountPoint`. Any filesystem events that occur in this subtree will be monitored by **SPADE** and their provenance recorded. Information about the processes that generate the filesystem activity will also be collected and reported.
