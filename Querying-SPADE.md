@@ -1,4 +1,4 @@
-SPADE supports several types of queries. They are invoked using the query client, which is started with the following command:
+**SPADE** supports several types of queries. They are invoked using the query client, which is started with the following command:
 
 ```
 spade dig
@@ -28,7 +28,6 @@ Available commands:
 
 ---
 
-
 ### Finding provenance vertices ###
 
 The `getVertices()` class of queries finds all the provenance vertices that have specific properties. The properties are framed as a query expression that can be evaluated by the storage system.
@@ -42,9 +41,7 @@ Time taken for query: 158 ms
 
 In the case that the Neo4j storage is in use, the expressions can utilize the full [Lucene query syntax](http://lucene.apache.org/core/old_versioned_docs/versions/3_5_0/queryparsersyntax.html), including wildcards, lexicographic ranges, Boolean operators, fuzzy matching, and proximity searches.
 
-
 ---
-
 
 ### Finding paths between vertices ###
 
@@ -55,9 +52,7 @@ The `getPaths()` class of queries lets the user find all paths between two verti
 Time taken for query: 211 ms
 ```
 
-
 ---
-
 
 ### Retrieving lineage ###
 
@@ -75,9 +70,7 @@ For example, if the database contained **Artifact** vertices with the dates of b
 Time taken for query: 688 ms
 ```
 
-
 ---
-
 
 ### Listing results of queries ###
 
@@ -94,9 +87,7 @@ var3       | getLineage(1024, 1, ancestors)
 ----------------------------------------------
 ```
 
-
 ---
-
 
 ### Exporting results of queries ###
 
@@ -107,9 +98,7 @@ Query results can be exported to files in DOT format which can be rendered as im
 Exported var2 to /tmp/galileo_parents.dot
 ```
 
-
 ---
-
 
 ### Importing previously exported results ###
 
@@ -120,8 +109,6 @@ Existing files in DOT format can be imported to result variables in the graph. T
 Imported /tmp/galileo_parents.dot to var3
 ```
 
-
 ---
-
 
   * [An illustration of the use of the query command.](Example\ illustrating\ provenance\ querying)
