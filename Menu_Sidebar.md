@@ -27,5 +27,6 @@
 * [Querying SPADE](Querying SPADE)
   * [Illustrative example](Example illustrating provenance querying)
 * Miscellaneous
+  * [External Dependencies](Dependencies)
   * [ProvBench Traces](ProvBench Traces)
   * [Packaging Instructions](Packaging Instructions)
