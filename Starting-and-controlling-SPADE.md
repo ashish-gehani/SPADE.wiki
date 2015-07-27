@@ -1,10 +1,10 @@
-To start the SPADE server, use the following command (in the `SPADE/bin` directory):
+To start the **SPADE** server, use the following command (in the `SPADE/bin` directory):
 
 ```
 spade start
 ```
 
-This will start the SPADE server as a daemon. To instead start SPADE as a foreground process, use the following:
+This will start the **SPADE** server as a daemon. To instead start **SPADE** as a foreground process, use the following:
 
 ```
 spade debug
@@ -14,7 +14,7 @@ spade debug
 ---
 
 
-To start the controller used to configure the SPADE server, execute the following command (in the `SPADE/bin` directory):
+To start the controller used to configure the **SPADE** server, execute the following command (in the `SPADE/bin` directory):
 
 ```
 spade control
@@ -63,7 +63,7 @@ No sketches added
 ---
 
 
-To exit the controller without stopping the SPADE server, use the `exit` command:
+To exit the controller without stopping the **SPADE** server, use the `exit` command:
 
 ```
 -> exit
@@ -73,13 +73,13 @@ To exit the controller without stopping the SPADE server, use the `exit` command
 ---
 
 
-To stop the SPADE server completely, use the `shutdown` command:
+To stop the **SPADE** server, use the `shutdown` command:
 
 ```
 -> shutdown
 ```
 
-alternatively, SPADE can also be stopped using the following command (in the `SPADE/bin` directory):
+Alternatively, **SPADE** can also be stopped using the following command (in the `SPADE/bin` directory):
 
 ```
 spade stop
