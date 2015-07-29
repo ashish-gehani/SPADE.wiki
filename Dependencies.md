@@ -49,6 +49,7 @@
 |neo4j-shell-1.9.2.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |neo4j-udc-1.9.2.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |org.apache.servicemix.bundles.jline-0.9.94_1.jar|[Neo4j 1.9.2](http://neo4j.com)|
+|org.json-20120521.jar|[org.json 1.8](http://www.json.org/java/)|
 |restfb-1.6.14.jar|[RestFB 1.6.14](http://restfb.com)|
 |rhino-1.7R3.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |rrd4j-2.0.7.jar|[Neo4j 1.9.2](http://neo4j.com)|
