@@ -22,8 +22,8 @@
     * [Available filters](Available filters)
     * [Using filters](Using filters)
 * [Viewing provenance](Viewing provenance)
-  * [In a relational database](Viewing provenance in a relational database)
   * [In a graph database](Viewing provenance in a graph database)
+  * [In a relational database](Viewing provenance in a relational database)
 * [Querying SPADE](Querying SPADE)
   * [Illustrative example](Example illustrating provenance querying)
 * Miscellaneous
