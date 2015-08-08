@@ -16,5 +16,5 @@
 | <img src="photos/Manolis.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/mstamat">Manolis Stamatogiannakis</a> | Student <br/> Vrije University, Amsterdam <br/> (was International Fellow, SRI)
 | <img src="photos/Tariq.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/dawoodtariq">Dawood Tariq</a> | Software Engineer <br/> Microsoft <br/> (was International Fellow, SRI)
 | <img src="photos/Zaffar.jpg" width="140px"/> | <a href="http://lums.edu.pk/faculty-details.php/fareed.zaffar">Fareed Zaffar</a> | Assistant Professor <br/>  Lahore University of Management Sciences <br/> (was International Fellow, SRI)
-| <img src="photos/Zaman.jpg" | <a href="https://www.linkedin.com/in/hambudi">Muhammad Zaman</a> | Student <br/> Lahore University of Management Sciences <br/> (was Visiting Fellow, SRI)
+| <img src="photos/Zaman.jpg" width="140px"/> | <a href="https://www.linkedin.com/in/hambudi">Muhammad Zaman</a> | Student <br/> Lahore University of Management Sciences <br/> (was Visiting Fellow, SRI)
 | <img src="photos/Zhang.jpg" width="140px"/>     | <a href="http://csc.lsu.edu/~zhang/">Jian Zhang</a> | Assistant Professor <br/> Louisiana State University <br/> (was Postdoctoral Fellow, SRI)
