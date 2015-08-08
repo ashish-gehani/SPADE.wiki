@@ -13,7 +13,7 @@
 | <img src="photos/Qureshi.jpg" width="140px"/>   | <a href="https://www.linkedin.com/in/sharjeelqureshi">Sharjeel Qureshi</a> | Software Engineer <br/> Google <br/> (was International Fellow, SRI)
 | <img src="photos/Rajharhia.jpg" width="140px"/> | <a href="https://cs.stanford.edu/people/adityar/">Aditya Rajgarhia</a> | Founder <br/> Instahyre <br/> (was Student Associate, SRI)
 | <img src="photos/Sharif.jpg" width="140px"/>     | <a href="#">Hashim Sharif</a> | Student Associate, SRI
-| <img src="photos/Manolis.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/mstamat">Manolis Stamatogiannakis</a> | International Fellow, SRI
+| <img src="photos/Manolis.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/mstamat">Manolis Stamatogiannakis</a> | Student <br/> Vrije University, Amsterdam <br/> (was International Fellow, SRI)
 | <img src="photos/Tariq.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/dawoodtariq">Dawood Tariq</a> | Software Engineer <br/> Microsoft <br/> (was International Fellow, SRI)
 | <img src="photos/Zaffar.jpg" width="140px"/> | <a href="http://lums.edu.pk/faculty-details.php/fareed.zaffar">Fareed Zaffar</a> | Assistant Professor <br/>  Lahore University of Management Sciences <br/> (was International Fellow, SRI)
 || <a href="#">Muhammad Zaman</a> | Student <br/> Lahore University of Management Sciences <br/> (was Visiting Fellow, SRI)
