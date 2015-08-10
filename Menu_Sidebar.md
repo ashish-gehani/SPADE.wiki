@@ -29,4 +29,5 @@
 * Miscellaneous
   * [External Dependencies](Dependencies)
   * [ProvBench Traces](ProvBench Traces)
+  * [APT Traces](APT Traces)
   * [Packaging Instructions](Packaging Instructions)
