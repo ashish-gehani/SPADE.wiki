@@ -2,18 +2,18 @@ The Audit reporter collects provenance from across the operating system using th
 
 This reporter is built automatically when **SPADE**'s top-level `make` command is issued.
 
-Before this reporter can be used, the following commands must be executed. These commands only need to be executed once after **SPADE** is compiled.
+Before this reporter can be used, the below commands must be run. These commands only need to be executed once after **SPADE** is compiled. (**Note**: This will allow a normal user to configure and access the audit stream.)
 
-The first command allows **SPADE** to configure the audit rules needed to generate the provenance graph. The second command launches the audit daemon. Finally, the last two commands grant **SPADE** access to the audit stream:
+The first command allows users to configure the audit rules needed to generate the provenance graph. 
+The next two commands grant users access to the audit stream:
 
 ```
 sudo chmod ug+s `which auditctl`
-sudo auditd
 sudo chown root lib/spadeLinuxAudit
 sudo chmod ug+s lib/spadeLinuxAudit
 ```
 
-Further, to allow this reporter access to the audit stream, edit the file `/etc/audisp/plugins.d/af_unix.conf` and activate this plugin by changing the line that says
+To let the above utility access the audit stream, edit the file `/etc/audisp/plugins.d/af_unix.conf` and activate the plugin by changing the line that says
 
 ```
 active = no
