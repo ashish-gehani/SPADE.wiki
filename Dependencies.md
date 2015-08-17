@@ -9,6 +9,7 @@
 |bcprov-jdk16-140.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |commons-beanutils-1.8.0.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |commons-beanutils-core-1.8.0.jar|[Neo4j 1.9.2](http://neo4j.com)|
+|commons-codec-1.10.jar|[Codec 1.10](http://commons.apache.org/proper/commons-codec/)|
 |commons-collections-3.2.1.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |commons-configuration-1.6.jar|[Neo4j 1.9.2](http://neo4j.com)|
 |commons-digester-1.8.1.jar|[Neo4j 1.9.2](http://neo4j.com)|
