@@ -9,8 +9,8 @@ The next two commands grant users access to the audit stream:
 
 ```
 sudo chmod ug+s `which auditctl`
-sudo chown root lib/spadeLinuxAudit
-sudo chmod ug+s lib/spadeLinuxAudit
+sudo chown root lib/spadeSocketBridge
+sudo chmod ug+s lib/spadeSocketBridge
 ```
 
 To let the above utility access the audit stream, edit the file `/etc/audisp/plugins.d/af_unix.conf` and activate the plugin by changing the line that says
