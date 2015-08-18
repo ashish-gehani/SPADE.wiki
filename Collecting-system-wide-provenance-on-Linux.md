@@ -27,9 +27,20 @@ active = yes
 
 ---
 
-To activate the transformation of the audit event stream into provenance records, the following command must be executed in the **SPADE** controller:
+Filesystem reads and writes, as well as network connection sends and receives, can generate significant log overhead. In many contexts, knowledge that a process opened a file or made a network connection, suffices for understanding the provenance of data.
+
+By default, this reporter only tracks when files are opened for reading or writing, and when network connection are made or accepted. To report all filesystem reads and writes, the argument `fileIO=true` should be provided when starting the reporter with the **SPADE** controller. Similarly, to report all network sends and receives, the argument `netIO=true` should be used:
 
 ```
--> add reporter Audit
+-> add reporter Audit fileIO=true netIO=true
+Adding reporter Audit... done
+```
+
+---
+
+For debugging purposes, the intermediate Linux Audit records can be stored in a file using the `dump` argument. For example, to store the records in `/tmp/audit.log`, use the following command to start the reporter in the **SPADE** controller:
+
+```
+-> add reporter Audit dump=/tmp/audit.log
 Adding reporter Audit... done
 ```
