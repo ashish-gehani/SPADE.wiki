@@ -88,14 +88,20 @@ nmake /f Makefile.win _apached
 
 ---
 
-
-For **Postmark**, the following configuration settings were used for the benchmark:
+To install **Postmark** on Ubuntu, use
 
 ```
-Base number of files: 500
-Transactions: 500
-Files range between 500 bytes and 9.77 kilobytes in size
-Block sizes: read=512 bytes, write=512 bytes
+apt-get install postmark
+```
+
+The following configuration settings were used for the benchmark:
+
+```
+set number 500
+set transactions 500
+set size 500 10000
+set read 512
+set write 512
 ```
 
 
