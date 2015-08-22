@@ -1,8 +1,8 @@
-Below are provenance traces collected from three applications (Apache, BLAST, PostMark), each run on three operating systems (Linux, Mac OS X, and Windows). Each trace was collected using **SPADE** with a Linux / Mac OS X / Windows reporter and H2 SQL storage.
+The provenance traces below were collected from three applications (Apache, BLAST, PostMark), each run on three operating systems (Linux, Mac OS X, and Windows). Each trace was collected using **SPADE** with a Linux / Mac OS X / Windows reporter and H2 SQL storage.
 
 For more information about the workloads, please see:
 
-  * Hasnain Lakhani, Rashid Tahir, Azeem Aqil, Fareed Zaffar, Dawood Tariq, and Ashish Gehani, **Optimized Rollback and Re-computation**, _46th IEEE Hawaii International Conference on Systems Science (HICSS)_, IEEE Computer Society, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/HICSS-2013.Re-execution.pdf)]
+  * Ashish Gehani and Dawood Tariq, **Cross-Platform Provenance**, _1st Provenance Benchmark Challenge (ProvBench)_ affiliated with the _16th International Conference on Extending Database Technology (EDBT)_ and _16th International Conference on Database Theory (ICDT)_, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/PB-2013.Traces.pdf)]
 
 The provenance traces are provided in compressed SQL script format. This can be imported into most SQL databases.
 
@@ -88,13 +88,13 @@ nmake /f Makefile.win _apached
 
 ---
 
-To install **Postmark** on Ubuntu, use
+To install **Postmark** on Ubuntu, use:
 
 ```
 apt-get install postmark
 ```
 
-The following configuration settings were used for the benchmark:
+The following configuration settings were used when running the benchmark:
 
 ```
 set number 500
@@ -113,5 +113,4 @@ For **BLAST**, the input data set was downloaded from [ftp://ftp.ncbi.nlm.nih.go
 ```
 makeblastdb -in influenza.faa -parse_seqids -hash_index -out outputdb
 ```
-
 
