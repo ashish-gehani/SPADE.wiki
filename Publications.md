@@ -1,8 +1,12 @@
+  * Chao Yang, Guangliang Yang, Ashish Gehani, Vinod Yegneswaran, Dawood Tariq, and Guofei Gu, **Using Provenance Patterns to Vet Sensitive Behaviors in Android Apps**, _11th International Conference on Security and Privacy in Communication Networks (SecureComm)_, 2015. [[PDF](http://www.csl.sri.com/users/gehani/papers/SecureComm-2015.Dagger.pdf)]
+
   * Ashish Gehani and Dawood Tariq, **Provenance-Only Integration**, _6th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2014. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2014.Integration.pdf)]
 
   * Scott Moore, Ashish Gehani, and Natarajan Shankar, **Declaratively Processing Provenance Metadata**, _5th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_ affiliated with the _10th USENIX Symposium on Networked Systems Design and Implementation (NSDI)_, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2013.Datalog.pdf)]
 
   * Nathaniel Husted, Sharjeel Qureshi, Dawood Tariq, and Ashish Gehani, **Android Provenance: Diagnosing Device Disorders**, _5th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_ affiliated with the _10th USENIX Symposium on Networked Systems Design and Implementation (NSDI)_, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2013.Mobile.pdf)]
+
+  * Ashish Gehani and Dawood Tariq, **Cross-Platform Provenance**, _1st Provenance Benchmark Challenge (ProvBench)_ affiliated with the _16th International Conference on Extending Database Technology (EDBT)_ and _16th International Conference on Database Theory (ICDT)_, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/PB-2013.Traces.pdf)]
 
   * Hasnain Lakhani, Rashid Tahir, Azeem Aqil, Fareed Zaffar, Dawood Tariq, and Ashish Gehani, **Optimized Rollback and Re-computation**, _46th IEEE Hawaii International Conference on Systems Science (HICSS), IEEE Computer Society_, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/HICSS-2013.Re-execution.pdf)]
 
@@ -13,6 +17,12 @@
   * Dawood Tariq, Maisem Ali, and Ashish Gehani, **Towards Automated Collection of Application-Level Data Provenance**, _4th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_,  affiliated with the _23rd USENIX Annual Technical Conference (ATC)_, 2012. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2012.LLVM.pdf)]
 
   * Ashish Gehani, Dawood Tariq, Basim Baig, and Tanu Malik, **Policy-Based Integration of Provenance Metadata**, _12th IEEE International Symposium on Policies for Distributed Systems and Networks (POLICY)_, 2011. [[PDF](http://www.csl.sri.com/users/gehani/papers/POLICY-2011.Integration.pdf)]
+
+---
+
+_Note: The papers above use SPADEv2, while those below use SPADEv1 or its predecessors._
+
+---
 
   * Dawood Tariq, Basim Baig, Ashish Gehani, Salman Mahmood, Rashid Tahir, Azeem Aqil, and Fareed Zaffar, **Identifying the Provenance of Correlated Anomalies**, _26th ACM Symposium on Applied Computing (SAC)_, 2011. [[PDF](http://www.csl.sri.com/users/gehani/papers/SAC-2011.Bridge.pdf)]
 
@@ -39,4 +49,3 @@ Below papers did not use SPADEv2.
   * Ashish Gehani and Ulf Lindqvist, **Bonsai: Balanced Lineage Authentication**, _23rd Annual Computer Security Applications Conference (ACSAC), IEEE Computer Society_, 2007. [[PDF](http://www.csl.sri.com/users/gehani/papers/ACSAC-2007.Bonsai.pdf)]
 
 * Ashish Gehani and Ulf Lindqvist, **VEIL: A System for Certifying Video Provenance**, _9th IEEE International Symposium on Multimedia (ISM)_, 2007. [[PDF](http://www.csl.sri.com/users/gehani/papers/ISM-2007.VEIL.pdf)]
-
