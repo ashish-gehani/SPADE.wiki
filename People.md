@@ -12,7 +12,7 @@
 | <img src="photos/Nistor.jpg" width="140px"/>    | <a href="http://www.cs.cmu.edu/~lnistor/">Ligia Nistor</a> | Senior Member of Technical Staff <br/> Oracle <br/> (was Student Associate, SRI)
 | <img src="photos/Qureshi.jpg" width="140px"/>   | <a href="https://www.linkedin.com/in/sharjeelqureshi">Sharjeel Qureshi</a> | Software Engineer <br/> Google <br/> (was International Fellow, SRI)
 | <img src="photos/Rajharhia.jpg" width="140px"/> | <a href="https://cs.stanford.edu/people/adityar/">Aditya Rajgarhia</a> | Founder <br/> Instahyre <br/> (was Student Associate, SRI)
-| <img src="photos/Sharif.jpg" width="140px"/>     | <a href="#">Hashim Sharif</a> | Student Associate, SRI
+| <img src="photos/Sharif.jpg" width="140px"/>     | <a href="https://www.linkedin.com/pub/hashim-sharif/a2/295/715">Hashim Sharif</a> | Student <br/> University of Illinois, Urbana-Champaign <br/> (was Student Associate, SRI)
 | <img src="photos/Manolis.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/mstamat">Manolis Stamatogiannakis</a> | Student <br/> Vrije University, Amsterdam <br/> (was International Fellow, SRI)
 | <img src="photos/Tariq.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/dawoodtariq">Dawood Tariq</a> | Software Engineer <br/> Microsoft <br/> (was International Fellow, SRI)
 | <img src="photos/Zaffar.jpg" width="140px"/> | <a href="http://lums.edu.pk/faculty-details.php/fareed.zaffar">Fareed Zaffar</a> | Assistant Professor <br/>  Lahore University of Management Sciences <br/> (was International Fellow, SRI)
