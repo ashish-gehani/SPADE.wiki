@@ -2,8 +2,10 @@
 | ------------- |:-------------:|:-----:|
 | <img src="photos/Ali.jpg" width="140px"/>       | <a href="http://www.linkedin.com/pub/maisem-ali/14/9ba/25">Maisem Ali</a> | Software Engineer<br />Microsoft <br/> (was International Fellow, SRI)
 | <img src="photos/Baig.jpg" width="140px"/>      | <a href="http://www.cs.stonybrook.edu/~mbaig/">Basim Baig</a> | Student <br/> Stony Brook University <br/> (was International Fellow, SRI)
+| <img src="photos/Bayram.jpg" width="140px"/>    | <a href="http://dataengineering.org/ubayram/">Ulya Bayram</a> | Student <br/> University of Cincinnatiy <br/> (was Student Associate, SRI)
 | <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Senior Computer Scientist, SRI
 | <img src="photos/Husted.jpg" width="140px"/>    | <a href="https://www.linkedin.com/pub/nathaniel-husted/85/9bb/405">Nathaniel Husted</a> | Scientist <br/> Naval Surface Warfare Center <br/> (was Student Associate, SRI)
+| <img src="photos/Irshad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/pub/nathaniel-husted/85/9bb/405">Hassaan Irshad</a> | International Fellow, SRI
 | <img src="photos/Kazmi.jpg" width="140px"/>     | <a href="http://www.csl.sri.com/people/hasanat/">Hasanat Kazmi</a> | International Fellow, SRI
 | <img src="photos/Kim.jpg" width="140px"/>       | <a href="http://www.csl.sri.com/people/kim">Minyoung Kim</a> | Computer Scientist, SRI
 | <img src="photos/Kirchner.jpg" width="140px"/>  | <a href="https://www.linkedin.com/in/fkirchner">Florent Kirchner</a> | Head of Laboratory <br/> CEA <br/> (was Postdoctoral Fellow, SRI)
