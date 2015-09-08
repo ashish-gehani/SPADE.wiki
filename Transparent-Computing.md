@@ -1,4 +1,4 @@
-### SRI TA1 Provenance Data Model
+### Provenance Data Model
 
 This page describes data generated using **SPADE** configured with the Linux Audit Reporter and OPM2PROV Filter.
 
