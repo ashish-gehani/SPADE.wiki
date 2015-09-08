@@ -32,13 +32,13 @@ The data can be serialized in a variety of formats (including Neo4j, SQL, and Gr
 |_WasGeneratedBy_|||
 ||`operation`|can be one of: <br> `write` - data was transferred from process to file <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `ioctl` - process changed file's metadata <br> `chmod` - process changed file's permissions|
 ||`time`|when the event occurred|
-||`size`|only for operations `write`/`send`, the number of bytes that were written/sent|
+||`size`|only for operations `write` and `send`, the number of bytes transferred|
 ||`mode`|only for operation `chmod`, the permissions that were applied|
 ||||
 |_Used_|||
 ||`operation`|can be one of: <br> `read` - data was transferred from file to process <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established|
 ||`time`|when the event occurred|
-||`size`|only for operations `read`/`recv`, the number of bytes that were read/received|
+||`size`|only for operations `read` and `recv`, the number of bytes transferred|
 ||||
 |_WasDerivedFrom_|||
 ||`operation`|can be one of: <br> `rename` - the same entity has a new name <br> `link` - a new name can be used to refer to the old entity|
