@@ -1,0 +1,46 @@
+### SRI TA1 Provenance Data Model
+
+This page describes data generated using **SPADE** configured with the Linux Audit Reporter and OPM2PROV Filter.
+
+The table below outlines the key-value annotations that decorate the W3C PROV elements generated.
+
+The data can be serialized in a variety of formats (including Neo4j, SQL, and Graphviz).
+
+|PROV element|Annotation Key|Annotation Value's semantics|
+|---|---|---|
+||||
+|_Activity_|||
+||`name`|command used to invoke program|
+||`pid`|operating system process identifier|
+||`ppid`|parent's process identifier|
+||`uid`|operating system identifier of user that ran the program|
+||`gid`|operating system identifier of user's group when they ran the program|
+||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem|
+||`cwd`|current working directory of user (in the shell when they ran the program)|
+||`commandline`|program name and arguments provided|
+||||
+|_Entity_|||
+||`path`|location in the local filesystem|
+||`filename`|only for subtype `file`, name of the file that was operated on|
+||`version`|how many times file has been written since being opened|
+||`subtype`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows
+||||
+|_WasInformedBy_|||
+||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `setuid` - process ownership changed
+||`time`|when the event occurred|
+||||
+|_WasGeneratedBy_|||
+||`operation`|can be one of: <br> `write` - data was transferred from process to file <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `ioctl` - process changed file's metadata <br> `chmod` - process changed file's permissions|
+||`time`|when the event occurred|
+||`mode`|only for operation `chmod`, the permissions that were applied|
+||||
+|_Used_|||
+||`operation`|can be one of: <br> `read` - data was transferred from file to process <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established|
+||`time`|when the event occurred|
+||||
+|_WasDerivedFrom_|||
+||`operation`|can be one of: <br> `rename` - the same entity has a new name <br> `link` - a new name can be used to refer to the old entity|
+||`time`|when the event occurred|
+||||
+
+**NOTE**: Though operation values resemble system call names, the semantics are different. In particular, they are provenance-oriented, with multiple calls mapped to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`), and system calls interpreted in the provenance context (such as _dup()_ resulting in a new file descriptor resolving to an old path during _read()_ / _write()_ operations, for example).
