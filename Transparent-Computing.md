@@ -45,4 +45,4 @@ The data can be serialized in a variety of formats (including Neo4j, SQL, and Gr
 ||`time`|when the event occurred|
 ||||
 
-**NOTE**: Though operation values resemble system call names, the semantics are different. In particular, they are provenance-oriented, with multiple calls mapped to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`), and system calls interpreted in the provenance context (such as _dup()_ resulting in a new file descriptor resolving to the old path during _read()_ and _write()_ calls, for example).
+**NOTE**: Though operation values resemble system call names, the semantics are different. In particular, they are provenance-oriented, with multiple calls mapped to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`), and system calls interpreted in the provenance context (such as _dup()_ resulting in a new file descriptor resolving to the old path during _read()_ and _write()_ calls).
