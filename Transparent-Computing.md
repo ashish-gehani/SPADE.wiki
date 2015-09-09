@@ -30,7 +30,7 @@ The data can be serialized in a variety of formats (including Neo4j, SQL, and Gr
 ||`time`|when the event occurred|
 ||||
 |_WasGeneratedBy_|||
-||`operation`|can be one of: <br> `write` - data was transferred from process to file <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `ioctl` - process changed file's metadata <br> `chmod` - process changed file's permissions|
+||`operation`|can be one of: <br> `write` - data was transferred from process to file <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `chmod` - process changed file's permissions|
 ||`time`|when the event occurred|
 ||`size`|only for operations `write` and `send`, the number of bytes transferred|
 ||`mode`|only for operation `chmod`, the permissions that were applied|
