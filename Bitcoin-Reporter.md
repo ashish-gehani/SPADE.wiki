@@ -28,7 +28,7 @@ bitcoind takes considerable time to download whole blockchain from swarm. As per
 
 ### Import blockchain offline
 
-As per time of writing, blockchain is over 55 GB in its binary format. That expands to upto 200 GB when transmitted over RPC. When translated to SPADE's internal database model, this can add upto 1.5 billion properties in database. Creating such a huge database quickly and reliably is a daunting task. Therefore, we have utility tools to streamline this process. To use our blockchain importer you can use bin/bitcoin/bitcoin' binary in SPADE. All available commands and their descriptions can be found by executing 'bin/bitcoin/bitcoin help'.
+As per time of writing, blockchain is over 55 GB in its binary format. That expands to upto 200 GB when transmitted over RPC. When translated to SPADE's internal database model, this can add upto 1.5 billion properties in database. Creating such a huge database quickly and reliably is a daunting task. Therefore, we have utility tools to streamline this process. To use our blockchain importer you can use `bin/bitcoin/bitcoin' binary in SPADE. All available commands and their descriptions can be found by executing 'bin/bitcoin/bitcoin help'.
 
 Essentially, you can run `bitcoin init <ending block index> <path to Neo4j database>` to bootstrap a database that can be then used inside SPADE. After you have generated the database, you may run `bitcoin clean` to cleanup caches that were used to create the database. 
 
