@@ -32,6 +32,6 @@ As per time of writing, blockchain is over 55 GB in its binary format. That expa
 
 Essentially, you can run `bitcoin init <ending block index> <path to Neo4j database>` to bootstrap a database that can then be used inside SPADE. After you have generated the database, you may run `bitcoin clean` to cleanup caches that were used to create the database. 
 
-### Use SPADE deamon and bitcoin repoter
+### Use Bitcoin reporter
 
 After you have bootstrapped the database, you can attach it to SPADE system and use all the functionalities on it that are offered by SPADE. As blocks keep on adding to the blockchain, you can also add more blocks to it using Bitcoin reporter. You can attach bitcoin reporter to spade by using control client using similar command: `add reporter Bitcoin start=<starting block index> end=<ending block index>`. Naturally, you would like to set `starting block index` to be one more than the `ending block index` set when using bitcoin init utility.
