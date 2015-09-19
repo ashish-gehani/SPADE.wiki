@@ -22,7 +22,7 @@ rest=1
 txindex=1
 ```
 
-Please be advised that this RPC server will be queryable on the network. To tighten security, you can set `rpcallowip` to your local IP. `server=1` runs bitcoind in server mode, `daemon=1` automatically runs bitcoind as daemon whereas `rest=1` exposes unauthenticated RPC server that is used by SPADE to get information regarding blocks. `txindex=1` makes bitcoind retain all transaction even after it has confirmed validity of block. 
+Please be advised that this RPC server will be queryable on the network. To tighten security, you can set `rpcallowip` to your local IP. `server=1` runs bitcoind in server mode, `daemon=1` automatically runs bitcoind as daemon whereas `rest=1` exposes unauthenticated RPC server that is used by SPADE to get information regarding blocks. `txindex=1` makes bitcoind retain all transactions even after it has confirmed validity of block. 
 
 bitcoind takes considerable time to download whole blockchain from swarm. As per time of writing, a highly connected node with public IP and a gigabit connection took more than 24 hours to download whole blockchain. You can track progress of blockchain download by running `bitcoin-cli getblockcount` in terminal. This will show number of blocks that have been downloaded, verified and are available for SPADE to query. You can use SPADE with any number of available blocks.
 
