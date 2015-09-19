@@ -2,7 +2,7 @@ You can use **SPADE** to collect provenance of all transactions reported in bloc
 
 ### Setup full bitcoin node locally
 
-SPADE uses unauthenticated RPC calls to query block information from bitcoind (bitcoin's daemon program). For security reasons, these RPC calls are only served on local machine. Therefore you are required to run bitcoind on same machine where SPADE is running. Furthermore, you will be required to run a full bitcoin node as we will querying all transactions ever made in history. 
+SPADE uses unauthenticated RPC calls to query block information from bitcoind (bitcoin's daemon program). For security reasons, these RPC calls are only served on local machine. Therefore you are required to run bitcoind on same machine where SPADE is running. Furthermore, you will be required to run a full bitcoin node as we will be querying all transactions ever made in history. 
 
 You can follow these steps to install bitcoind on Ubuntu 14.04 LTS:
 
