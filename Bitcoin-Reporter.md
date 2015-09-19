@@ -26,7 +26,7 @@ Please be advised that this RPC server will be queryable on the network. To tigh
 
 bitcoind takes considerable time to download whole blockchain from swarm. As per time of writing, a highly connected node with public IP and a gigabit connection took more than 24 hours to download whole blockchain. You can track progress of blockchain download by running `bitcoin-cli getblockcount` in terminal. This will show number of blocks that have been downloaded, verified and are available for SPADE to query. You can use SPADE with any number of available blocks.
 
-### Run SPADE's Bitcoin Init utility to import major part of blockchain quickly
+### Import blockchain offline
 
 As per time of writing, blockchain is over 55 GB in its binary format. That expands to upto 200 GB when transmitted over RPC. When translated to SPADE's internal database model, this can add upto 1.5 billion properties in database. Creating such a huge database quickly and reliably is a daunting task. Therefore, we have utility tools to streamline this process. To use our blockchain importer you can use bin/bitcoin/bitcoin' binary in SPADE. All available commands and their descriptions can be found by executing 'bin/bitcoin/bitcoin help'.
 
