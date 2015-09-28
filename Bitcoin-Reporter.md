@@ -2,36 +2,35 @@ You can use **SPADE** to collect provenance of all transactions reported in bloc
 
 ### Setup full bitcoin node locally
 
-SPADE uses unauthenticated RPC calls to query block information from bitcoind (bitcoin's daemon program). For security reasons, these RPC calls are only served on local machine. Therefore you are required to run bitcoind on same machine where SPADE is running. Furthermore, you will be required to run a full bitcoin node as we will be querying all transactions ever made in history. 
-
 You can follow these steps to install bitcoind on Ubuntu 14.04 LTS:
 
 ```
 sudo apt-add-repository ppa:bitcoin/bitcoin
 sudo apt-get update
 sudo apt-get install bitcoind
+cp SPADE/cfg/bitcoin.conf ~/.bitcoin/bitcoin.conf
+bitcoind
 ```
 
-create `~/.bitcoin/bitcoin.conf` and paste these configs:
+bitcoind takes considerable time to download whole blockchain from swarm. You can track progress of blockchain download by running 
+
+```bitcoin-cli getblockcount```
+
+### Bootstrapping blockchain storage
+
+Using this optional command, you can quickly build a Neo4j storage that can be used inside SPADE:
 
 ```
-rpcallowip=0.0.0.0
-server=1
-daemon=1
-rest=1
-txindex=1
+./bin/blockchain init <ending block height> <path to Neo4j database>
 ```
-
-Please be advised that this RPC server will be queryable on the network. To tighten security, you can set `rpcallowip` to your local IP. `server=1` runs bitcoind in server mode, `daemon=1` automatically runs bitcoind as daemon whereas `rest=1` exposes unauthenticated RPC server that is used by SPADE to get information regarding blocks. `txindex=1` makes bitcoind retain all transactions even after it has confirmed validity of block. 
-
-bitcoind takes considerable time to download whole blockchain from swarm. As per time of writing, a highly connected node with public IP and a gigabit connection took more than 24 hours to download whole blockchain. You can track progress of blockchain download by running `bitcoin-cli getblockcount` in terminal. This will show number of blocks that have been downloaded, verified and are available for SPADE to query. You can use SPADE with any number of available blocks.
-
-### Import blockchain offline
-
-As per time of writing, blockchain is over 55 GB in its binary format. That expands to up to 200 GB when transmitted over RPC. When translated to SPADE's internal database model, this can add up to 1.5 billion properties in database. Creating such a huge database quickly and reliably is a daunting task. Therefore, we have utility tools to streamline this process. To use our blockchain importer you can use `bin/bitcoin/bitcoin` binary in SPADE. All available commands and their descriptions can be found by executing `bin/bitcoin/bitcoin help`.
-
-Essentially, you can run `bitcoin init <ending block index> <path to Neo4j database>` to bootstrap a database that can then be used inside SPADE. After you have generated the database, you may run `bitcoin clean` to cleanup caches that were used to create the database. 
+This command will create a storage starting from genesis block upto the end block height provided.
 
 ### Use Bitcoin reporter
 
-After you have bootstrapped the database, you can attach it to SPADE system and use all the functionalities on it that are offered by SPADE. As blocks keep on adding to the blockchain, you can also add more blocks to it using Bitcoin reporter. You can attach bitcoin reporter to SPADE by using SPADE control client and using similar command: `add reporter Bitcoin start=<starting block index> end=<ending block index>`. Naturally, you would like to set `starting block index` to be one more than the `ending block index` set when using bitcoin init utility.
+You can attach bitcoin reporter to SPADE by using SPADE control client and using similar command: 
+
+```add reporter Bitcoin start=<starting block height> end=<ending block height>```
+
+Both ```start``` and ```end``` are optional. If no ```start``` is provided then reporter will start collecting provenance from genesis block. If no ```end``` is provided, reporter keeps on polling for new blocks unless reporter is manually removed using the controller using this command:
+
+```remove reporter Bitcoin```
