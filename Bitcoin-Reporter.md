@@ -1,6 +1,6 @@
 You can use **SPADE** to collect provenance of all transactions reported in blockchain. To do so, follow these steps:
 
-### Setup full bitcoin node locally
+### Install bitcoin
 
 You can follow these steps to install bitcoind on Ubuntu 14.04 LTS:
 
@@ -18,7 +18,7 @@ bitcoind takes considerable time to download whole blockchain from swarm. You ca
 
 ### Bootstrapping blockchain storage
 
-Using this optional command, you can quickly build a Neo4j storage that can be used inside SPADE:
+Using this optional step, you can quickly build a Neo4j storage that can be used inside SPADE. You can use following command to create storage:
 
 ```
 ./bin/blockchain init <ending block height> <path to Neo4j database>
