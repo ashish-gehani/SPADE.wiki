@@ -1,8 +1,8 @@
-You can use **SPADE** to collect provenance of all transactions reported in blockchain. To do so, follow these steps:
+You can use **SPADE** to collect provenance of all transactions reported in blockchain by following these steps:
 
 ### Install bitcoin
 
-You can follow these steps to install bitcoind on Ubuntu 14.04 LTS:
+You can follow these steps to install bitcoin on Ubuntu 14.04 LTS:
 
 ```
 sudo apt-add-repository ppa:bitcoin/bitcoin
@@ -23,7 +23,7 @@ Using this optional step, you can quickly build a Neo4j storage that can be used
 ```
 ./bin/blockchain init <ending block height> <path to Neo4j database>
 ```
-This command will create a storage starting from genesis block upto the end block height provided.
+This command will create a storage starting from genesis block up to the end block height provided.
 
 ### Use Bitcoin reporter
 
