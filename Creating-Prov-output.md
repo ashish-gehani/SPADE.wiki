@@ -7,7 +7,7 @@ The Prov storage allows outputting the provenance data in the following two form
 Following is the command to add Prov storage:
 
 ```
-add storage Prov outFile=<filepath.extension> ns1prefix=rdfsFile1 ns2prefix=rdfsFile2 ...
+add storage Prov outFile=<filepath.extension> <ns1prefix>=<rdfsFile1> <ns2prefix>=<rdfsFile2> ...
 ```
 
 `outFile` key must be given to specify the output file. The extension of the output file is used to determine in which format to output the data. Use `.provn` extension for PROV-N format and `.ttl` extension for PROV-O format.
