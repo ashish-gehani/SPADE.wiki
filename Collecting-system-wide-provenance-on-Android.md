@@ -1,6 +1,6 @@
 This page will guide you through setting up **SPADE** for use with Android.
 
-## Emulation Platform Requirements ##
+## Emulation platform requirements ##
 
 Please ensure that you have the following installed on your Linux / Mac OS X system:
 
