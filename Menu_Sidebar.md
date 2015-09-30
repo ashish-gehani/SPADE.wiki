@@ -6,6 +6,7 @@
   * [Storing provenance in a graph database](Storing provenance in a Neo4j graph database)
   * [Storing provenance in a relational database](Storing provenance in a SQL relational database)
   * [Creating Graphviz output](Creating Graphviz output)
+  * [Creating Prov output](Creating Prov output)
 * [Collecting provenance](Collecting provenance)
   * Across the operating system
     * [On Mac OS X](Collecting system-wide provenance on Mac OS X)
