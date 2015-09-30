@@ -38,10 +38,10 @@ Adding reporter Audit... done
 
 ---
 
-For debugging purposes, the intermediate Linux Audit records can be stored in a file using the `outputFile` argument. For example, to store the records in `/tmp/audit.log`, use the following command to start the reporter in the **SPADE** controller:
+For debugging purposes, the intermediate Linux Audit records can be stored in a file using the `outputLog` argument. For example, to store the records in `/tmp/audit.log`, use the following command to start the reporter in the **SPADE** controller:
 
 ```
--> add reporter Audit outputFile=/tmp/audit.log
+-> add reporter Audit outputLog=/tmp/audit.log
 Adding reporter Audit... done
 ```
 
@@ -50,6 +50,6 @@ Adding reporter Audit... done
 The Audit reporter can also read audit data from an input file (specified as an argument) instead of reading system audit data. You can pass your own audit data file to Audit reporter using the following command:
 
 ```
--> add reporter Audit inputFile=/tmp/audit.log
+-> add reporter Audit inputLog=/tmp/audit.log
 Adding reporter Audit... done
 ```
