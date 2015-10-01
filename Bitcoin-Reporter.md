@@ -21,9 +21,13 @@ bitcoind takes considerable time to download whole blockchain from swarm. You ca
 Using this **optional** step, you can quickly build a Neo4j storage that can be used inside SPADE. You can use following command to create storage:
 
 ```
-./bin/blockchain init <ending block height> <path to Neo4j database>
+./bin/blockchain init <path to Neo4j database> |<ending block height>|
 ```
-This command will create a storage starting from genesis block up to the end block height provided.
+This command will create a storage starting from genesis block up to the end block height provided. If no end block is provided, the ending block height is dynamically set as the maximum block height that bitcoind reports. You can check the last block that is in a database by using following command:
+
+```
+./bin/blockchain height <path to Neo4j database>
+```
 
 ### Use Bitcoin reporter
 
