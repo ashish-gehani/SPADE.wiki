@@ -10,18 +10,19 @@ The following will appear:
 SPADE 2.0 Query Client
 
 Available commands:
-       <result> = getVertices(expression)
-       <result> = getEdges(expression)
-       <result> = getPaths(src_id, dst_id, max_length)
-       <result> = getLineage(id, depth, direction)
-       <result> = getLineage(id, depth, direction, expression)
-       <result> = <result>.getChildren(expression)
-       <result> = <result>.getParents(expression)
-       <result>.showVertices(expression)
-       <result> = import(path)
-       <result>.export(path)
-       list
-       exit
+	<result> = getVertices(expression)
+	<result> = getEdges(source vertex id, destination vertex id)
+	<result> = getPaths(source vertex id, destination vertex id, maximum length)
+	<result> = getLineage(vertex id, depth, direction)
+	<result> = getLineage(vertex id, depth, direction, terminating expression)
+	<result> = getLineage(<result>, depth, direction)
+	<result> = getLineage(<result>, depth, direction, terminating expression)
+	<result> = <result>.getChildren(expression)
+	<result> = <result>.getParents(expression)
+	<result>.showVertices(annotation 1, annotation 2, ....)
+	list
+	export <result> <path>
+	exit
 
 ->
 ```
@@ -58,9 +59,9 @@ Time taken for query: 211 ms
 
 The `getLineage()` class of queries is used find the ancestors or descendants of a specific provenance vertex.
 
-  * The first argument is the `vertex id` used by the storage system to identify the starting vertex for the query.
+  * The first argument is the `vertex id` used by the storage system to identify the starting vertex for the query. You can also pass in the result from a previous call as first argument.
   * The second argument is the maximum number of levels of the graph that should be returned.
-  * The third argument is either `ancestors` or `descendants` to indicate whether to return the vertices from which the specified one was derived or the vertices which used the specified vertex.
+  * The third argument is either `ancestors` or `descendants` to indicate whether to return the vertices from which the specified one was derived or the vertices which used the specified vertex. You can also you `ance` or `desc` to represent `ancestors` and `descendants` respectively.
   * The fourth argument is optional and specifies the expression on which the lineage should terminate.
 
 For example, if the database contained **Artifact** vertices with the dates of birth of people and **WasDerivedFrom** edges from children to parents, this query could be used to find Galileo's parents:
