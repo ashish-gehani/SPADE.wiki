@@ -19,3 +19,5 @@ The storage can simply be removed using the command:
 ```
 remove storage Prov
 ```
+
+NOTE: The use of OPM2Prov filter is a must with this storage.
