@@ -24,7 +24,7 @@ At this point, PROV metadata sent to the kernel will result in corresponding ele
 ---
 
 
-To specify that a **SPADE** reporter's annotation keys are drawn from a particular namespace, the prefix and RDF schema can be provided. For example, the namespace prefix `audit` can be defined to correspond to the RDF schema `https://spade.csl.sri.com/rdf/audit.rdfs`:
+To specify that a **SPADE** reporter's annotation keys are drawn from a particular namespace, the prefix and RDF schema can be provided. For example, the namespace prefix `audit` can be defined to correspond to the RDF schema `http://spade.csl.sri.com/rdf/audit.rdfs`:
 
 ```
 add storage Prov output=/tmp/provenance.ttl audit=http://spade.csl.sri.com/rdf/audit.rdfs
