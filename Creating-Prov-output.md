@@ -1,23 +1,54 @@
-The Prov storage allows outputting the provenance data in the following two formats:
+**SPADE** includes support for sending all provenance metadata from its kernel to a single file in [_W3C PROV-N_](http://www.w3.org/TR/prov-n) or [_W3C PROV-O_](http://www.w3.org/TR/prov-o) format.
 
-1) PROV-N [http://www.w3.org/TR/prov-n]
+To do this, add the Prov storage before sending provenance metadata (by adding a **SPADE** reporter). The `output` file's extension determines whether the serialization will be in PROV-N or PROV-O format.
 
-2) PROV-O [http://www.w3.org/TR/prov-o]
-
-Following is the command to add Prov storage:
+For output in PROV-N format, to a file named `/tmp/provenance`, use the _.provn_ extension:
 
 ```
-add storage Prov outFile=<filepath.extension> <ns1prefix>=<rdfsFile1> <ns2prefix>=<rdfsFile2> ...
+-> add storage Prov output=/tmp/provenance.provn
+
+Adding storage Prov... done
 ```
 
-`outFile` key must be given to specify the output file. The extension of the output file is used to determine in which format to output the data. Use `.provn` extension for PROV-N format and `.ttl` extension for PROV-O format.
-
-The remaining arguments are optional. They are used to specify the namespace prefixes to be used and the rdf schema files corresponding to each of the namespace prefix given. In each key value pair, key is the namepsace prefix and value is the filesystem path or url to a rdf schema file. Each rdf schema file specified is read and RDFS properties defined in it are extracted. These extracted properties are the annotations used for the vertices and edges. For example, if you are using Audit reporter then you would need to pass as argument to Prov storage the rdfs schema file of Audit reporter. Note: The namespace prefixes `prov` and `data` are reserved and cannot be used.
-
-The storage can simply be removed using the command:
+For output in PROV-O format, to a file named `/tmp/provenance`, use the _.ttl_ extension:
 
 ```
-remove storage Prov
+-> add storage Prov output=/tmp/provenance.ttl
+
+Adding storage Prov... done
 ```
 
-NOTE: The use of OPM2Prov filter is a must with this storage.
+At this point, PROV metadata sent to the kernel will result in corresponding elements in the `/tmp/provenance.provn` or `/tmp/provenance.ttl` file. (Note that the file will be overwritten if it already existed.)
+
+
+---
+
+
+To specify that a **SPADE** reporter's annotation keys are drawn from a particular namespace, the prefix and RDF schema can be provided. For example, the namespace prefix `audit` can be defined to correspond to the RDF schema `https://spade.csl.sri.com/rdf/audit.rdfs`:
+
+```
+add storage Prov output=/tmp/provenance.ttl audit=https://spade.csl.sri.com/rdf/audit.rdfs
+
+Adding storage Prov... done
+```
+
+**Note:** The namespace prefixes `prov` and `data` are reserved and cannot be specified.
+
+---
+
+To stop further provenance metadata from being sent to the file, the Prov storage can be removed:
+
+```
+-> remove storage Prov
+Shutting down storage Prov... done
+```
+
+---
+
+**Note:** Only PROV elements are emitted. To translate OPM into a PROV embedding, use the _OPM2PROV_ filter:
+
+```
+add filter OPM2PROV 0
+
+Adding filter OPM2PROV... done
+```
