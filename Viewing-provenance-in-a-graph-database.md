@@ -1,9 +1,8 @@
-Neoclipse allows users to connect to and visualize Neo4j graph databases. To begin, download [Neoclipse 1.9.1](https://github.com/neo4j-contrib/neoclipse) for your operating system. (Note that the version of Neoclipse must correspond to the version of Neo4j used by **SPADE**.)
+Neo4j bundle allows users to connect to and visualize Neo4j graph databases. To begin, download [Neo4j 2.2.x](http://neo4j.com/download/other-releases/) for your operating system. (Note that the version of Neoclipse must correspond to the version of Neo4j used by **SPADE**.)
 
-  1. Start Neoclipse.
-  1. In the **Connections** window, create a new connection by clicking on the **New Connection** toolbar button.
-  1. Enter the desired name for the database.
-  1. For **URI**, enter the path to the Neo4j database on your disk.
-  1. Click **OK** to save the connection settings.<p align='center'><img src='img/neoclipse_create_connection.png' /></p>
-  1. In the **Connections** window, select the newly-created connection.
-  1. In the **Database graph** window, click on the **Start/Connect database** toolbar button. The Neo4j graph database will now appear in this window.<p align='center'><img src='img/neoclipse_browse_database.png' /></p>
+  1. Extract the tarball and edit file '''conf/neo4j-server.properties''' and set '''org.neo4j.server.database.location''' to the location of your Neo4j database.
+  1. Run Neo4j server by running '''bin/neo4j start''' command.
+  1. Navigate to '''http://localhost:7474''' in your browser.
+  1. Login using default credentials (neo4j/neo4j). You will be asked to set a new password when you login for the first time.<p align='center'><img src='img/neo4j_web_firstscreen.png' /></p>
+  1. A bar on the top asks your premission for sharing non‑sensitive data. Either select "Yes, I'm happy to help!" or "Sorry no, but good luck". The panel to issue queries to serach the databse is hidden behind this bar.
+  1. Using the panel on the left, you can click on "VERTEX" and it will show a part of graph. You can load entire graph by using '''MATCH (n:VERTEX) RETURN n;''' query.<p align='center'><img src='img/neo4j_web_visualize.png' /></p>
