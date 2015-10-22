@@ -21,6 +21,7 @@ Available commands:
 	<result> = <result>.getParents(expression)
 	<result>.showVertices(annotation 1, annotation 2, ....)
 	list
+	storage Neo4j|SQL (default: Neo4j)
 	export <result> <path>
 	exit
 
