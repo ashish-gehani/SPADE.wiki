@@ -55,9 +55,9 @@ Adding reporter Audit... done
 
 ### Using a saved log
 
-Instead of collecting Linux Audit records from the running system, a previously saved log can be used by specifying it with the `inputLog` argument. For example, to read records from the file `/tmp/audit.log`, this command can be used to start the reporter in the **SPADE** controller:
+Instead of collecting Linux Audit records from the running system, a previously saved log can be used by specifying it with the `inputLog` argument. If `inputLog` argument is used then `arch` argument must also be specified which is used to tell SPADE whether the machine to which the given audit log file belongs was 32-bit or 64-bit. The argument `arch` can take either the value `32` or `64` only. For example, to read records from the file `/tmp/audit.log`, this command can be used to start the reporter in the **SPADE** controller:
 
 ```
--> add reporter Audit inputLog=/tmp/audit.log
+-> add reporter Audit inputLog=/tmp/audit.log arch=64
 Adding reporter Audit... done
 ```
