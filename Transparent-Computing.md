@@ -10,20 +10,20 @@ The data can be serialized in a variety of formats (including Neo4j, SQL, and Gr
 |---|---|---|
 ||||
 |_Activity_|||
-||`name`|command used to invoke program|
+||`programName`|command used to invoke program|
 ||`pid`|operating system process identifier|
 ||`ppid`|parent's process identifier|
 ||`uid`|operating system identifier of user that ran the program|
-||`gid`|operating system identifier of user's group when they ran the program|
+||`group`|operating system identifier of user's group when they ran the program|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem|
 ||`cwd`|current working directory of user (in the shell when they ran the program)|
-||`commandline`|program name and arguments provided|
+||`commandLine`|program name and arguments provided|
 ||||
 |_Entity_|||
 ||`path`|location in the local filesystem|
 ||`filename`|only for subtype `file`, name of the file that was operated on|
-||`version`|how many times file has been written since being opened|
-||`subtype`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows
+||`hasVersion`|how many times file has been written since being opened|
+||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows
 ||||
 |_WasInformedBy_|||
 ||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `setuid` - process ownership changed
@@ -33,7 +33,7 @@ The data can be serialized in a variety of formats (including Neo4j, SQL, and Gr
 ||`operation`|can be one of: <br> `write` - data was transferred from process to file <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `chmod` - process changed file's permissions|
 ||`time`|when the event occurred|
 ||`size`|only for operations `write` and `send`, the number of bytes transferred|
-||`mode`|only for operation `chmod`, the permissions that were applied|
+||`permissions`|only for operation `chmod`, the permissions that were applied|
 ||||
 |_Used_|||
 ||`operation`|can be one of: <br> `read` - data was transferred from file to process <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established|
