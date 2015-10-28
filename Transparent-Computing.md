@@ -1,6 +1,6 @@
 ### Provenance Data Model
 
-This page describes data generated using **SPADE** configured with the Linux Audit Reporter and OPM2PROV Filter.
+This page describes data generated using **SPADE** configured with the Linux Audit Reporter and OPM2ProvTC Filter.
 
 The table below outlines the key-value annotations that decorate the W3C PROV elements generated.
 
