@@ -83,7 +83,11 @@ All query results in dig are graphs. These graphs can be printed on screen using
 ```
 -> var2.print()
 ```
+By default, `print` command prints all annotations of all vertices and edges in the graph. These annotations can be limited by passing an optional list of annotations.
 
+```
+-> var2.print(date, storageID)
+```
 ---
 
 ### Exporting results of queries ###
