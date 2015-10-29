@@ -81,12 +81,12 @@ Time taken for query: 688 ms
 All query results in dig are graphs. These graphs can be printed on screen using `print` command. The following illustrates the use of the `print` command:
 
 ```
--> var2.print()
+-> var3.print()
 ```
 By default, `print` command prints all annotations of all vertices and edges in the graph. These annotations can be limited by passing an optional list of annotations.
 
 ```
--> var2.print(date, storageID)
+-> var3.print(date, storageID)
 ```
 ---
 
