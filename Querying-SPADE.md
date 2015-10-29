@@ -78,7 +78,7 @@ Time taken for query: 688 ms
 
 ### Print graph ###
 
-All query results in dig are graphs. These graphs can be printed on screen using `print` command. The following illustrates the use of the `print` command:
+All query results in dig are graphs. These graphs can be printed on screen using `print`. The following illustrates the use of the `print` command:
 
 ```
 -> var3.print()
