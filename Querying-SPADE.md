@@ -19,11 +19,13 @@ Available commands:
 	<result> = getLineage(<result>, depth, direction, terminating expression)
 	<result> = <result>.getChildren(expression)
 	<result> = <result>.getParents(expression)
-	<result>.showVertices(annotation 1, annotation 2, ....)
-	list
-	storage Neo4j|SQL (default: Neo4j)
+
+	<result>.print(annotations)
 	export <result> <path>
+	list
 	exit
+
+
 
 ->
 ```
