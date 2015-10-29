@@ -76,6 +76,27 @@ Time taken for query: 688 ms
 
 ---
 
+### Print graph ###
+
+All query results in dig are graphs. These graphs can be printed on screen using `print` command. The following illustrates the use of the `print` command:
+
+```
+-> var2.print()
+```
+
+---
+
+### Exporting results of queries ###
+
+Query results can be exported to files in DOT format which can be rendered as images using [Graphviz](http://www.graphviz.org/). The following illustrates the use of the `export` command:
+
+```
+-> export var2 /tmp/galileo_parents.dot
+Exported var2 to /tmp/galileo_parents.dot
+```
+
+---
+
 ### Listing results of queries ###
 
 The `list` command can be used to show the results of queries that have been executed:
@@ -89,17 +110,6 @@ var1       | getVertices(date:02-15-1564)
 var2       | getPaths(2, 5, 10)
 var3       | getLineage(1024, 1, ancestors)
 ----------------------------------------------
-```
-
----
-
-### Exporting results of queries ###
-
-Query results can be exported to files in DOT format which can be rendered as images using [Graphviz](http://www.graphviz.org/). The following illustrates the use of the `export` command:
-
-```
--> export var2 /tmp/galileo_parents.dot
-Exported var2 to /tmp/galileo_parents.dot
 ```
 
 ---
