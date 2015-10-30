@@ -25,8 +25,6 @@ Available commands:
 	list
 	exit
 
-
-
 ->
 ```
 
@@ -62,9 +60,9 @@ Time taken for query: 211 ms
 
 The `getLineage()` class of queries is used find the ancestors or descendants of a specific provenance vertex.
 
-  * The first argument is the `vertex id` used by the storage system to identify the starting vertex for the query. You can also pass in the result from a previous call as first argument.
+  * The first argument is the `vertex id` used by the storage system to identify the starting vertex for the query. Alternatively, it can be the result of a previous query.
   * The second argument is the maximum number of levels of the graph that should be returned.
-  * The third argument is either `ancestors` or `descendants` to indicate whether to return the vertices from which the specified one was derived or the vertices which used the specified vertex. You can also you `ance` or `desc` to represent `ancestors` and `descendants` respectively.
+  * The third argument is (any prefix of) either `ancestors` or `descendants` to indicate whether to return the upstream or downstream subgraph.
   * The fourth argument is optional and specifies the expression on which the lineage should terminate.
 
 For example, if the database contained **Artifact** vertices with the dates of birth of people and **WasDerivedFrom** edges from children to parents, this query could be used to find Galileo's parents:
@@ -76,18 +74,20 @@ Time taken for query: 688 ms
 
 ---
 
-### Print graph ###
+### Inspecting the results ###
 
-All query results in dig are graphs. These graphs can be printed on screen using `print`. The following illustrates the use of the `print` command:
+The results of all queries are graphs. Any result's vertices and edges can be seen using `print`. The result `var3` in the above example can be inspected using:
 
 ```
 -> var3.print()
 ```
-By default, `print` command prints all annotations of all vertices and edges in the graph. These annotations can be limited by passing an optional list of annotations.
+
+By default, `print` outputs all annotations. A comma-separated list of annotations can be provided to limit the set that are printed. For example, to see only the `type` and `date` annotations of all vertices and edges in result `var3`, use:
 
 ```
--> var3.print(date, storageID)
+-> var3.print(type, date)
 ```
+
 ---
 
 ### Exporting results of queries ###
