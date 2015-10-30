@@ -21,8 +21,11 @@ The data can be serialized in a variety of formats (including Neo4j, SQL, and Gr
 ||||
 |_Entity_|||
 ||`path`|location in the local filesystem|
-||`filename`|only for subtype `file`, name of the file that was operated on|
-||`hasVersion`|how many times file has been written since being opened|
+||`sourceAddress`|only for entity type `network`, host from which connection originates|
+||`sourcePort`|only for entity type `network`, connection port used at originating host|
+||`destinationAddress`|only for entity type `network`, host at which connection terminates|
+||`destinationPort`|only for entity type `network`, connection port used at terminating host|
+||`hasVersion`|for entity type `file`, how many times it has been written since being opened|
 ||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows
 ||||
 |_WasInformedBy_|||
