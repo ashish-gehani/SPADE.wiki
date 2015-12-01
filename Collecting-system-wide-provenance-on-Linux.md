@@ -63,3 +63,12 @@ Currently, the architecture can only be set to `32` or `64`, to indicate IA-32 o
 -> add reporter Audit inputLog=/tmp/audit.log arch=64
 Adding reporter Audit... done
 ```
+
+### Processes as Units
+
+'createBeepUnits' argument can be used to make Audit reporter emit Processes as Units which are described in the paper [High Accuracy Attack Provenance via Binary-based Execution Partition](http://www.internetsociety.org/sites/default/files/03_1_0.pdf). Processes would be divided into Units if the audit log supplied is according to the format specified in the above-mentioned paper. The argument 'createBeepUnits' is FALSE by default and can be used as follows:
+
+```
+-> add reporter Audit inputLog=/tmp/beep_audit.log arch=64 createBeepUnits=true
+Adding reporter Audit... done
+```
