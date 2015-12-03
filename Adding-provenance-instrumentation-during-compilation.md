@@ -27,5 +27,5 @@ Spade's LLVM tracer provides support for Provenance instrumentation at function 
   * -instrument-libc (optional): If the flag "-instrument-libc" is specified as the last argument, wrapper functions are created for libc calls. Further Provenance instrumentation is added to these wrapper routines hence logging all libc call arguments across the application.   
 
 
-  2. Add the LLVM reporter to the SPADE kernel. (Use `add reporter LLVM` in the SPADE control client).
-  3. Run the target application. Function call level provenance will silenty be reported to the SPADE kernel.
+  1. Add the LLVM reporter to the SPADE kernel. (Use `add reporter LLVM` in the SPADE control client).
+  1. Run the target application. Function call level provenance will silenty be reported to the SPADE kernel.
