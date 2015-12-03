@@ -1,4 +1,4 @@
-Spade's LLVM tracer provides support for Provenance instrumentation at function entry and function exit. Finally, the instrumented LLVM bitcode is compiled to native code and linked to into an executable for the target platform.
+Spade's LLVM tracer module provides support for adding provenance instrumentation at function entry and function exit. Finally, the instrumented LLVM bitcode is compiled to native code and linked to into an executable for the target platform.
 
 **NOTE:** Currently the tool is limited; values of function call arguments are only reported for primitive types.
 
