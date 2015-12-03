@@ -21,10 +21,10 @@ Spade's LLVM tracer provides support for Provenance instrumentation at function 
 
   Parameters:
 
-  a) inputFile*: Name of the input bitcode module (excluding the .bc extension)
-  b) FunctionNamesFile*: Name of the file with the function names to monitor. A reverse reach-ability analysis is performed on the function list to extract all functions that need to be instrumented. If no specific function monitoring is required. The flag "-no-monitor" can be supplied instead; this would instrument all functions in the input bitcode module. 
-  c) outputFile*: Name of the output bitcode module (excluding the .bc extension)
-  d) -instrument-libc (optional): If the flag "-instrument-libc" is specified as the last argument, wrapper functions are created for libc calls. Further Provenance instrumentation is added to these wrapper routines hence logging all libc call arguments across the application.   
+  * inputFile*: Name of the input bitcode module (excluding the .bc extension)
+  * FunctionNamesFile*: Name of the file with the function names to monitor. A reverse reach-ability analysis is performed on the function list to extract all functions that need to be instrumented. If no specific function monitoring is required. The flag "-no-monitor" can be supplied instead; this would instrument all functions in the input bitcode module. 
+  * outputFile*: Name of the output bitcode module (excluding the .bc extension)
+  * -instrument-libc (optional): If the flag "-instrument-libc" is specified as the last argument, wrapper functions are created for libc calls. Further Provenance instrumentation is added to these wrapper routines hence logging all libc call arguments across the application.   
 
 
   2. Add the LLVM reporter to the SPADE kernel. (Use `add reporter LLVM` in the SPADE control client).
