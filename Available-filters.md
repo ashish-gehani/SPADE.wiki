@@ -1,6 +1,12 @@
 We provide a set of filters to manipulate provenance metadata before it is committed to storage. They are described below:
 
 
+### FileFilter
+
+This filter is used to exclude files based on file paths and file names from being committed to storages. The regular expression used to exclude the files is defined in `cfg/filefilter.config`. 
+
+---
+
 ### OPM2PROV
 
 This filter translates OPM vertex and edge elements into corresponding W3C PROV ones.
