@@ -45,7 +45,7 @@ You can view the list of currently added transformers as follows:
 
 ---
 
-Description of current Transformers (7th of Jan, 2016):
+### Description of current Transformers (7th of Jan, 2016): ###
 
 1. **CollapseArtifactVersions** - Collapses all artifact vertices with different version numbers into one and removes the version annotation
 
