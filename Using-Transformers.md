@@ -47,24 +47,24 @@ You can view the list of currently added transformers as follows:
 
 Description of current Transformers (7th of Jan, 2016):
 
-1) CollapseArtifactVersions - Collapses all artifact vertices with different version numbers into one and removes the version annotation
+1. **CollapseArtifactVersions** - Collapses all artifact vertices with different version numbers into one and removes the version annotation
 
-2) MergeForkCloneAndExecveEdges - Converts relationships of the type "process p1 forked p2 and process p2 execved p3" into "process p1 forked and execved p3"
+2. **MergeForkCloneAndExecveEdges** - Converts relationships of the type "process p1 forked p2 and process p2 execved p3" into "process p1 forked and execved p3"
 
-3) MergeIOEdges - Converts multiple IO edges with the same operation between a process and an artifact into just IO edge. It does that for each operation.
+3. **MergeIOEdges** - Converts multiple IO edges with the same operation between a process and an artifact into just IO edge. It does that for each operation.
 
-4) RemoveBEEPUnits - Collapses all unit vertices of a process into one process vertex.
+4. **RemoveBEEPUnits** - Collapses all unit vertices of a process into one process vertex.
 
-5) RemoveFileReadIfReadOnly - Removes file read edge from the graph if the artifact being read is not written by any process other than the currently reading processes. It checks that for only specific files which are specified using a regex in cfg/removegarbagefilestransformer.config.
+5. **RemoveFileReadIfReadOnly** - Removes file read edge from the graph if the artifact being read is not written by any process other than the currently reading processes. It checks that for only specific files which are specified using a regex in cfg/removegarbagefilestransformer.config.
 
-6) RemoveFiles - Removes files which match the regex pattern specified in the file cfg/removefilestransformer.config
+6. **RemoveFiles** - Removes files which match the regex pattern specified in the file cfg/removefilestransformer.config
 
-7) RemoveFileWriteIfWriteOnly - Removes file write edge from the graph if the artifact being written is not read by any process other than the currently writing processes. It does that for all write edges.
+7. **RemoveFileWriteIfWriteOnly** - Removes file write edge from the graph if the artifact being written is not read by any process other than the currently writing processes. It does that for all write edges.
 
-8) RemoveLineage - This transformer takes a vertex expression as an arguments and the lineage of that vertex is removed from the graph. The direction of the lineage is gotten automatically from the query that is run.
+8. **RemoveLineage** - This transformer takes a vertex expression as an arguments and the lineage of that vertex is removed from the graph. The direction of the lineage is gotten automatically from the query that is run.
 
-9) RemoveMemoryVertices - Removes edges which exist between memory artifact and a process and also removes the memory artifact vertices.
+9. **RemoveMemoryVertices** - Removes edges which exist between memory artifact and a process and also removes the memory artifact vertices.
 
-10) ReplaceRenameLinkWithWrite - Removes edges with operation 'link_oldpath', 'link', 'rename_oldpath', 'rename', and replaces the operations 'link_newpath' and 'rename_newpath' by the operation 'write'
+10. **ReplaceRenameLinkWithWrite** - Removes edges with operation 'link_oldpath', 'link', 'rename_oldpath', 'rename', and replaces the operations 'link_newpath' and 'rename_newpath' by the operation 'write'
 
-11) BEEP - The transformer uses the transformers listed above in predefined order to replicate the graphs which are outputted by BEEP code.
+11. **BEEP** - The transformer uses the transformers listed above in predefined order to replicate the graphs which are outputted by BEEP code.
