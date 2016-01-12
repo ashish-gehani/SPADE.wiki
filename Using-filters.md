@@ -1,6 +1,6 @@
 ### Adding filters ###
 
-**SPADE** supports the use of multiple filters for processing provenance metadata. A list of currently configured filters is maintained. At the outset this does not contain any filters. To add a filter, its name must be specified along with the location in the list where it should be inserted. To add a new filter and make it the first to process incoming provenance, it should be inserted into location 1. For example:
+**SPADE** supports the use of multiple filters for processing provenance metadata. A list of currently configured filters is maintained. At the outset this does not contain any filters. To add a filter, its name must be specified along with the location in the list where it should be inserted. To add a new filter and make it the first to process incoming provenance, it should be inserted into position 1. For example:
 
 ```
 -> add filter IORuns 1
