@@ -20,13 +20,16 @@
   * [With compile-time instrumentation](Adding provenance instrumentation during compilation)
   * [Using the reporting API](Using SPADE's provenance reporting API)
   * Filtering provenance
-    * [Available filters](Available filters)
     * [Using filters](Using filters)
+    * [Available filters](Available filters)
 * [Viewing provenance](Viewing provenance)
   * [In a graph database](Viewing provenance in a graph database)
   * [In a relational database](Viewing provenance in a relational database)
 * [Querying SPADE](Querying SPADE)
   * [Illustrative example](Example illustrating provenance querying)
+  * Transforming query responses
+    * [Using transformers](Using transformers)
+    * [Available transformers](Available transformers)
 * Miscellaneous
   * [External Dependencies](Dependencies)
   * [ProvBench Traces](ProvBench Traces)
