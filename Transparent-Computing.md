@@ -18,30 +18,30 @@ The data can be serialized in a variety of formats (including Neo4j, SQL, and Gr
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem|
 ||`cwd`|current working directory of user (in the shell when they ran the program)|
 ||`commandLine`|program name and arguments provided|
-||`unit`|outputted only when `units` argument for Audit reporter is set to true and BEEP audit log is used. On each loop of a BEEP instrumented binary a new unit is created and this annotation is the iteration number of a loop|
+||`unit`|unique identifier of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (with `0` denoting the pre-unit part of the process)|
 ||||
 |_Entity_|||
 ||`path`|location in the local filesystem|
+||`memoryAddress`|only for for entity type `memory`, address location|
 ||`sourceAddress`|only for entity type `network`, host from which connection originates|
 ||`sourcePort`|only for entity type `network`, connection port used at originating host|
 ||`destinationAddress`|only for entity type `network`, host at which connection terminates|
 ||`destinationPort`|only for entity type `network`, connection port used at terminating host|
 ||`hasVersion`|for entity type `file`, how many times it has been written since being opened|
 ||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses|
-||`memory address`|for entity type `memory`, the memory address in hex|
 ||||
 |_WasInformedBy_|||
-||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `setuid` - process ownership changed <br> `unit` - a new unit vertex for the process i.e. another loop iteration in a BEEP instrumented binary|
+||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `setuid` - process ownership changed <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop)|
 ||`time`|when the event occurred|
 ||||
 |_WasGeneratedBy_|||
-||`operation`|can be one of: <br> `write` - data was transferred from process to file or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `chmod` - process changed file's permissions <br> `rename_newpath` - for edges from process to the new path of the renamed entity <br> `link_newpath` - for edges from process to the new path of linked entity|
+||`operation`|can be one of: <br> `write` - data was transferred from process to file or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `chmod` - process changed file's permissions <br> `rename_write` - to new file, after renaming <br> `link_write` - to new file, after linking|
 ||`time`|when the event occurred|
 ||`size`|only for operations `write` and `send`, the number of bytes transferred|
 ||`permissions`|only for operation `chmod`, the permissions that were applied|
 ||||
 |_Used_|||
-||`operation`|can be one of: <br> `read` - data was transferred from file or network to process <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename_oldpath` - for edges from process to the entity that was renamed <br> `link_oldpath` - for edges from process to the entity that was linked|
+||`operation`|can be one of: <br> `read` - data was transferred from file or network to process <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename_read` - from original file, before renaming <br> `link_read` - from original file, before linking|
 ||`time`|when the event occurred|
 ||`size`|only for operations `read` and `recv`, the number of bytes transferred|
 ||||
