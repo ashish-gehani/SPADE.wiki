@@ -21,8 +21,8 @@ The data can be serialized in a variety of formats (including Neo4j, SQL, and Gr
 ||`unit`|unique identifier of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (with `0` denoting the pre-unit part of the process)|
 ||||
 |_Entity_|||
-||`path`|location in the local filesystem|
-||`memoryAddress`|only for for entity type `memory`, address location|
+||`path`|only for entity type `file`, location in the local filesystem|
+||`memoryAddress`|only for entity type `memory`, location in memory|
 ||`sourceAddress`|only for entity type `network`, host from which connection originates|
 ||`sourcePort`|only for entity type `network`, connection port used at originating host|
 ||`destinationAddress`|only for entity type `network`, host at which connection terminates|
