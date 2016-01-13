@@ -4,7 +4,7 @@ This page describes data generated using **SPADE** configured with the Linux Aud
 
 The table below outlines the key-value annotations that decorate the W3C PROV elements generated.
 
-The data can be serialized in a variety of formats (including Neo4j, SQL, and Graphviz).
+The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, SQL, and Graphviz).
 
 |PROV element|Annotation Key|Annotation Value's semantics|
 |---|---|---|
