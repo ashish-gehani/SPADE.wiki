@@ -16,7 +16,7 @@ When a process repeatedly reads (or writes, respectively) a file, a correspondin
 
 ### SimpleForks
 
-When a child process (after a __fork()__ or __clone()__ call) is replaced by another process (via an __execve()__ call), the intermediate process is eliminated from the graph. In particular, "parent ---fork/clone---> intermediate ---execve---> child" is replaced by "parent ---fork/clone---> child".
+When a child process (after a __fork__ or __clone__ call) is replaced by another process (via an __execve__ call), the intermediate process is eliminated from the graph. In particular, "parent ---fork/clone---> intermediate ---execve---> child" is replaced by "parent ---fork/clone---> child".
 
 ---
 
