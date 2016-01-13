@@ -34,7 +34,12 @@ If a file is only modified by a single process and never read by any other proce
 
 ### NoEphemeralReads
 
-If a file is only read by a single process and never modified by any other process, the reads are deemed ephemeral. In general, ephemeral reads are of interest. In the special case that the reads are from "garbage" files (such as applications' predefined temporary files), it may be preferable to eliminate them from the graph. This transformer supports the read elimination, using a list of garbage files specified in the **SPADE** configuration `cfg/garbage.transformer.config`.
+If a file is only read by a single process and never modified by any other process, the reads are deemed ephemeral. In general, ephemeral reads are of interest. In the special case that the reads are from "garbage" files (such as applications' predefined temporary files), it may be preferable to eliminate them from the graph. This transformer supports the read elimination, using a list of garbage files specified in the **SPADE** configuration `cfg/garbage.transformer.config`. This transformer takes one optional argument which should equal `true`. If `true` is passed as an argument then the transformer checks for ephemeral reads on only the files that match any of the regex in `cfg/garbage.transformer.config` otherwise it checks for ephemeral reads on all files. This transformer can be added as follows:
+
+```
+-> add transformer NoEphemeralReads 1 true
+Adding transformer NoEphemeralReads... done
+```
 
 ---
 
