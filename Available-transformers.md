@@ -46,4 +46,4 @@ When [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) is used, 
 
 ### BEEP
 
-This transformer composes several others in a specific order. It can be used to provide results that match those produced by [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf).
+This transformer composes several others in a specific order. It can be used to provide results that match those produced by [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf). The order of the transformers it uses (along with arguments) is defined in two files: 1) `cfg/beep.forwardsearch.transformers.config`, when the query is for descendants, and 2) `cfg/beep.backwardsearch.transformers.config`, when the query is for ancestors. The BEEP transformer automatically decides which set of transformers to use depending on the query.
