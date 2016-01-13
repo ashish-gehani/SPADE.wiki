@@ -22,28 +22,50 @@ When a child process (after a __fork__ or __clone__ call) is replaced by another
 
 ### Blacklist
 
-In some cases, it may be preferable to eliminate some of the file artifacts from the provenance graph. For example, particular files, extensions, or subtrees in the filesystem may be deemed of no interest. In such cases, a blacklist can be specified with a regular expression in the **SPADE** configuration `cfg/blacklist.transformer.config`. Any artifact with a filename that matches the expression will be removed from the graph (along with all incident edges).
+In some cases, it may be preferable to eliminate some of the file artifacts from the provenance graph. For example, particular files, extensions, or subtrees in the filesystem may be deemed of no interest. In such cases, a blacklist can be specified in the **SPADE** configuration `cfg/blacklist.transformer.config`. Any artifact with a filename that matches the expression will be removed from the graph (along with all incident edges).
 
 ---
 
-### NoTemp
+### NoEphemeralWrites
 
-If a file is only modified by a single process and never read by any other process, it is likely being used for temporary storage. This transformer can be used to eliminate corresponding artifact vertices and edges incident upon them.
+If a file is only modified by a single process and never read by any other process, the writes are deemed ephemeral. This transformer eliminates all such __ephemeral writes__ from the provenance graph.
+
+---
+
+### NoEphemeralReads
+
+If a file is only read by a single process and never modified by any other process, the reads are deemed ephemeral. In general, ephemeral reads are of interest. In the special case that the reads are from "garbage" files (such as applications' predefined temporary files), it may be preferable to eliminate them from the graph. This transformer supports the read elimination, using a list of garbage files specified in the **SPADE** configuration `cfg/garbage.transformer.config`.
+
+---
+
+### Prune
+
+A query response graph may contain portions that are not of interest. For example, it may be preferable to ignore the provenance of the sudo command when returning that of a file created by the program that was executed via sudo. This transformer takes an expression framed over the annotations on vertices. It will __prune__ the subgraphs that flows to or from all matching vertices (with the direction automatically determined by query that gave rise to the response graph).
+
+---
+
+### LastName
+
+A file may be renamed or linked to, allowing it to subsequently be referred to by a new name. This transformer can be used to retain the write edge from the process that performed the rename or link operation to the new artifact, while eliminating the analogous read edge from the old artifact and the edge between the old and new artifacts. This simplifies the provenance to reflect only the last name of an artifact.
 
 ---
 
 ### NoUnits
 
-When a program is instrumented with [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf), internal loop execution can be interpreted as __unit__ vertices. In the context of workflow analysis, it may be preferable to abstract away the units. This transformer does this by merging all unit vertices with that of the containing process.
+When a program is instrumented with BEEP<sup>1</sup>, internal loop execution can be interpreted as __unit__ vertices. In the context of workflow analysis, it may be preferable to abstract away the units. This transformer does this by merging all unit vertices with that of the containing process.
 
 ---
 
 ### NoMemory
 
-When [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) is used, inter-unit communication may occur through memory addresses that are depicted as artifact vertices in the provenance graph. If this level of detail is not needed, this transformer can be used to abstract away the flows through memory addresses. In particular, memory artifact vertices and the edges representing reads to and from them are eliminated.
+When BEEP<sup>1</sup> is used, inter-unit communication may occur through memory addresses that are depicted as artifact vertices in the provenance graph. If this level of detail is not needed, this transformer can be used to abstract away the flows through memory addresses. In particular, memory artifact vertices and the edges representing reads to and from them are eliminated.
 
 ---
 
 ### BEEP
 
-This transformer composes several others in a specific order. It can be used to provide results that match those produced by [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf). The order of the transformers it uses (along with arguments) is defined in two files: 1) `cfg/beep.forwardsearch.transformers.config`, when the query is for descendants, and 2) `cfg/beep.backwardsearch.transformers.config`, when the query is for ancestors. The BEEP transformer automatically decides which set of transformers to use depending on the query.
+This transformer composes several others in a specific order. It can be used to provide results that match those produced by BEEP<sup>1</sup>. Different transformations must be performed, depending on whether an ancestor or descendant lineage query was executed. The specific transformers, arguments, and order used for each type of query are defined in **SPADE**'s configuration files `cfg/beep.backward_search.transformers.config` and `cfg/beep.forward_search.transformers.config`, for ancestors and descendants, respectively. This transformer automatically determines which configuration to use based on the query that gave rise to the response graph being processed.
+
+---
+
+<sup>1</sup><sub></sub>Kyu Hyung Lee, Xiangyu Zhang, and Dongyan Xu, High accuracy attack provenance via binary-based execution partition, 20th Network and Distributed System Security Symposium, 2013.
