@@ -2,9 +2,9 @@
 
 ---
 
-### FileFilter
+### Blacklist
 
-This filter is used to exclude files based on file paths and file names from being committed to storages. The regular expression used to exclude the files is defined in `cfg/filefilter.config`. 
+This filter is used to exclude files (based on their name) from being committed to persistent storage. The regular expression for matching filenames should be specified in `cfg/blacklist.filter.config`. 
 
 ---
 
