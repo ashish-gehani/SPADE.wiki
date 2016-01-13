@@ -13,10 +13,7 @@ Available commands:
 	<result> = getVertices(expression)
 	<result> = getEdges(source vertex id, destination vertex id)
 	<result> = getPaths(source vertex id, destination vertex id, maximum length)
-	<result> = getLineage(vertex id, depth, direction)
-	<result> = getLineage(vertex id, depth, direction, terminating expression)
-	<result> = getLineage(<result>, depth, direction)
-	<result> = getLineage(<result>, depth, direction, terminating expression)
+	<result> = getLineage(vertex id|<result>, depth, direction[, terminating expression])
 	<result> = <result>.getChildren(expression)
 	<result> = <result>.getParents(expression)
 
