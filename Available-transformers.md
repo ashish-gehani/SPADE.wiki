@@ -43,7 +43,7 @@ If a file is only read by a single process and never modified by any other proce
 A query response graph may contain portions that are not of interest. For example, it may be preferable to ignore the provenance of the sudo command when returning that of a file created by the program that was executed via sudo. This transformer takes an expression framed over the annotations on vertices. It will __prune__ the subgraphs that flows to or from all matching vertices (with the direction automatically determined by query that gave rise to the response graph). This transformer can be added as follows where `name:sudo` tells it to prune descendents or ancestors (depending on the dig query) of the all vertices with name `sudo`:
 
 ```
--> add transformer Prune name:sudo
+-> add transformer Prune 1 name:sudo
 Adding transformer Prune... done
 ```
 
