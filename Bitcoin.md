@@ -8,6 +8,18 @@ Bitcoin reporter communicates with bitcoin daemon installed locally. You can fol
 sudo apt-add-repository ppa:bitcoin/bitcoin
 sudo apt-get update
 sudo apt-get install bitcoind
+
+```
+
+For Mac, you can download pre-compiled binaries from [this](https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz) link, extract and place the bin directory in `PATH`. Here are the steps you can follow:
+```
+cd ~
+curl -O https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz
+tar -xvvf bitcoin-0.11.2-osx64.tar.gz
+```
+After this , edit `/etc/paths` and add `~/bitcoin-0.11.2/bin` as the last line in the file.
+
+```
 cp SPADE/cfg/bitcoin.conf ~/.bitcoin/bitcoin.conf
 bitcoind
 ```
