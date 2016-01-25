@@ -11,7 +11,7 @@ sudo apt-get install bitcoind
 
 ```
 
-For Mac, you can download pre-compiled binaries from [this](https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz) link, extract and place the bin directory in `PATH`. Here are the steps you can follow:
+For Mac (OSX64), you can download pre-compiled binaries from [this](https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz) link, extract and place the bin directory in `PATH`. Here are the steps you can follow:
 
 ```
 cd ~
