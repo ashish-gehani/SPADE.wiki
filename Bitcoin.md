@@ -2,7 +2,9 @@ You can use **SPADE** to collect provenance of all transactions reported in bloc
 
 ### Prerequisite
 
-Bitcoin reporter communicates with bitcoin daemon (`bitcoind`) installed locally. You can follow these steps to install bitcoin on Ubuntu 14.04 LTS:
+Bitcoin reporter communicates with bitcoin daemon (`bitcoind`) installed locally. You can follow these steps to install bitcoin:
+
+## Ubuntu 14.04 LTS:
 
 ```
 sudo apt-add-repository ppa:bitcoin/bitcoin
@@ -11,7 +13,8 @@ sudo apt-get install bitcoind
 
 ```
 
-For Mac (OSX64), you can download pre-compiled binaries from [this](https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz) link, extract and place the bin directory in `PATH`. Here are the steps you can follow:
+## Mac (OSX64):
+You can download pre-compiled binaries from [this](https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz) link, extract and place the bin directory in `PATH`. Here are the steps you can follow:
 
 ```
 cd ~
@@ -19,8 +22,9 @@ curl -O https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz
 tar -xvvf bitcoin-0.11.2-osx64.tar.gz
 ```
 
-After this , edit `/etc/paths` and add `~/bitcoin-0.11.2/bin` as the last line in the file.
+After this, edit `~/.profile` and add `PATH=~/bitcoin-0.11.2/bin:\$PATH;` as the last line in the file. If you have `sudo` access, you can also put `~/bitcoin-0.11.2/bin` as last line in `/etc/paths`.
 
+### Running bitcoind:
 
 Once you have setup `bitcoind`, you can configure and run `bitcoind`:
 
