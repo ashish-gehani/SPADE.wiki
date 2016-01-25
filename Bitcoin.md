@@ -4,7 +4,7 @@ You can use **SPADE** to collect provenance of all transactions reported in bloc
 
 Bitcoin reporter communicates with bitcoin daemon (`bitcoind`) installed locally. You can follow these steps to install bitcoin:
 
-## Ubuntu 14.04 LTS:
+#### Ubuntu 14.04 LTS:
 
 ```
 sudo apt-add-repository ppa:bitcoin/bitcoin
@@ -13,7 +13,7 @@ sudo apt-get install bitcoind
 
 ```
 
-## Mac (OSX64):
+#### Mac (OSX64):
 You can download pre-compiled binaries from [this](https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz) link, extract and place the bin directory in `PATH`. Here are the steps you can follow:
 
 ```
