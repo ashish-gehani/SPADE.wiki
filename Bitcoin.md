@@ -2,7 +2,7 @@ You can use **SPADE** to collect provenance of all transactions reported in bloc
 
 ### Prerequisite
 
-Bitcoin reporter communicates with bitcoin daemon (bitcoind) installed locally. You can follow these steps to install bitcoin on Ubuntu 14.04 LTS:
+Bitcoin reporter communicates with bitcoin daemon (`bitcoind`) installed locally. You can follow these steps to install bitcoin on Ubuntu 14.04 LTS:
 
 ```
 sudo apt-add-repository ppa:bitcoin/bitcoin
