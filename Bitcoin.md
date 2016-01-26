@@ -87,7 +87,7 @@ Each of these transactions have input and output transactions, we call them paym
 | Attribute | Description |
 |---|---|
 | type | Entity |
-| transactionHash | Hash of the transaction |
+| transactionHash | sha256d hash used to uniquely identify a particular transaction |
 | transactionIndex | 0 based index of (in or out) transaction in the transaction |
 
 Payment in nodes are connected to transaction nodes by `Used` type edge where as payment out nodes are connected to transaction nodes by `WasGeneratedBy` edge. This edge has following attributes:
@@ -100,6 +100,6 @@ There is an additional `Agent` type node that represents a bitcoin address. This
 
 | Attribute | Description |
 |---|---|
-| address | A 20-byte hash formatted using base58check to produce either a P2PKH or P2SH Bitcoin address. ([source](https://bitcoin.org/en/glossary/address)) |
+| address | A 20-byte hash formatted using base58check to produce either a P2PKH or P2SH Bitcoin address ([source](https://bitcoin.org/en/glossary/address)) |
 
 Each payment out Entity node is connected to Agent address node by an `WasAttributedTo` edge that shows that payment was made to this address.
