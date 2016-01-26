@@ -60,7 +60,7 @@ Both ```start``` and ```end``` are optional. If no ```start``` is provided then 
 
 ```remove reporter Bitcoin```
 
-#### Bitcoin reporter Data Model.
+## Bitcoin reporter Data Model.
 
 Bitcoin reporter adheres to PROV data model explained [here](http://www.w3.org/TR/prov-primer/). In essence, each block in the blockchain is represented by an `Activity` type node with following attributes:
 
@@ -69,6 +69,15 @@ Bitcoin reporter adheres to PROV data model explained [here](http://www.w3.org/T
 | type | Activity  |
 | blockHash | Hash of the block |
 | blockHeight | Height of the block, height 0 being genesis block |
-| blockChainwork | Total number of hashes that are expected to have been necessary to produce the current chain (till this block), in hexadecimal |
+| blockChainwork | Expected total number of hashes required to produce the current chain (till this block), in hexadecimal |
 | blockConfirmations |   |
 | blockDifficulty | Network-wide quantified difficulty to mine this block. Detailed [here](https://en.bitcoin.it/wiki/Difficulty) |
+
+Each block is connected to 1 or more `Activity` type nodes by an `WasInformedBy` edge. These nodes represent a transaction in blockchain. Attributes of these transaction nodes are as follows:
+
+| Attribute | Description |
+|---|---|
+| type | Activity  |
+| transactionHash | sha256d hash used to uniquely identify a particular transaction. Also called `txid` |
+| transactionLocktime | Part of a transaction which indicates the earliest time or earliest block when that transaction may be added to the block chain. ([source](https://bitcoin.org/en/glossary/locktime)) |
+| transactionCoinbase | A special field used as the sole input for coinbase transactions. The coinbase allows claiming the block reward and provides up to 100 bytes for arbitrary data. ([source](https://bitcoin.org/en/glossary/coinbase)) |
