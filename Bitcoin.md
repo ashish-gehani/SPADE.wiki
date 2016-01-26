@@ -4,7 +4,7 @@ You can use **SPADE** to collect provenance of all transactions reported in bloc
 
 Bitcoin reporter communicates with bitcoin daemon (`bitcoind`) installed locally. You can follow these steps to install bitcoin:
 
-#### Ubuntu 14.04 LTS:
+#### Ubuntu 14.04 LTS
 
 ```
 sudo apt-add-repository ppa:bitcoin/bitcoin
@@ -13,7 +13,7 @@ sudo apt-get install bitcoind
 
 ```
 
-#### Mac (OSX64):
+#### Mac (OSX64)
 You can download pre-compiled binaries from [this](https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz) link, extract and add the path of bin directory in `PATH`. Here are the steps you can follow:
 
 ```
@@ -24,7 +24,7 @@ tar -xvvf bitcoin-0.11.2-osx64.tar.gz
 
 After this, edit `~/.profile` and add `PATH=~/bitcoin-0.11.2/bin:\$PATH;` as the last line in the file. If you have `sudo` access, you can also put `~/bitcoin-0.11.2/bin` as last line in `/etc/paths`.
 
-### Running bitcoind:
+### Running bitcoind
 
 Once you have setup `bitcoind`, you can configure and run `bitcoind`:
 
@@ -60,7 +60,7 @@ Both ```start``` and ```end``` are optional. If no ```start``` is provided then 
 
 ```remove reporter Bitcoin```
 
-## Bitcoin reporter Data Model.
+## Bitcoin reporter Data Model
 
 Bitcoin reporter adheres to [PROV data model](http://www.w3.org/TR/prov-primer/). In essence, each block in the blockchain is represented by an `Activity` type node with following attributes:
 
