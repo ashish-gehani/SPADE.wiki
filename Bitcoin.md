@@ -62,7 +62,7 @@ Both ```start``` and ```end``` are optional. If no ```start``` is provided then 
 
 ## Bitcoin reporter Data Model.
 
-Bitcoin reporter adheres to PROV data model explained [here](http://www.w3.org/TR/prov-primer/). In essence, each block in the blockchain is represented by an `Activity` type node with following attributes:
+Bitcoin reporter adheres to [PROV data model](http://www.w3.org/TR/prov-primer/). In essence, each block in the blockchain is represented by an `Activity` type node with following attributes:
 
 | Attribute | Description |
 |---|---|
