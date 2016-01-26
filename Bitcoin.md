@@ -59,3 +59,16 @@ You can attach bitcoin reporter to SPADE by using SPADE control client and using
 Both ```start``` and ```end``` are optional. If no ```start``` is provided then reporter will start collecting provenance from genesis block. If no ```end``` is provided, reporter keeps on polling for new blocks unless reporter is manually removed using the controller using this command:
 
 ```remove reporter Bitcoin```
+
+#### Bitcoin reporter Data Model.
+
+Bitcoin reporter adheres to PROV data model explained [here](http://www.w3.org/TR/prov-primer/). In essence, each block in the blockchain is represented by an `Activity` type node with following attributes:
+
+| Attribute | Description |
+|---|---|
+| type | Activity  |
+| blockHash | Hash of the block |
+| blockHeight | Height of the block, height 0 being genesis block |
+| blockChainwork | Total number of hashes that are expected to have been necessary to produce the current chain (till this block), in hexadecimal |
+| blockConfirmations |   |
+| blockDifficulty | Network-wide quantified difficulty to mine this block. Detailed [here](https://en.bitcoin.it/wiki/Difficulty) |
