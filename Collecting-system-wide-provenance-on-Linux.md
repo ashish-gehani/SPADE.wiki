@@ -2,7 +2,7 @@ The Audit reporter collects provenance from across the operating system using th
 
 This reporter is built automatically when **SPADE**'s top-level `make` command is issued.
 
-### Prerequisites
+### Requirements
 
 Before this reporter can be used, the below commands must be run. These commands only need to be executed once after **SPADE** is compiled. (**Note**: This will allow a normal user to configure and access the audit stream.)
 
