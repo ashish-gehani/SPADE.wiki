@@ -73,7 +73,7 @@ Bitcoin reporter adheres to PROV data model explained [here](http://www.w3.org/T
 | blockConfirmations |   |
 | blockDifficulty | Network-wide quantified difficulty to mine this block. Detailed [here](https://en.bitcoin.it/wiki/Difficulty) |
 
-Each block is connected to 1 or more `Activity` type nodes by an `WasInformedBy` edge. These nodes represent a transaction in blockchain. Attributes of these transaction nodes are as follows:
+Each block node is connected to next block using `WasInformedBy` edge. Within a logical block, each block node is connected to 1 or more `Activity` type nodes by an `WasInformedBy` edge. These nodes represent a transaction in blockchain. Attributes of these transaction nodes are as follows:
 
 | Attribute | Description |
 |---|---|
@@ -81,3 +81,25 @@ Each block is connected to 1 or more `Activity` type nodes by an `WasInformedBy`
 | transactionHash | sha256d hash used to uniquely identify a particular transaction. Also called `txid` |
 | transactionLocktime | Part of a transaction which indicates the earliest time or earliest block when that transaction may be added to the block chain. ([source](https://bitcoin.org/en/glossary/locktime)) |
 | transactionCoinbase | A special field used as the sole input for coinbase transactions. The coinbase allows claiming the block reward and provides up to 100 bytes for arbitrary data. ([source](https://bitcoin.org/en/glossary/coinbase)) |
+
+Each of these transactions have input and output transactions, we call them payment in and payment out. Each of these payment nodes are represented by an `Entity` type node. Attributes of these payment nodes are as follows:
+
+| Attribute | Description |
+|---|---|
+| type | Entity |
+| transactionHash | Hash of the transaction |
+| transactionIndex | 0 based index of (in or out) transaction in the transaction |
+
+Payment in nodes are connected to transaction nodes by `Used` type edge where as payment out nodes are connected to transaction nodes by `WasGeneratedBy` edge. This edge has following attributes:
+
+| Attribute | Description |
+|---|---|
+| transactionValue | BTC amount that is being sent out of that transaction |
+
+There is an additional `Agent` type node that represents a bitcoin address. This node has following attributes:
+
+| Attribute | Description |
+|---|---|
+| address | A 20-byte hash formatted using base58check to produce either a P2PKH or P2SH Bitcoin address. ([source](https://bitcoin.org/en/glossary/address)) |
+
+Each payment out Entity node is connected to Agent address node by an `WasAttributedTo` edge that shows that payment was made to this address.
