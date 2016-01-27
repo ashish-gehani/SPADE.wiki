@@ -19,6 +19,7 @@
   * [From an external application](Collecting provenance from an external application)
   * [With compile-time instrumentation](Adding provenance instrumentation during compilation)
   * [Using the reporting API](Using SPADE's provenance reporting API)
+  * [Of Bitcoin](Bitcoin)
   * Filtering provenance
     * [Using filters](Using filters)
     * [Available filters](Available filters)
