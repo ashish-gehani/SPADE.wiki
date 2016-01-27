@@ -25,7 +25,7 @@ On Mac OS X, Bitcoin can be installed with:
 ```
 curl -O https://bitcoin.org/bin/bitcoin-core-0.11.2/bitcoin-0.11.2-osx64.tar.gz
 tar xvf bitcoin-0.11.2-osx64.tar.gz
-echo $PWD/bitcoin-0.11.2 > $SPADE/cfg/bitcoin.path
+echo $PWD/bitcoin-0.11.2/bin > $SPADE/cfg/bitcoin.path
 ```
 
 assuming `$SPADE` is set to **SPADE**'s top-level directory.
