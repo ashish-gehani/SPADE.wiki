@@ -27,11 +27,11 @@ SPADE 2.0 Control Client
 
 Available commands:
        add reporter|storage <class name> <initialization arguments>
-       add filter <class name> <index>
+       add filter|transformer <class name> <index> <initialization arguments>
        add sketch <class name> <storage class name>
        remove reporter|storage|sketch <class name>
-       remove filter <index>
-       list reporters|storages|filters|sketches|all
+       remove filter|transformer <index>
+       list reporters|storages|filters|transformers|sketches|all
        config load|save <filename>
        exit
        shutdown
@@ -43,7 +43,7 @@ Available commands:
 ---
 
 
-At the outset, no reporters, storage, filters, or sketches are present. This can be seen with the `list` command:
+At the outset, no reporters, storage, filters, transformers, or sketches are present. This can be seen with the `list` command:
 
 ```
 -> list reporters
@@ -54,6 +54,9 @@ No storage added
 
 -> list filters
 No filters added
+
+-> list transformers
+No transformers added
 
 -> list sketches
 No sketches added
