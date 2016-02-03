@@ -1,15 +1,15 @@
 A user can deploy JSON reporter shipped along with **SPADE** to report already collected provenance information. In order to use JSON reporter, a user has to format provenance information in a JSON file with following format:
 
-JSON content shall contains exactly one list of dictionaries. Each dictionary represents either a node or edge. Keys and expected values of these dictionaries shall be following.
+JSON content shall contains exactly one list of dictionaries. Each dictionary represents either a vertex or edge. Keys and expected values of these dictionaries shall be following.
 
-| key        | for node  | for edge  | expecting value           |
+| key        | for vertex  | for edge  | expecting value           |
 | :------------- |:------------- | :----- | :----- |
-| element      | required | required | "node" or "edge" representing a node and edge respectively. Dictionary ignored if key is missing or value is neither "node" and "edge" |
+| element      | required | required | "vertex" or "edge" representing a vertex and edge respectively. Dictionary ignored if key is missing or value is neither "vertex" and "edge" |
 | type      | required | required | Dictionary is ignored if key is missing or value is not defined in PROV or OPM |
-| annotations | not required | not required | dictionary of annotations to put on node or edge. Repeated keys are ignored. Each value must be either string or numeric - otherwise that annotation is ignored. |
-| reference_id | required | ignored | unique id (integer or string) that is later used to identify the node when reporting an edge. Nodes with repeated reference_id are ignored |
-| from_node_reference_id | ignored | required | reference_id of node from where edge is originating |
-| to_node_reference_id | ignored | required | reference_id of node from where edge is terminating |
+| annotations | not required | not required | dictionary of annotations to put on vertex or edge. Repeated keys are ignored. Each value must be either string or numeric - otherwise that annotation is ignored. |
+| reference_id | required | ignored | unique id (integer or string) that is later used to identify the vertex when reporting an edge. A vertex with repeated reference_id is ignored |
+| from_vertex_reference_id | ignored | required | reference_id of vertex from where edge is originating |
+| to_vertex_reference_id | ignored | required | reference_id of vertex from where edge is terminating |
 
 All other keys will be ignored.
 
@@ -25,7 +25,7 @@ Following is an example of valid JSON file for JSON reporter:
             "title": "My Title", 
             "year": 2015
         }, 
-        "element": "node", 
+        "element": "vertex", 
         "reference_id": 1, 
         "type": "Agent"
     }, 
@@ -33,15 +33,15 @@ Following is an example of valid JSON file for JSON reporter:
         "annotations": {
             "email": "wow@email.com"
         }, 
-        "element": "node", 
+        "element": "vertex", 
         "reference_id": 2, 
         "type": "Agent"
     }, 
     {
         "annotations": {}, 
         "element": "edge", 
-        "from_node_reference_id": 1, 
-        "to_node_reference_id": 2, 
+        "from_vertex_reference_id": 1, 
+        "to_vertex_reference_id": 2, 
         "type": "ActedOnBehalfOf"
     }
 ]
