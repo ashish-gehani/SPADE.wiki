@@ -6,10 +6,10 @@ JSON content shall contains exactly one list of dictionaries. Each dictionary re
 | :------------- |:------------- | :----- | :----- |
 | element      | required | required | For node: "node". For edge: "edge". Dictionary is ignored if key is missing or value is neither "node" and "edge" |
 | type      | required | required | Dictionary is ignored if key is missing or value is not defined in PROV or OPM |
-| annotations | are neat      |    $1 |    $1 |
-| reference_id | are neat      |    $1 |    $1 |
-| from_node_reference_id | are neat      |    $1 |    $1 |
-| to_node_reference_id | are neat      |    $1 |    $1 |
+| annotations | not required | not required | dictionary of annotations to put on node or edge. Repeated keys are ignored. |
+| reference_id | required | ignored | unique id (integer or string) that is later used to identify the node when reporting an edge. Nodes with repeated reference_id are ignored |
+| from_node_reference_id | ignored | required | reference_id of node from where edge is originating |
+| to_node_reference_id | ignored | required | reference_id of node from where edge is terminating |
 
 Following is an example of valid JSON file for JSON reporter:
 
