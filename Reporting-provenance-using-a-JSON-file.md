@@ -5,7 +5,7 @@ JSON content shall contains exactly one list of dictionaries. Each dictionary re
 | key        | for node  | for edge  | expecting value           |
 | :------------- |:------------- | :----- | :----- |
 | element      | required | required | For node: "node". For edge: "edge". Dictionary is ignored if key is missing or value is neither "node" and "edge" |
-| type      | required | required | value represents PROV or OPM |
+| type      | required | required | Dictionary is ignored if key is missing or value is not defined in PROV or OPM |
 | annotations | are neat      |    $1 |    $1 |
 | reference_id | are neat      |    $1 |    $1 |
 | from_node_reference_id | are neat      |    $1 |    $1 |
