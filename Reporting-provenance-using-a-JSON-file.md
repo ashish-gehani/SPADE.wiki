@@ -6,8 +6,8 @@ JSON content shall contain exactly one list of dictionaries. Each dictionary rep
 | :------------- |:------------- | :----- | :----- |
 | element      | required | required | "vertex" or "edge" representing a vertex and edge respectively. Dictionary ignored if key is missing or value is neither "vertex" and "edge" |
 | type      | required | required | Value must be defined as a type in PROV or OPM. Dictionary is ignored otherwise |
-| annotations | not required | not required | dictionary of annotations to put on vertex or edge. Repeated keys are ignored. Each value must be either string or numeric - otherwise that annotation is ignored. |
-| reference_id | required | ignored | unique id (integer or string) that is later used to identify the vertex when reporting an edge. A vertex with repeated reference_id is ignored |
+| annotations | not required | not required | dictionary of annotations to put on vertex or edge. Repeated keys in dictionary are ignored. Each value must be either string or numeric - otherwise that annotation is ignored. |
+| reference_id | required | ignored | unique id that is later used to identify the vertex when reporting an edge. A vertex with repeated reference_id is ignored |
 | from_vertex_reference_id | ignored | required | reference_id of vertex from where edge is originating |
 | to_vertex_reference_id | ignored | required | reference_id of vertex from where edge is terminating |
 
