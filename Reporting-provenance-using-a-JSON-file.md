@@ -1,6 +1,6 @@
 A user can deploy JSON reporter shipped along with **SPADE** to report already collected provenance information. In order to use JSON reporter, a user has to specify a valid JSON file whereas provenance information in a JSON file shall follow following format:
 
-JSON content shall contain exactly one list of dictionaries. Each dictionary represents either a vertex or edge. Keys and expected values of these dictionaries shall be following.
+JSON content shall contain exactly one list of dictionaries. Each dictionary represents either a vertex or edge. Keys and expected values of these dictionaries are following.
 
 | key        | for vertex  | for edge  | expecting value           |
 | :------------- |:------------- | :----- | :----- |
