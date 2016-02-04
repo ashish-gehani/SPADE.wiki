@@ -18,7 +18,7 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem|
 ||`cwd`|current working directory of user (in the shell when they ran the program)|
 ||`commandLine`|program name and arguments provided|
-||`unit`|unique identifier of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (with `0` denoting the pre-unit part of the process)|
+||`unit`|unique identifier of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (with `0` denoting parts of the process that are not in any unit)|
 ||||
 |_Entity_|||
 ||`path`|only for entity type `file`, location in the local filesystem|
