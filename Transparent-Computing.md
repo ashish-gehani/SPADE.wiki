@@ -28,7 +28,7 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`destinationAddress`|only for entity type `network`, host at which connection terminates|
 ||`destinationPort`|only for entity type `network`, connection port used at terminating host|
 ||`hasVersion`|for entity type `file`, how many times it has been written since being opened|
-||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses|
+||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses <br> `pipe` - for FIFO queues <br> `unknown` - for entities whose type couldn't be determined|
 ||||
 |_WasInformedBy_|||
 ||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `setuid` - process ownership changed <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop)|
