@@ -2,6 +2,42 @@
 
 ---
 
+### NoAnnotations
+
+This transformer is used to remove any annotation either on a vertex or on an edge. The transformer can be used in the following three ways:
+
+```
+-> add transformer NoAnnotations 1 annotation1,annotation2,annotation3
+Adding transformer NoAnnotations... done
+```
+
+```
+-> add transformer NoAnnotations 1 /tmp/one_annotation_per_line.txt
+Adding transformer NoAnnotations... done
+```
+
+```
+-> add transformer NoAnnotations 1
+Adding transformer NoAnnotations... done
+```
+
+The last example doesn't take any arguments and reads the annotations specified in the `cfg/noannotations.transformer.config` file.
+
+---
+
+### BeforeAfterHorizon
+
+Given a descendant lineage graph for vertex X, this transformer removes all the edges and vertices which happened before the vertex X. And same for an ancestor lineage graph on vertex except that in this case it removes all edges and vertices which happened after the vertex X. So, the queried vertex is the horizon and anything after it or before it is removed depending on the type of the lineage. This transformer can be used as follow:
+
+```
+-> add transformer BeforeAfterHorizon 1 event id
+adding transformer BeforeAfterHorizon... done
+```
+
+In the example above `event id` is the name of the annotation used to order events.
+
+---
+
 ### NoVersions
 
 When a file is repeatedly written by a process, a corresponding number of artifact vertices (with different `version` numbers) appear in the provenance graph. This transformer combines all versions of the file into a single one and removes the `version` annotation.
