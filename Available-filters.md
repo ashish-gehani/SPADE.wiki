@@ -4,7 +4,7 @@
 
 ### Blacklist
 
-This filter is used to exclude files (based on their name) from being committed to persistent storage. The regular expression for matching filenames should be specified in `cfg/blacklist.filter.config`. 
+This filter is used to exclude files (based on their name) from being committed to persistent storage. The regular expression for matching filenames should be specified in `cfg/spade.filter.Blacklist.config`. 
 
 ---
 
