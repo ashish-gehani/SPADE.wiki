@@ -21,7 +21,7 @@ Adding transformer NoAnnotations... done
 Adding transformer NoAnnotations... done
 ```
 
-The last example doesn't take any arguments and reads the annotations specified in the `cfg/noannotations.transformer.config` file.
+The last example doesn't take any arguments and reads the annotations specified in the `cfg/spade.transformer.NoAnnotations.config` file.
 
 ---
 
@@ -58,7 +58,7 @@ When a child process (after a __fork__ or __clone__ call) is replaced by another
 
 ### Blacklist
 
-In some cases, it may be preferable to eliminate some of the file artifacts from the provenance graph. For example, particular files, extensions, or subtrees in the filesystem may be deemed of no interest. In such cases, a blacklist can be specified in the **SPADE** configuration `cfg/blacklist.transformer.config`. Any artifact with a filename that matches the expression will be removed from the graph (along with all incident edges).
+In some cases, it may be preferable to eliminate some of the file artifacts from the provenance graph. For example, particular files, extensions, or subtrees in the filesystem may be deemed of no interest. In such cases, a blacklist can be specified in the **SPADE** configuration `cfg/spade.transformer.Blacklist.config`. Any artifact with a filename that matches the expression will be removed from the graph (along with all incident edges).
 
 ---
 
@@ -70,7 +70,7 @@ If a file is only modified by a single process and never read by any other proce
 
 ### NoEphemeralReads
 
-If a file is only read by a single process and never modified by any other process, the reads are deemed ephemeral. In general, ephemeral reads are of interest. In the special case that the reads are from "garbage" files (such as applications' predefined temporary files), it may be preferable to eliminate them from the graph. This transformer supports the read elimination, using a list of garbage files specified in the **SPADE** configuration `cfg/garbage.transformer.config`. This transformer takes one optional argument which should equal `true`. If `true` is passed as an argument then the transformer checks for ephemeral reads on only the files that match any of the regex in `cfg/garbage.transformer.config` otherwise it checks for ephemeral reads on all files. This transformer can be added as follows:
+If a file is only read by a single process and never modified by any other process, the reads are deemed ephemeral. In general, ephemeral reads are of interest. In the special case that the reads are from "garbage" files (such as applications' predefined temporary files), it may be preferable to eliminate them from the graph. This transformer supports the read elimination, using a list of garbage files specified in the **SPADE** configuration `cfg/spade.transformer.NoEphemeralReads.config`. This transformer takes one optional argument which should equal `true`. If `true` is passed as an argument then the transformer checks for ephemeral reads on only the files that match any of the regex in `cfg/spade.transformer.NoEphemeralReads.config` otherwise it checks for ephemeral reads on all files. This transformer can be added as follows:
 
 ```
 -> add transformer NoEphemeralReads 1 true
@@ -110,7 +110,7 @@ When BEEP<sup>1</sup> is used, inter-unit communication may occur through memory
 
 ### BEEP
 
-This transformer composes several others in a specific order. It can be used to provide results that match those produced by BEEP<sup>1</sup>. Different transformations must be performed, depending on whether an ancestor or descendant lineage query was executed. The specific transformers, arguments, and order used for each type of query are defined in **SPADE**'s configuration files `cfg/beep.backward_search.transformers.config` and `cfg/beep.forward_search.transformers.config`, for ancestors and descendants, respectively. This transformer automatically determines which configuration to use based on the query that gave rise to the response graph being processed.
+This transformer composes several others in a specific order. It can be used to provide results that match those produced by BEEP<sup>1</sup>. Different transformations must be performed, depending on whether an ancestor or descendant lineage query was executed. The specific transformers, arguments, and order used for each type of query are defined in **SPADE**'s configuration file `cfg/spade.transformer.BEEP.config`. The file is divided into two sections one for ancestors query and the other for descendants query. This transformer automatically determines which configuration to use based on the query that gave rise to the response graph being processed.
 
 ---
 
