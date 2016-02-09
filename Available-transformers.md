@@ -25,16 +25,18 @@ The last example doesn't take any arguments and reads the annotations specified 
 
 ---
 
-### BeforeAfterHorizon
+### TemporalTraversal
 
-Given a descendant lineage graph for vertex X, this transformer removes all the edges and vertices which happened before the vertex X. And same for an ancestor lineage graph on vertex except that in this case it removes all edges and vertices which happened after the vertex X. So, the queried vertex is the horizon and anything after it or before it is removed depending on the type of the lineage. This transformer can be used as follow:
+The ancestral lineage of a vertex is constructed by backward traversal of the provenance graph. If the edges have ordered event identifiers or timestamps, this information can be used to temporally scope the traversal. In particular, the time of an edge emerging from a process is used to eliminate all _later_ edges entering the process.
+
+Similarly, during a forward traversal to identify descendants, the time of an edge entering a process vertex can be used to eliminate all _earlier_ edges emerging from that process.
+
+The annotation key used to determine the temporal ordering can be specified by passing it as an argument. If none is provided, the default is to use event identifiers -- that is, an argument of `order=eventId` is implicit. Ordering using timestamps can be specified with:
 
 ```
--> add transformer BeforeAfterHorizon 1 event id
+-> add transformer BeforeAfterHorizon position=1 order=timestamp
 adding transformer BeforeAfterHorizon... done
 ```
-
-In the example above `event id` is the name of the annotation used to order events.
 
 ---
 
@@ -52,7 +54,7 @@ When a process repeatedly reads (or writes, respectively) a file, a correspondin
 
 ### SimpleForks
 
-When a child process (after a __fork__ or __clone__ call) is replaced by another process (via an __execve__ call), the intermediate process is eliminated from the graph. In particular, "parent ---fork/clone---> intermediate ---execve---> child" is replaced by "parent ---fork/clone---> child".
+When a child process (after a __fork__ or __clone__ call) is replaced by another process (via an __execve__ call), the intermediate process is eliminated from the graph. In particular, "parent ---_fork/clone_---> intermediate ---_execve_---> child" is replaced by "parent ---_fork/clone_---> child".
 
 ---
 
