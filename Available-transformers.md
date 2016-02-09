@@ -70,10 +70,11 @@ If a file is only modified by a single process and never read by any other proce
 
 ### NoEphemeralReads
 
-If a file is only read by a single process and never modified by any other process, the reads are deemed ephemeral. In general, ephemeral reads are of interest. In the special case that the reads are from "garbage" files (such as applications' predefined temporary files), it may be preferable to eliminate them from the graph. This transformer supports the read elimination, using a list of garbage files specified in the **SPADE** configuration `cfg/spade.transformer.NoEphemeralReads.config`. This transformer takes one optional argument which should equal `true`. If `true` is passed as an argument then the transformer checks for ephemeral reads on only the files that match any of the regex in `cfg/spade.transformer.NoEphemeralReads.config` otherwise it checks for ephemeral reads on all files. This transformer can be added as follows:
+If a file is only read by a single process and never modified by any other process, the reads are deemed ephemeral. In general, ephemeral reads are of interest. In the special case that the reads are from "garbage" files (such as applications' predefined temporary files), it may be preferable to eliminate them from the graph. This transformer supports the read elimination, using a list of garbage files specified in the **SPADE** configuration `cfg/spade.transformer.NoEphemeralReads.config`. If the optional argument `limit=false` is specified, ephemeral read
+elimination is not limited to the files specified in the configuration.
 
 ```
--> add transformer NoEphemeralReads 1 true
+-> add transformer NoEphemeralReads position=1 limited=false
 Adding transformer NoEphemeralReads... done
 ```
 
@@ -84,7 +85,7 @@ Adding transformer NoEphemeralReads... done
 A query response graph may contain portions that are not of interest. This transformer takes an expression framed over the annotations on vertices. It will __prune__ the subgraphs that flow to or from all matching vertices (with the direction automatically determined by query that gave rise to the response graph). For example, it may be preferable to ignore the provenance of the _sudo_ command when returning the provenance of a file created by the program that was executed via _sudo_. This can be effected with:
 
 ```
--> add transformer Prune index=1 name:sudo
+-> add transformer Prune position=1 name:sudo
 Adding transformer Prune... done
 ```
 
@@ -110,7 +111,7 @@ When BEEP<sup>1</sup> is used, inter-unit communication may occur through memory
 
 ### BEEP
 
-This transformer composes several others in a specific order. It can be used to provide results that match those produced by BEEP<sup>1</sup>. Different transformations must be performed, depending on whether an ancestor or descendant lineage query was executed. The specific transformers, arguments, and order used for each type of query are defined in **SPADE**'s configuration file `cfg/spade.transformer.BEEP.config`. The file is divided into two sections one for ancestors query and the other for descendants query. This transformer automatically determines which configuration to use based on the query that gave rise to the response graph being processed.
+This transformer composes several others in a specific order. It can be used to provide results that match those produced by BEEP<sup>1</sup>. Different transformations must be performed, depending on whether an ancestor or descendant lineage query was executed. The specific transformers, arguments, and order used for each type of query are defined in the **SPADE** configuration file `cfg/spade.transformer.BEEP.config`, which has sections for both ancestor and descendant queries. This transformer automatically determines which configuration to use based on the query that gave rise to the response graph being processed.
 
 ---
 
