@@ -84,7 +84,7 @@ Adding transformer NoEphemeralReads... done
 A query response graph may contain portions that are not of interest. This transformer takes an expression framed over the annotations on vertices. It will __prune__ the subgraphs that flow to or from all matching vertices (with the direction automatically determined by query that gave rise to the response graph). For example, it may be preferable to ignore the provenance of the _sudo_ command when returning the provenance of a file created by the program that was executed via _sudo_. This can be effected with:
 
 ```
--> add transformer Prune position=1 name:sudo
+-> add transformer Prune position=1 expression=name:sudo
 Adding transformer Prune... done
 ```
 
