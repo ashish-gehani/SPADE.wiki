@@ -7,7 +7,7 @@
 To add a transformer, its name must be specified along with the position in the list where it should be inserted. For example, to add the MergeIO transformer and make it the first to process query results:
 
 ```
--> add transformer MergeIO 1
+-> add transformer MergeIO position=1
 Adding transformer MergeIO... done
 ```
 
