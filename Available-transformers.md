@@ -2,26 +2,23 @@
 
 ---
 
-### NoAnnotations
+### DropKeys     
 
-This transformer is used to remove any annotation either on a vertex or on an edge. The transformer can be used in the following three ways:
-
-```
--> add transformer NoAnnotations 1 annotation1,annotation2,annotation3
-Adding transformer NoAnnotations... done
-```
+Since provenance query responses may have more detail than is needed, it may be preferable to eliminate some of the annotations by specifying their keys. This transformer supports such functionality. By default, the keys are assumed to be listed in the **SPADE** configuration file `cfg/spade.transformer.DropKeys.config`. If another file is used, it can be specified with the `config` argument when adding the transformer:
 
 ```
--> add transformer NoAnnotations 1 /tmp/one_annotation_per_line.txt
-Adding transformer NoAnnotations... done
+-> add transformer DropKeys position=1 config=/tmp/DropKeys.config
+Adding transformer DropKeys... done
 ```
 
-```
--> add transformer NoAnnotations 1
-Adding transformer NoAnnotations... done
-```
+Alternatively, keys to be eliminated can be directly specified with the
+`keys` argument when adding the transformer. For example, to eliminate 
+the `storageId` and `size` annotations, use:
 
-The last example doesn't take any arguments and reads the annotations specified in the `cfg/spade.transformer.NoAnnotations.config` file.
+```
+-> add transformer DropKeys position=1 keys=storageId,size
+Adding transformer DropKeys... done
+```
 
 ---
 
@@ -34,8 +31,8 @@ Similarly, during a forward traversal to identify descendants, the time of an ed
 The annotation key used to determine the temporal ordering can be specified by passing it as an argument. If none is provided, the default is to use event identifiers -- that is, an argument of `order=eventId` is implicit. Ordering using timestamps can be specified with:
 
 ```
--> add transformer BeforeAfterHorizon position=1 order=timestamp
-adding transformer BeforeAfterHorizon... done
+-> add transformer TemporalTraversal position=1 order=timestamp
+adding transformer TemporalTraversal... done
 ```
 
 ---
