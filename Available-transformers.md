@@ -28,7 +28,7 @@ The ancestral lineage of a vertex is constructed by backward traversal of the pr
 
 Similarly, during a forward traversal to identify descendants, the time of an edge entering a process vertex can be used to eliminate all _earlier_ edges emerging from that process.
 
-The annotation key used to determine the temporal ordering can be specified by passing it as an argument. If none is provided, the default is to use event identifiers -- that is, an argument of `order=eventId` is implicit. Ordering using timestamps can be specified with:
+The annotation key used to determine the temporal ordering can be specified by passing it as an argument. If none is provided, the default is to use event identifiers -- that is, an argument of `order="event id"` is implicit. Ordering using timestamps can be specified with:
 
 ```
 -> add transformer TemporalTraversal position=1 order=timestamp
