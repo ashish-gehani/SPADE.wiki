@@ -1,8 +1,8 @@
-To let a user (or external application) start sending provenance information to **SPADE** with minimal effort, we have implemented the _DSL_ reporter. It creates a named pipe in the filesystem, to which a user (or external application) can send provenance information in a simple _domain specific language_ that we describe below.
+This reporter creates a named pipe in the filesystem, to which a user (or external application) can send provenance information in a simple _domain specific language_ (DSL) that we describe below.
 
 ---
 
-The DSL reporter is compiled along with **SPADE**. This reporter takes a single argument, which is the location in the filesystem where the pipe is to be created. Note that this must be done in the SPADE controller (after the **SPADE** server has been started):
+The _DSL_ reporter is compiled along with **SPADE**. This reporter takes a single argument, which is the location in the filesystem where the pipe is to be created. Note that this must be done in the SPADE controller (after the **SPADE** server has been started):
 
 ```
 -> add reporter DSL /tmp/spade_pipe
