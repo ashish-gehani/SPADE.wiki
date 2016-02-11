@@ -1,6 +1,6 @@
-**SPADE** includes support for sending all the provenance metadata from the **SPADE** kernel to a single file in [Graphviz](http://www.graphviz.org) _dot_ format.
+**SPADE** includes support for sending all the provenance metadata from the **SPADE** kernel to a single file in [Graphviz](http://www.graphviz.org) DOT format.
 
-To do this, add the Graphviz storage before sending provenance metadata (by adding a **SPADE** reporter):
+To do this, add the _Graphviz_ storage before sending provenance metadata (by adding a **SPADE** reporter):
 
 ```
 -> add storage Graphviz /tmp/provenance.dot
