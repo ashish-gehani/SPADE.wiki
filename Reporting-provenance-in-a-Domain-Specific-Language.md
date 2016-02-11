@@ -15,7 +15,7 @@ As long as no other object existed at that location (such as a file, directory, 
 
 To send provenance metadata to the **SPADE** server through the DSL reporter, each vertex or edge must be described on a new line.
 
-### Sending a provenance vertex ###
+### Sending a provenance vertex
 
 To send a vertex, write a line of the below form to the pipe:
 
@@ -44,7 +44,7 @@ echo type:Process id:2 filename:index.html owner:user >> /tmp/spade_pipe
 
 ---
 
-### Sending a provenance edge ###
+### Sending a provenance edge
 
 To send an edge, write a line of the below form to the pipe:
 
