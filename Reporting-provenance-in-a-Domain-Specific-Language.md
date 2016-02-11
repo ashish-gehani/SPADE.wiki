@@ -39,7 +39,7 @@ echo type:Process id:1 program:firefox pid:1234 >> /tmp/spade_pipe
 Similarly, a provenance vertex can be created to describe that a data artifact has filename `index.html` and is owned by `user`:
 
 ```
-echo type:Process id:2 filename:index.html owner:user >> /tmp/spade_pipe
+echo type:Artifact id:2 filename:index.html owner:user >> /tmp/spade_pipe
 ```
 
 ---
