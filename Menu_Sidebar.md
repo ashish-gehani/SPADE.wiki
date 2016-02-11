@@ -22,7 +22,7 @@
     * [In JSON](Reporting provenance using JSON)
   * [With compile-time instrumentation](Adding provenance instrumentation during compilation)
   * [Using the reporting API](Using SPADE's provenance reporting API)
-  * [Of transactions in the Bitcoin blockchain](Of transactions in Bitcoin blockchain)
+  * [Of transactions in the Bitcoin blockchain](Of transactions in the Bitcoin blockchain)
   * Filtering provenance
     * [Using filters](Using filters)
     * [Available filters](Available filters)
