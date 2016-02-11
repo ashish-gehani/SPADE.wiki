@@ -2,17 +2,6 @@ This reporter creates a named pipe in the filesystem, to which a user (or extern
 
 ---
 
-The _DSL_ reporter takes a single argument, which is the location in the filesystem where the pipe is to be created. Note that this must be done in the **SPADE** controller (after the **SPADE** server has been started):
-
-```
--> add reporter DSL /tmp/spade_pipe
-Adding reporter DSL... done
-```
-
-As long as no other object existed at that location (such as a file, directory, socket, or pipe), the DSL reporter will create a named pipe at that location (which is `/tmp/spade_pipe` in the above example).
-
----
-
 To send provenance metadata to the **SPADE** server through the DSL reporter, each vertex or edge must be described on a new line.
 
 ### Sending a provenance vertex
@@ -74,7 +63,18 @@ To record provenance from within an application, simply print or write the infor
 
 ---
 
-Reporters can be added and removed while the **SPADE** server is running. For example, the provenance metadata being written to the named pipe created by the DSL reporter will no longer be sent to the **SPADE** kernel after this:
+### Configuring DSL reporting
+
+The _DSL_ reporter takes a single argument, which is the location in the filesystem where the pipe is to be created. Note that this must be done in the **SPADE** controller (after the **SPADE** server has been started):
+
+```
+-> add reporter DSL /tmp/spade_pipe
+Adding reporter DSL... done
+```
+
+As long as no other object existed at that location (such as a file, directory, socket, or pipe), the DSL reporter will create a named pipe at that location (which is `/tmp/spade_pipe` in the above example).
+
+The provenance metadata being written to the named pipe created by the DSL reporter will no longer be sent to the **SPADE** kernel after this:
 
 ```
 -> remove reporter DSL
