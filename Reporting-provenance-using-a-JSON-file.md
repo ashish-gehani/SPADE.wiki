@@ -8,7 +8,7 @@ JSON content shall contain exactly one list of dictionaries. Each dictionary rep
 | ```"annotations"``` | not required | not required | dictionary of annotations to put on vertex or edge. Repeated keys in dictionary are ignored. Each value must be either string or numeric - otherwise that annotation is ignored |
 | ```"id"``` | required | ignored | unique id that is later used to identify the vertex when reporting an edge. A vertex with repeated ```"id"``` is ignored |
 | ```"from"``` | ignored | required | ```"id"``` of vertex from where edge is originating |
-| ```"to_vertex_id"``` | ignored | required | ```"id"``` of vertex from where edge is terminating |
+| ```"to"``` | ignored | required | ```"id"``` of vertex from where edge is terminating |
 
 All other keys will be ignored.
 
@@ -37,7 +37,7 @@ Following is an example of valid JSON file for JSON reporter:
     {
         "annotations": {}, 
         "from": 1, 
-        "to_vertex_id": 2, 
+        "to": 2, 
         "type": "ActedOnBehalfOf"
     }
 ]
