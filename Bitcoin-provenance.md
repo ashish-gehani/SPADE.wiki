@@ -49,7 +49,7 @@ Each Bitcoin payment is represented by an _Entity_ vertex. It is connected to a 
 |PROV element|Annotation Key|Annotation Value's semantics|
 |---|---|---|
 ||||
-|Payment _Entity_||
+|_Entity_||
 ||`transactionHash`|Transaction in which the payment was an input or output|
 ||`transactionIndex`|Which of the transaction's payments this is (with the count starting from 0)|
 
