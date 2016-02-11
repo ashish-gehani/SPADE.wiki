@@ -2,7 +2,7 @@ This reporter creates a named pipe in the filesystem, to which a user (or extern
 
 ---
 
-The _DSL_ reporter is compiled along with **SPADE**. This reporter takes a single argument, which is the location in the filesystem where the pipe is to be created. Note that this must be done in the SPADE controller (after the **SPADE** server has been started):
+The _DSL_ reporter takes a single argument, which is the location in the filesystem where the pipe is to be created. Note that this must be done in the **SPADE** controller (after the **SPADE** server has been started):
 
 ```
 -> add reporter DSL /tmp/spade_pipe
