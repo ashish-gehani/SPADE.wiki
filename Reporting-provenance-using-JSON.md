@@ -10,12 +10,12 @@ The file must contain a JSON array of JSON objects. Each provenance vertex and e
 |---|---|---|---|
 |||||
 |_Vertex_||||
-||`type`|can be one of:<br> `Agent`<br> `Process`<br> `Artifact`|Yes|
+||`type`|can be one of:<br> `Activity`<br> `Agent`<br> `Entity`|Yes|
 ||`id`|unique identifier|Yes|
 ||`annotations`|JSON object with key-value pairs|No|
 |||||
 |_Edge_||||
-||`type`|can be one of:<br> `Used`<br> `WasGeneratedBy`<br> `WasTriggeredBy`<br> `WasDerivedFrom`<br> `WasControlledBy`|Yes|
+||`type`|can be one of:<br> `Used`<br> `WasGeneratedBy`<br> `ActedOnBehalfOf`<br> `WasDerivedFrom`<br> `WasAssociatedWith` <br> `WasAttributedTo` <br> `WasInformedBy`|Yes|
 ||`from`|unique identifier of source vertex|Yes|
 ||`to`|unique identifier of destination vertex|Yes|
 ||`annotations`|JSON object with key-value pairs|No|
