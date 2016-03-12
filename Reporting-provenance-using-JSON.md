@@ -33,7 +33,7 @@ In the example below, the first JSON object represents a `Process` vertex with u
         "id": 1,
         "annotations": {
             "program": "firefox",
-            "pid": 1234
+            "pid": "1234"
         },
     },
     {
@@ -49,7 +49,7 @@ In the example below, the first JSON object represents a `Process` vertex with u
         "from": 1,
         "to": 2,
         "annotations": {
-            "time": 0420
+            "time": "0420"
         }
     }
 ]
