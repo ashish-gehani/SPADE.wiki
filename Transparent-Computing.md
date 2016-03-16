@@ -23,7 +23,7 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`unit`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, unique identifier of unit (with `0` denoting denoting the non-unit part of the process)|integer|optional|
 ||||||
 |_Entity_|||||
-||`path`|only for entity type `file`, location in the local filesystem|string|required|
+||`path`|only for entity type `file`, location in the local filesystem|string|optional|
 ||`memoryAddress`|only for entity type `memory`, location in memory|integer (in hexadecimal)|optional|
 ||`sourceAddress`|only for entity type `network`, host from which connection originates|dotted octet|optional|
 ||`sourcePort`|only for entity type `network`, connection port used at originating host|integer|optional|
@@ -33,27 +33,27 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses|string (as enumerated)|required|
 ||||||
 |_WasInformedBy_|||||
-||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `setuid` - process ownership changed <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop)|string (as enumerated)|required|
+||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `setuid` - process ownership changed <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop)|string (as enumerated)|optional|
 ||`time`|if known, when the event occurred|ISO 8601 Z|optional|
 ||`eventId`|if derived from audit, underlying event's identifier|integer|optional|
 ||||||
 |_WasGeneratedBy_|||||
 ||`operation`|can be one of: <br> `write` - data was transferred to memory, file, or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `chmod` - process changed file's permissions <br> `rename_write` - to new file, after renaming <br> `link_write` - to new file, after linking|string (as enumerated)|required|
-||`time`|if known, when the event occurred|ISO 8601 Z|optional|
-||`eventId`|if derived from audit, underlying event's identifier|integer|optional|
+||`time`|if known, when the event occurred|ISO 8601 Z|required|
+||`eventId`|if derived from audit, underlying event's identifier|integer|required|
 ||`size`|only for operations `write` and `send`, the number of bytes transferred|integer|optional|
 ||`permissions`|only for operation `chmod`, the permissions that were applied|integer (in octal)|optional|
 ||||||
 |_Used_|||||
 ||`operation`|can be one of: <br> `read` - data was transferred from memory, file, or network <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename_read` - from original file, before renaming <br> `link_read` - from original file, before linking|string (as enumerated)|required|
-||`time`|if known, when the event occurred|ISO 8601 Z|optional|
-||`eventId`|if derived from audit, underlying event's identifier|integer|optional|
+||`time`|if known, when the event occurred|ISO 8601 Z|required|
+||`eventId`|if derived from audit, underlying event's identifier|integer|required|
 ||`size`|only for operations `read` and `recv`, the number of bytes transferred|integer|optional|
 ||||||
 |_WasDerivedFrom_|||||
 ||`operation`|can be one of: <br> `update` - the entity has been modified <br> `rename` - the same entity has a new name <br> `link` - a new name can be used to refer to the old entity|string (as enumerated)|required|
-||`time`|if known, when the event occurred|ISO 8601 Z|optional|
-||`eventId`|if derived from audit, underlying event's identifier|integer|optional|
+||`time`|if known, when the event occurred|ISO 8601 Z|required|
+||`eventId`|if derived from audit, underlying event's identifier|integer|required|
 ||||||
 
 **NOTE**: Though some operation values resemble system call names, the semantics are different. In particular, they are provenance-oriented, with multiple calls mapped to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`), and system calls interpreted in the provenance context (such as _dup()_ resulting in a new file descriptor resolving to the old path during _read()_ and _write()_ calls).
