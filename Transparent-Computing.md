@@ -18,7 +18,7 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`group`|operating system identifier of user's group when they ran the program|integer|required|
 ||`egid`|operating system identifier of effective group of program|integer|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem|string (as enumerated)|required|
-||`currentWorkingDir`|only for activity from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
+||`currentDirectory`|only for activity from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
 ||`commandLine`|only for activity from operation `execve`, program name and arguments provided|string|optional|
 ||`unit`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, unique identifier of unit (with `0` denoting denoting the non-unit part of the process)|integer|optional|
 ||||||
