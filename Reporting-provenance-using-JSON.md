@@ -1,4 +1,4 @@
-This reporter allows provenance to be described in [JSON](http://www.json.org). The information must be stored in a file that contains valid JSON and conforms to the data model described below.
+This reporter allows provenance to be described in [JSON](http://www.json.org) using [W3C PROV](http://www.w3.org/TR/prov-primer/) concepts. The information must be stored in a file that contains valid JSON and conforms to the data model described below.
 
 ---
 
@@ -10,12 +10,12 @@ The file must contain a JSON array of JSON objects. Each provenance vertex and e
 |---|---|---|---|
 |||||
 |_Vertex_||||
-||`type`|can be one of:<br> `Activity`<br> `Agent`<br> `Entity`|Yes|
+||`type`|can be one of:<br> `Agent`<br> `Activity`<br> `Entity`|Yes|
 ||`id`|unique identifier|Yes|
 ||`annotations`|JSON object with key-value pairs|No|
 |||||
 |_Edge_||||
-||`type`|can be one of:<br> `Used`<br> `WasGeneratedBy`<br> `ActedOnBehalfOf`<br> `WasDerivedFrom`<br> `WasAssociatedWith` <br> `WasAttributedTo` <br> `WasInformedBy`|Yes|
+||`type`|can be one of:<br> `ActedOnBehalfOf`<br> `WasInformedBy`<br> `WasDerivedFrom`<br> `WasAssociatedWith` <br> `WasAttributedTo`<br> `Used`<br> `WasGeneratedBy`|Yes|
 ||`from`|unique identifier of source vertex|Yes|
 ||`to`|unique identifier of destination vertex|Yes|
 ||`annotations`|JSON object with key-value pairs|No|
@@ -24,12 +24,12 @@ The file must contain a JSON array of JSON objects. Each provenance vertex and e
 
 ### Sample valid JSON provenance
 
-In the example below, the first JSON object represents a `Process` vertex with unique identifier `1`. The second JSON object represents an `Artifact` vertex with unique identifier `2`. Finally, the third JSON object represents a `Used` edge, indicating how the process in vertex `1` is connected to the artifact in vertex `2`.
+In the example below, the first JSON object represents an `Activity` vertex with unique identifier `1`. The second JSON object represents an `Entity` vertex with unique identifier `2`. Finally, the third JSON object represents a `Used` edge, indicating how the activity in vertex `1` is connected to the entity in vertex `2`.
 
 ```
 [
     {
-        "type": "Process",
+        "type": "Activity",
         "id": 1,
         "annotations": {
             "program": "firefox",
@@ -37,7 +37,7 @@ In the example below, the first JSON object represents a `Process` vertex with u
         },
     },
     {
-        "type": "Artifact",
+        "type": "Entity",
         "id": 2,
         "annotations": {
             "filename": "index.html",
