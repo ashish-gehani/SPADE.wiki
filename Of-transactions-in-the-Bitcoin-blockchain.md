@@ -68,7 +68,7 @@ Since ingestion of the entire blockchain can take days even on a server, the rep
 -> add reporter Bitcoin start=10 end=12
 ```
 
-If an `end` argument is not provided, the reporter will continue ingesting new blocks as they become available from the Bitcoin daaemon.
+If an `end` argument is not provided, the reporter will continue ingesting new blocks as they become available from the Bitcoin daemon.
 
 ---
 
