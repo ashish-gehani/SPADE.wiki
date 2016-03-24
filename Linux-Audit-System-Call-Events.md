@@ -1,18 +1,23 @@
 |System call|PROV edge|Operation|
 |---|---|---|
 ||||
-|fork() <br> vfork() <br> clone() <br> execve()|WasInformedBy|fork|
-|open()|WasGeneratedBy <br> or <br> Used|write <br> or <br> read|
-|link() <br> symlink()|Used <br> WasGeneratedBy <br> WasDerivedFrom|link <br> link_read <br> link_write|
-|rename()|Used <br> WasGeneratedBy <br> WasDerivedFrom|rename <br> rename_read <br> rename_write|
-|setuid() <br> setreuid() <br> setresuid()|WasInformedBy|setuid|
-|truncate() <br> ftruncate()|WasGeneratedBy|truncate|
-|chmod() <br> fchmod()|WasGeneratedBy|chmod|
-|connect()|WasGeneratedBy|connect|
-|accept() <br> accept4()|Used|accept|
-|write() <br> writev() <br> pwrite64()|WasGeneratedBy|write|
-|sendto() <br> sendmsg()|WasGeneratedBy|sendto|
-|read() <br> readv() <br> pread64()|Used|read|
-|recvfrom() <br> recvmsg()|Used|recvfrom|
-|dup() <br> dup2() <br> pipe() <br> pipe2() <br> close()|None (Used for housekeeping)||
-
+|clone()|_WasInformedBy_|`clone`|
+|execve()|_WasInformedBy_|`execve`|
+|fork() <br> vfork()|_WasInformedBy_|`fork`|
+|setuid() <br> setreuid() <br> setresuid()|_WasInformedBy_|`setuid`|
+||||
+|accept() <br> accept4()|_Used_|`accept`|
+|read() <br> readv() <br> pread64()|_Used_|`read`|
+|recvfrom() <br> recvmsg()|_Used_|`recvfrom`|
+||||
+|chmod() <br> fchmod()|_WasGeneratedBy_|`chmod`|
+|connect()|_WasGeneratedBy_|`connect`|
+|write() <br> writev() <br> pwrite64()|_WasGeneratedBy_|`write`|
+|sendto() <br> sendmsg()|_WasGeneratedBy_|`sendto`|
+|truncate() <br> ftruncate()|_WasGeneratedBy_|`truncate`|
+||||
+|open()|_Used_<br> __or__ <br> _WasGeneratedBy_|`read` <br> __or__ <br> `write`|
+|link() <br> symlink()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link` <br> <br> `link_read` <br> <br> `link_write`|
+|rename()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename` <br> <br> `rename_read` <br> <br> `rename_write`|
+||||
+|dup() <br> dup2() <br> pipe() <br> pipe2() <br> close()|None|(Interpretation has indirect effect)|
