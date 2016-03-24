@@ -1,4 +1,4 @@
-**SPADE**'s Linux Audit Reporter interprets a subset of system calls. The table below summarizes the W3C PROV edge(s), if any, generated and the value of the `operation` annotation on the edge(s). Note that some system calls only have an indirect effect (by updating **SPADE**'s internal state).
+**SPADE**'s Linux Audit Reporter interprets a subset of system calls. The table below summarizes the W3C PROV edge(s), if any, that are generated and the value of the `operation` annotation on the edge(s). Note that some system calls only have an indirect effect (by updating **SPADE**'s internal state).
 
 |System call|PROV edge|Operation|
 |---|---|---|
