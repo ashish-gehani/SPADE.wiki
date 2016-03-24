@@ -56,4 +56,4 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`eventId`|if derived from audit, underlying event's identifier|integer|required|
 ||||||
 
-**NOTE**: Though some operation values resemble system call names, the semantics are different. In particular, they are provenance-oriented, with multiple calls mapped to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`), and system calls interpreted in the provenance context (such as _dup()_ resulting in a new file descriptor resolving to the old path during _read()_ and _write()_ calls).
+**NOTE**: Though some `operation` values match system call names, the semantics differ. In particular, the interpretation is provenance-oriented. Multiple system calls may map to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`). Some system calls have an indirect effect (such as _dup()_ resulting in a new file descriptor resolving to the old path during _read()_ and _write()_ calls). The mapping of system calls to PROV edges is outlined [here](Linux Audit System Call Events).
