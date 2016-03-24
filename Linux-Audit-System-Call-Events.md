@@ -16,7 +16,7 @@
 |sendto() <br> sendmsg()|_WasGeneratedBy_|`sendto`|
 |truncate() <br> ftruncate()|_WasGeneratedBy_|`truncate`|
 ||||
-|open()|_Used_<br> __or__ <br> _WasGeneratedBy_|`read` <br> __or__ <br> `write`|
+|open()|_Used_<br> __or__ <br> _WasGeneratedBy_|`read` <br> <br> `write`|
 |link() <br> symlink()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link` <br> <br> `link_read` <br> <br> `link_write`|
 |rename()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename` <br> <br> `rename_read` <br> <br> `rename_write`|
 ||||
