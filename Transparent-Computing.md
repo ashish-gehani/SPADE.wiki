@@ -21,7 +21,7 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`currentDirectory`|only for activity from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
 ||`commandLine`|only for activity from operation `execve`, program name and arguments provided|string|optional|
 ||`startTime`|if known, when the activity started (in Unix time)|floating<br>point|optional|
-||`unit`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, unique identifier of unit (with `0` denoting denoting the non-unit part of the process)|integer|optional|
+||`unit`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, unique identifier of unit (with `0` denoting denoting the non-unit part of the process)|long<br>integer|optional|
 ||||||
 |_Entity_|||||
 ||`path`|only for entity type `file`, location in the local filesystem|string|optional|
@@ -42,14 +42,14 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`operation`|can be one of: <br> `write` - data was transferred to memory, file, or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `chmod` - process changed file's permissions <br> `rename_write` - to new file, after renaming <br> `link_write` - to new file, after linking|string (as enumerated)|required|
 ||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 ||`eventId`|if derived from audit, underlying event's identifier|unsigned<br>integer|required|
-||`size`|only for operations `write` and `send`, the number of bytes transferred|integer|optional|
+||`size`|only for operations `write` and `send`, the number of bytes transferred|long<br>integer|optional|
 ||`permissions`|only for operation `chmod`, the permissions that were applied|integer (in octal)|optional|
 ||||||
 |_Used_|||||
 ||`operation`|can be one of: <br> `read` - data was transferred from memory, file, or network <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename_read` - from original file, before renaming <br> `link_read` - from original file, before linking|string (as enumerated)|required|
 ||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 ||`eventId`|if derived from audit, underlying event's identifier|unsigned<br>integer|required|
-||`size`|only for operations `read` and `recv`, the number of bytes transferred|integer|optional|
+||`size`|only for operations `read` and `recv`, the number of bytes transferred|long<br>integer|optional|
 ||||||
 |_WasDerivedFrom_|||||
 ||`operation`|can be one of: <br> `update` - the entity has been modified <br> `rename` - the same entity has a new name <br> `link` - a new name can be used to refer to the old entity|string (as enumerated)|required|
