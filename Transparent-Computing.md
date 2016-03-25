@@ -35,25 +35,25 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||||||
 |_WasInformedBy_|||||
 ||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `setuid` - process ownership changed <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop)|string (as enumerated)|optional|
-||`time`|if known, when the event occurred|ISO 8601 Z|optional|
+||`time`|if known, when the event occurred (in Unix time)|floating<br>point|optional|
 ||`eventId`|if derived from audit, underlying event's identifier|integer|optional|
 ||||||
 |_WasGeneratedBy_|||||
 ||`operation`|can be one of: <br> `write` - data was transferred to memory, file, or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `chmod` - process changed file's permissions <br> `rename_write` - to new file, after renaming <br> `link_write` - to new file, after linking|string (as enumerated)|required|
-||`time`|if known, when the event occurred|ISO 8601 Z|required|
+||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 ||`eventId`|if derived from audit, underlying event's identifier|integer|required|
 ||`size`|only for operations `write` and `send`, the number of bytes transferred|integer|optional|
 ||`permissions`|only for operation `chmod`, the permissions that were applied|integer (in octal)|optional|
 ||||||
 |_Used_|||||
 ||`operation`|can be one of: <br> `read` - data was transferred from memory, file, or network <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename_read` - from original file, before renaming <br> `link_read` - from original file, before linking|string (as enumerated)|required|
-||`time`|if known, when the event occurred|ISO 8601 Z|required|
+||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 ||`eventId`|if derived from audit, underlying event's identifier|integer|required|
 ||`size`|only for operations `read` and `recv`, the number of bytes transferred|integer|optional|
 ||||||
 |_WasDerivedFrom_|||||
 ||`operation`|can be one of: <br> `update` - the entity has been modified <br> `rename` - the same entity has a new name <br> `link` - a new name can be used to refer to the old entity|string (as enumerated)|required|
-||`time`|if known, when the event occurred|ISO 8601 Z|required|
+||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 ||`eventId`|if derived from audit, underlying event's identifier|integer|required|
 ||||||
 
