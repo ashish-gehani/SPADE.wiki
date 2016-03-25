@@ -20,6 +20,7 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem|string (as enumerated)|required|
 ||`currentDirectory`|only for activity from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
 ||`commandLine`|only for activity from operation `execve`, program name and arguments provided|string|optional|
+||`startTime`|if known, when the activity started (in Unix time)|floating<br>point|optional|
 ||`unit`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, unique identifier of unit (with `0` denoting denoting the non-unit part of the process)|integer|optional|
 ||||||
 |_Entity_|||||
