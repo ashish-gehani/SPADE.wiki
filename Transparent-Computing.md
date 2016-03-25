@@ -27,9 +27,9 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`path`|only for entity type `file`, location in the local filesystem|string|optional|
 ||`memoryAddress`|only for entity type `memory`, location in memory|integer (in hexadecimal)|optional|
 ||`sourceAddress`|only for entity type `network`, host from which connection originates|dotted octet|optional|
-||`sourcePort`|only for entity type `network`, connection port used at originating host|integer|optional|
+||`sourcePort`|only for entity type `network`, connection port used at originating host|unsigned<br>short<br>integer|optional|
 ||`destinationAddress`|only for entity type `network`, host at which connection terminates|dotted octet|optional|
-||`destinationPort`|only for entity type `network`, connection port used at terminating host|integer|optional|
+||`destinationPort`|only for entity type `network`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
 ||`hasVersion`|only for entity type `file`, how many times it has been written since being opened|integer|optional|
 ||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses|string (as enumerated)|required|
 ||||||
