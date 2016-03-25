@@ -6,7 +6,7 @@ The table below outlines the key-value annotations that decorate the W3C PROV el
 
 The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, SQL, and Graphviz).
 
-|PROV element|Annotation Key|Annotation Value's semantics|Annotation Value's format|Presence|
+|PROV element|Annotation Key|Annotation Value's semantics|Annotation Value's type|Presence|
 |---|---|---|---|---|
 ||||||
 |_Activity_|||||
