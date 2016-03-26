@@ -31,7 +31,7 @@ The data can be serialized in a variety of formats (including PROV-N/O, Neo4j, S
 ||`destinationAddress`|only for entity type `network`, host at which connection terminates|dotted octet|optional|
 ||`destinationPort`|only for entity type `network`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
 ||`hasVersion`|only for entity type `file`, how many times it has been written since being opened|integer|optional|
-||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses|string (as enumerated)|required|
+||`entityType`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses <br> `pipe` - for inter-process flow|string (as enumerated)|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||||||
 |_WasInformedBy_|||||
