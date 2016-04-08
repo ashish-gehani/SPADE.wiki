@@ -34,7 +34,6 @@ Available commands:
        list reporters|storages|filters|transformers|sketches|all
        config load|save <filename>
        exit
-       shutdown
 
 -> 
 ```
@@ -76,13 +75,7 @@ To exit the controller without stopping the **SPADE** server, use the `exit` com
 ---
 
 
-To stop the **SPADE** server, use the `shutdown` command:
-
-```
--> shutdown
-```
-
-Alternatively, **SPADE** can also be stopped using the following command (in the `SPADE/bin` directory):
+To stop the **SPADE** server, use the following command (in the `SPADE/bin` directory):
 
 ```
 spade stop
