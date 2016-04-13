@@ -45,7 +45,7 @@ Shutting down storage Prov... done
 
 ---
 
-**Note:** Only PROV elements are emitted. To translate OPM into a PROV embedding, use the _OPM2Prov_ or _OPM2ProvTC_ filter depending on which PROV schema you want to follow:
+**Note:** Only PROV elements are emitted. To translate OPM into a PROV embedding, use the _OPM2Prov_ filter:
 
 ```
 add filter OPM2Prov position=1
