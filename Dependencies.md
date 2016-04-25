@@ -41,6 +41,7 @@
 |jetty-util-9.2.4.v20141103.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jetty-webapp-9.2.4.v20141103.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jetty-xml-9.2.4.v20141103.jar|[Neo4j 2.2.4](http://neo4j.com)|
+|jgrapht-core-0.9.2.jar|[JGraphT 0.9.2](http://jgrapht.org)|
 |jna-4.1.0.jar|[JNA 4.1.0](https://github.com/twall/jna)|
 |jsr311-api-1.1.2.r612.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |logback-access-1.1.2.jar|[Neo4j 2.2.4](http://neo4j.com)|
