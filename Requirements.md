@@ -1,22 +1,16 @@
-<!--
-# _Requirements_ #
-
--->
 This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Oracle Java Development Kit (JDK 8) is required to compile **SPADE**. This can be downloaded from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/).
 
-On Ubuntu 14.04, this can be installed with:
+---
+
+### Linux ###
+
+On Ubuntu 14.04, the JDK can be installed with:
 
 ```
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
 sudo apt-get install oracle-java8-installer
 ```
-
-
----
-
-
-### Linux ###
 
 In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), and [lsof](http://people.freebsd.org/~abe/). On Ubuntu 14.04, all of these can be installed via the following command:
 
@@ -36,10 +30,20 @@ sudo yum install git audit fuse-devel fuse-libs lsof
 
 ### Mac OS X ###
 
-If you are using Mac OS X, you will need Git to retrieve the **SPADE** source files. [Fuse4X](http://fuse4x.github.com/) is required, unless you already have [MacFUSE](http://code.google.com/p/macfuse/) installed. Using [MacPorts](http://www.macports.org/), you can install the required packages with the following command:
+If you are using Mac OS X, you will need Git to retrieve the **SPADE** source files.
+
+[Fuse4X](http://fuse4x.github.com/) is required, unless you already have [MacFUSE](http://code.google.com/p/macfuse/) installed.
+
+Using [MacPorts](http://www.macports.org/), you can install the required packages with the following command:
 
 ```
 sudo port install git fuse4x pkgconfig
+```
+
+Alternatively, you can use [Brew](http://brew.sh) to install the required package with:
+
+```
+brew install git pkgconfig Caskroom/cask/osxfuse
 ```
 
 ---
