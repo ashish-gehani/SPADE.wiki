@@ -64,7 +64,7 @@ Currently, the architecture can only be set to `32` or `64`, to indicate IA-32 o
 Adding reporter Audit... done
 ```
 
-Logs must be sorted by event identifier. This is done during preprocessing. If a sorted log is used, the `sortLog` argument can be used to disable sorting:
+Logs must be sorted by event identifier. This is done automatically during preprocessing. If a sorted log is used, the `sortLog` argument can be used to disable sorting:
 
 ```
 -> add reporter Audit inputLog=/tmp/audit.log arch=64 sortLog=false
