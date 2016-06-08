@@ -1,3 +1,7 @@
+  * Ashish Gehani, Hasanat Kazmi, and Hassaan Irshad, **Scaling SPADE to "Big Provenance"**, _8th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2016. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2016.Scaling.pdf)]
+
+  * Manolis Stamatogiannakis, Hasanat Kazmi, Hashim Sharif, Remco Vermeulen, Ashish Gehani, Herbert Bos, and Paul Groth, **Tradeoffs in Automatic Provenance Capture**, _6th International Provenance and Annotation Workshop (IPAW)_, 2016. [[PDF](http://www.csl.sri.com/users/gehani/papers/IPAW-2016.Instrumentation.pdf)]
+
   * Chao Yang, Guangliang Yang, Ashish Gehani, Vinod Yegneswaran, Dawood Tariq, and Guofei Gu, **Using Provenance Patterns to Vet Sensitive Behaviors in Android Apps**, _11th International Conference on Security and Privacy in Communication Networks (SecureComm)_, 2015. [[PDF](http://www.csl.sri.com/users/gehani/papers/SecureComm-2015.Dagger.pdf)]
 
   * Ashish Gehani and Dawood Tariq, **Provenance-Only Integration**, _6th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2014. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2014.Integration.pdf)]
