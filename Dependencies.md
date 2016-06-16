@@ -28,6 +28,7 @@
 |janino-2.6.1.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |javax.servlet-api-3.1.0.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jcl-over-slf4j-1.7.7.jar|[Neo4j 2.2.4](http://neo4j.com)|
+|je-6.4.25.jar|[Berkeley DB Java Edition 6.4.25](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/downloads/index.html)
 |jersey-core-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jersey-multipart-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jersey-server-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
