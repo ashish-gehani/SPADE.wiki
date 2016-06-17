@@ -9,13 +9,13 @@
   * [Creating Prov output](Creating Prov output)
 * [Collecting provenance](Collecting provenance)
   * Across the operating system
-    * [On Mac OS X](Collecting system-wide provenance on Mac OS X)
     * [On Linux](Collecting system-wide provenance on Linux)
+    * [On Mac OS X](Collecting system-wide provenance on Mac OS X)
     * [On Windows](Collecting system-wide provenance on Windows)
     * [On Android](Collecting system-wide provenance on Android)
   * Limiting collection to a part of the filesystem
-    * [On Mac OS X](Limiting filesystem provenance collection on Mac OS X)
     * [On Linux](Limiting filesystem provenance collection on Linux)
+    * [On Mac OS X](Limiting filesystem provenance collection on Mac OS X)
   * [From an external application](Collecting provenance from an external application)
     * [In a DSL](Reporting provenance in a Domain Specific Language)
     * [In Graphviz](Reporting provenance using Graphviz)
