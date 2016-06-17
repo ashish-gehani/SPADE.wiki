@@ -29,6 +29,19 @@ active = yes
 
 ---
 
+### Real-time collection
+
+The Audit reporter can be started using **SPADE**'s controller:
+
+```
+-> add reporter Audit
+Adding reporter Audit... done
+```
+
+The reporter will transform records from the Linux audit dispatcher into an [Open Provenance Model](http://openprovenance.org) representation. The details of the key-value annotations are available [here](Audit provenance).
+
+---
+
 ### Configuring I/O reporting
 
 Filesystem reads and writes, as well as network connection sends and receives, can generate significant log overhead. In many contexts, knowledge that a process opened a file or made a network connection, suffices for understanding the provenance of data.
