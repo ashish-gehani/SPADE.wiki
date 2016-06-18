@@ -37,4 +37,5 @@
 * Miscellaneous
   * [External Dependencies](Dependencies)
   * [ProvBench Traces](ProvBench Traces)
+  * [Transparent Computing](Transparent Computing)
   * [Packaging Instructions](Packaging Instructions)
