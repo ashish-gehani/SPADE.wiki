@@ -4,7 +4,7 @@
 |---|---|---|
 ||||
 |clone()|_WasTriggeredBy_|`clone`|
-|execve()|_Used_<br> __or__/__and__ <br>_WasTriggeredBy_|`load`<br> __or__ <br>`execve`|
+|execve()|_Used_<br> __or__/__and__ <br>_WasTriggeredBy_|`load`<br> <br>`execve`|
 |fork() <br> vfork()|_WasTriggeredBy_|`fork`|
 |setuid() <br> setreuid() <br> setresuid()|_WasTriggeredBy_|`setuid`|
 ||||
