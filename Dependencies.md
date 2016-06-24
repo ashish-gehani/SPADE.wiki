@@ -18,6 +18,7 @@
 |commons-logging-1.1.1.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |concurrentlinkedhashmap-lru-1.3.1.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |concurrentlinkedhashmap-lru-1.4.jar|[Neo4j 2.2.4](http://neo4j.com)|
+|externalsortinginjava-0.1.9.jar|[Externalsortinginjava 0.1.9](https://github.com/lemire/externalsortinginjava)|
 |geronimo-jta_1.1_spec-1.1.1.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |h2-1.4.187.jar|[H2 1.4.187](http://www.h2database.com)|
 |iris-0.60.jar|[IRIS 0.60](http://iris-reasoner.org)|
