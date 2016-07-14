@@ -1,4 +1,4 @@
-The Audit reporter collects provenance from across the operating system (except the user that SPADE runs as) using the Linux kernel's audit event stream of system calls.
+The Audit reporter collects provenance from across the operating system using the Linux kernel's audit event stream of system calls. (**Note**: Activity of the user that SPADE runs as is excluded.)
 
 This reporter is built automatically when **SPADE**'s top-level `make` command is issued.
 
