@@ -32,7 +32,6 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`subtype`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses <br> `pipe` - for inter-process flow <br> `unknown` - underlying artifact can be of type `file`, `network`, or `pipe`|string (as enumerated)|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||`size`|only for artifact type `memory`, length of allocated memory|hexadecimal integer|optional|
-||`protection`|only for artifact type `memory`, protection on the allocated memory|hexadecimal integer|optional|
 ||
 ||||||
 |_WasTriggeredBy_|||||
@@ -48,6 +47,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||`size`|only for operations `write` and `send`, the number of bytes transferred|long<br>integer|optional|
 ||`mode`|only for operation `chmod`, the permissions that were applied|integer (in octal)|optional|
+||`protection`|only for operation `mprotect`, protection on the allocated memory|hexadecimal integer|optional|
 ||||||
 |_Used_|||||
 ||`operation`|can be one of: <br> `open` - file was opened for reading <br> `read` - data was transferred from memory, file, or network <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename_read` - from original file, before renaming <br> `link_read` - from original file, before linking <br> `mmap_read` - from mapped file <br> `load` - dynamic library loaded|string (as enumerated)|required|
@@ -62,6 +62,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`event id`|if derived from audit, underlying event's identifier|unsigned<br>integer|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||`pid`|process that performed the operation|integer|required|
+||`protection`|only for operation `mmap`, protection on the allocated memory|hexadecimal integer|optional|
 ||||||
 
 **NOTE**: Though some `operation` values match system call names, the semantics differ. In particular, the interpretation is provenance-oriented. Multiple system calls may map to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`). Some system calls have an indirect effect (such as _dup()_ resulting in a new file descriptor resolving to the old path during _read()_ and _write()_ calls). The mapping of system calls to OPM edges is outlined [here](Linux Audit System Call Events).
