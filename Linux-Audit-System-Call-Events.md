@@ -6,6 +6,7 @@
 |clone()|_WasTriggeredBy_|`clone`/`fork`|
 |fork() <br> vfork()|_WasTriggeredBy_|`fork`|
 |setuid() <br> setreuid() <br> setresuid()|_WasTriggeredBy_|`setuid`|
+|exit() <br> exit_group()|_WasTriggeredBy_|`exit`|
 ||||
 |accept() <br> accept4()|_Used_|`accept`|
 |pread64() <br> read() <br> readv()|_Used_|`read`|
@@ -17,15 +18,14 @@
 |mprotect()|_WasGeneratedBy_|`mprotect`|
 |pwrite64() <br> write() <br> writev()|_WasGeneratedBy_|`write`|
 |sendto() <br> sendmsg()|_WasGeneratedBy_|`send`|
+|unlink() <br> unlinkat()|_WasGeneratedBy_|`unlink`|
 ||||
 |execve()|_Used_<br> __and__ <br>_WasTriggeredBy_|`load`<br> <br>`execve`|
 |open() <br> openat() <br> creat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`open` <br> <br> `open`/`create`|
+|close()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`close`|
 |link() <br> symlink() <br> linkat() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link_read` <br> <br> `link_write` <br> <br> `link`|
 |mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap_read` <br> <br> `mmap_write` <br> <br> `mmap`|
 |rename() <br> renameat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename_read` <br> <br> `rename_write` <br> <br> `rename`|
 |kill()|_WasTriggeredBy_ <br> __or__ <br> _Used_ <br> __or__ <br> _WasGeneratedBy_|`unit` <br> <br> `read` <br> <br> `write`|
-|exit() <br> exit_group()|_WasTriggeredBy_|`exit`|
-|unlink() <br> unlinkat()|_WasGeneratedBy_|`unlink`|
-|close()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`close`|
 ||||
-|dup() <br> dup2() <br> dup3() <br> pipe() <br> pipe2() <br> bind() <br> mknod() <br> mknodat()|None|(Interpretation has indirect effect)|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2()|None|(Interpretation has indirect effect)|
