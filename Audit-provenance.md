@@ -8,13 +8,17 @@ The table below outlines the key-value annotations that decorate the OPM element
 |---|---|---|---|---|
 ||||||
 |_Process_|||||
-||`name`|command used to invoke program|string|required|
+||`name`|command used to invoke program|string|optional|
 ||`pid`|operating system process identifier|integer|required|
 ||`ppid`|parent's process identifier|integer|required|
 ||`uid`|operating system identifier of user that ran the program|unsigned<br>integer|required|
 ||`euid`|operating system identifier of effective user of program|unsigned<br>integer|required|
 ||`gid`|operating system identifier of user's group when they ran the program|unsigned<br>integer|required|
 ||`egid`|operating system identifier of effective group of program|unsigned<br>integer|required|
+||`suid`|saved identifier of user that ran the program|unsigned<br>integer|optional|
+||`fsuid`|file system identifier of user of the program|unsigned<br>integer|optional|
+||`sgid`|saved identifier of user's group when they ran the program|unsigned<br>integer|optional|
+||`fsgid`|file system identifier of group of the program|unsigned<br>integer|optional|
 ||`cwd`|only for process from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
 ||`commandline`|only for process from operation `execve`, program name and arguments provided|string|optional|
 ||`start time`|if known, when the process started (in Unix time)|floating<br>point|optional|
@@ -65,7 +69,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 ||`event id`|if derived from audit, underlying event's identifier|unsigned<br>integer|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
-||`pid`|process that performed the operation|integer|required|
+||`pid`|process that performed the operation|integer|optional|
 ||`protection`|only for operation `mmap`, protection on the allocated memory|hexadecimal integer|optional|
 ||||||
 
