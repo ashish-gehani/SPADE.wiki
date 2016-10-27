@@ -3,6 +3,7 @@
 | <img src="photos/Ali.jpg" width="140px"/>       | <a href="http://www.linkedin.com/pub/maisem-ali/14/9ba/25">Maisem Ali</a> | Software Engineer<br />Microsoft <br/> (was International Fellow, SRI)
 | <img src="photos/Baig.jpg" width="140px"/>      | <a href="https://www.linkedin.com/in/basimbaig">Basim Baig</a> | Software Engineer <br/> Yelp <br/> (was International Fellow, SRI)
 | <img src="photos/Bayram.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/ulyabayram">Ulya Bayram</a> | Student <br/> University of Cincinnati <br/> (was Student Associate, SRI)
+| <img src="photos/Chang.jpg" width="140px"/>    | <a href="https://www.inf.ed.ac.uk/people/students/Sheung_chi_Chan.html">Arthur Chan</a> | Student <br/> University of Edinburgh <br/> (was International Fellow, SRI)
 | <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Senior Computer Scientist, SRI
 | <img src="photos/Husted.jpg" width="140px"/>    | <a href="https://www.linkedin.com/pub/nathaniel-husted/85/9bb/405">Nathaniel Husted</a> | Scientist <br/> Naval Surface Warfare Center <br/> (was Student Associate, SRI)
 | <img src="photos/Irshad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/hassaanirshad">Hassaan Irshad</a> | International Fellow, SRI
