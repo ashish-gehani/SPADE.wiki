@@ -22,7 +22,7 @@
 |close()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`close`|
 |execve()|_Used_<br> __and__ <br>_WasTriggeredBy_|`load`<br> <br>`execve`|
 |kill()|_WasTriggeredBy_ <br> __or__ <br> _Used_ <br> __or__ <br> _WasGeneratedBy_|`unit` <br> <br> `read` <br> <br> `write`|
-|link() <br> symlink() <br> linkat() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link_read` <br> <br> `link_write` <br> <br> `link`|
+|link() <br> linkat() <br> symlink() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link_read` <br> <br> `link_write` <br> <br> `link`|
 |mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap_read` <br> <br> `mmap_write` <br> <br> `mmap`|
 |open() <br> openat() <br> creat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`open` <br> <br> `open`/`create`|
 |pwrite64() <br> write() <br> writev()|_WasGeneratedBy_ <br> __or__ <br> _WasDerivedFrom_|`write` <br> <br> `update`|
