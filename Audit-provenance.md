@@ -15,16 +15,16 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`euid`|operating system identifier of effective user of program|unsigned<br>integer|required|
 ||`gid`|operating system identifier of user's group when they ran the program|unsigned<br>integer|required|
 ||`egid`|operating system identifier of effective group of program|unsigned<br>integer|required|
-||`suid`|saved identifier of user that ran the program|unsigned<br>integer|optional|
-||`fsuid`|file system identifier of user of the program|unsigned<br>integer|optional|
-||`sgid`|saved identifier of user's group when they ran the program|unsigned<br>integer|optional|
-||`fsgid`|file system identifier of group of the program|unsigned<br>integer|optional|
+||`suid`|saved identifier when program's effective user has changed|unsigned<br>integer|optional|
+||`sgid`|saved identifier when program's effective group has changed|unsigned<br>integer|optional|
+||`fsuid`|program's user identifier for filesystem access checks|unsigned<br>integer|optional|
+||`fsgid`|program's group identifier for filesystem access checks|unsigned<br>integer|optional|
 ||`cwd`|only for process from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
 ||`commandline`|only for process from operation `execve`, program name and arguments provided|string|optional|
 ||`start time`|if known, when the process started (in Unix time)|floating<br>point|optional|
 ||`unit`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, unique identifier of unit (with `0` denoting the non-unit part of the process)|long<br>integer|optional|
-||`iteration`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, the current iteration number for the unit loop. Only present on non-zero units|long<br>integer|optional|
-||`count`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, this is used to distinguish between two iterations, i and j, of a unit loop; where i=j and all other annotations are equal also|long<br>integer|optional|
+||`count`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used and `unit`&ne;`0`, number of times entire `unit` loop ran previously|long<br>integer|optional|
+||`iteration`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used and `unit`&ne;`0`, number of times `count` instance of `unit` loop has iterated|long<br>integer|optional|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||||||
 |_Artifact_|||||
@@ -39,7 +39,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`subtype`|can be one of: <br> `file` - for filesystem entities <br> `network` - for network flows <br> `memory` - for memory addresses <br> `pipe` - for inter-process flow <br> `unknown` - underlying artifact can be of type `file`, `network`, or `pipe`|string (as enumerated)|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||`size`|only for artifact type `memory`, length of allocated memory|hexadecimal integer|optional|
-||`pid`|only for artifact type `memory`, and `pipe` (unnamed pipe), the pid of the process that allocated that memory or created that unnamed pipe|integer|optional|
+||`pid`|only for artifact type `memory` and `pipe`, process that created the artifact|integer|optional|
 ||
 ||||||
 |_WasTriggeredBy_|||||
