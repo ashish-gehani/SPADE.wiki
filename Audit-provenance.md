@@ -44,6 +44,11 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`pid`|only for artifact type `memory` and `pipe`, process that created the artifact|integer|optional|
 ||
 ||||||
+|_WasControlledBy_|||||
+||`time`|if known, when the event occurred (in Unix time)|floating<br>point|optional|
+||`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|optional|
+||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem|string (as enumerated)|required|
+||||||
 |_WasTriggeredBy_|||||
 ||`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `unknown` - underlying operation can be of type `fork`, `clone`, or `execve` <br> `setuid` - process ownership changed <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop)|string (as enumerated)|optional|
 ||`time`|if known, when the event occurred (in Unix time)|floating<br>point|optional|
