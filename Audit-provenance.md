@@ -7,10 +7,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 |OPM element|Annotation Key|Annotation Value's semantics|Annotation Value's type|Presence|
 |---|---|---|---|---|
 ||||||
-|_Process_|||||
-||`name`|command used to invoke program|string|optional|
-||`pid`|operating system process identifier|integer|required|
-||`ppid`|parent's process identifier|integer|required|
+|_Agent_|||||
 ||`uid`|operating system identifier of user that ran the program|unsigned<br>integer|required|
 ||`euid`|operating system identifier of effective user of program|unsigned<br>integer|required|
 ||`gid`|operating system identifier of user's group when they ran the program|unsigned<br>integer|required|
@@ -19,6 +16,11 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`sgid`|saved identifier when program's effective group has changed|unsigned<br>integer|optional|
 ||`fsuid`|program's user identifier for filesystem access checks|unsigned<br>integer|optional|
 ||`fsgid`|program's group identifier for filesystem access checks|unsigned<br>integer|optional|
+||||||
+|_Process_|||||
+||`name`|command used to invoke program|string|optional|
+||`pid`|operating system process identifier|integer|required|
+||`ppid`|parent's process identifier|integer|required|
 ||`cwd`|only for process from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
 ||`commandline`|only for process from operation `execve`, program name and arguments provided|string|optional|
 ||`start time`|if known, when the process started (in Unix time)|floating<br>point|optional|
