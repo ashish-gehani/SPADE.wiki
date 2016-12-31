@@ -3,9 +3,9 @@
 |System call|OPM edge|Operation|
 |---|---|---|
 ||||
-|clone()|_WasTriggeredBy_|`clone`/`fork`|
-|fork() <br> vfork()|_WasTriggeredBy_|`fork`|
-|setuid() <br> setreuid() <br> setresuid()|_WasTriggeredBy_|`setuid`|
+|clone()|_WasControlledBy_<br> __and__ <br>_WasTriggeredBy_|<br> <br> `clone`/`fork`|
+|fork() <br> vfork()|_WasControlledBy_<br> __and__ <br>_WasTriggeredBy_|<br> <br> `fork`|
+|setuid() <br> setreuid() <br> setresuid()|_WasControlledBy_<br> __and__ <br>_WasTriggeredBy_|`setuid` <br> <br> `setuid`|
 |exit() <br> exit_group()|_WasTriggeredBy_|`exit`|
 ||||
 |accept() <br> accept4()|_Used_|`accept`|
@@ -20,7 +20,7 @@
 |unlink() <br> unlinkat()|_WasGeneratedBy_|`unlink`|
 ||||
 |close()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`close`|
-|execve()|_Used_<br> __and__ <br>_WasTriggeredBy_|`load`<br> <br>`execve`|
+|execve()|_WasControlledBy_<br> __and__ <br>_Used_<br> __and__ <br>_WasTriggeredBy_|<br> <br> `load` <br> <br>`execve`|
 |kill()|_WasTriggeredBy_ <br> __or__ <br> _Used_ <br> __or__ <br> _WasGeneratedBy_|`unit` <br> <br> `read` <br> <br> `write`|
 |link() <br> linkat() <br> symlink() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link_read` <br> <br> `link_write` <br> <br> `link`|
 |mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap_read` <br> <br> `mmap_write` <br> <br> `mmap`|
