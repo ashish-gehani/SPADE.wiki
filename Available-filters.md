@@ -8,7 +8,7 @@ This filter is used to exclude files (based on their name) from being committed 
 
 ---
 
-### OPM2PROV
+### OPM2Prov
 
 This filter translates OPM vertex and edge elements into corresponding W3C PROV ones.
 
