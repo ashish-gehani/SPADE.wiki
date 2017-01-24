@@ -21,6 +21,7 @@
 |externalsortinginjava-0.1.9.jar|[Externalsortinginjava 0.1.9](https://github.com/lemire/externalsortinginjava)|
 |geronimo-jta_1.1_spec-1.1.1.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |h2-1.4.187.jar|[H2 1.4.187](http://www.h2database.com)|
+|hamcrest-core-1.3.jar|[Hamcrest Core 1.3](https://github.com/hamcrest/JavaHamcrest/)|
 |iris-0.60.jar|[IRIS 0.60](http://iris-reasoner.org)|
 |iris-parser-0.60.jar|[IRIS 0.60](http://iris-reasoner.org)|
 |jackson-core-asl-1.9.13.jar|[Neo4j 2.2.4](http://neo4j.com)|
@@ -29,7 +30,7 @@
 |janino-2.6.1.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |javax.servlet-api-3.1.0.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jcl-over-slf4j-1.7.7.jar|[Neo4j 2.2.4](http://neo4j.com)|
-|je-6.4.25.jar|[Berkeley DB Java Edition 6.4.25](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/downloads/index.html)
+|je-6.4.25.jar|[Berkeley DB Java Edition 6.4.25](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/downloads/index.html)|
 |jersey-core-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jersey-multipart-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jersey-server-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
@@ -46,6 +47,7 @@
 |jgrapht-core-0.9.2.jar|[JGraphT 0.9.2](http://jgrapht.org)|
 |jna-4.1.0.jar|[JNA 4.1.0](https://github.com/twall/jna)|
 |jsr311-api-1.1.2.r612.jar|[Neo4j 2.2.4](http://neo4j.com)|
+|junit-4.12.jar|[JUnit 4.12](http://junit.org)|
 |logback-access-1.1.2.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |logback-classic-1.1.2.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |logback-core-1.1.2.jar|[Neo4j 2.2.4](http://neo4j.com)|
@@ -76,6 +78,7 @@
 |org.json-20120521.jar|[org.json 1.8](http://www.json.org/java/)|
 |parboiled-core-1.1.7.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |parboiled-scala_2.10-1.1.7.jar|[Neo4j 2.2.4](http://neo4j.com)|
+|postgresql-9.4.1212.jar|[Postgres JDBC 9.4.1212](https://jdbc.postgresql.org)|
 |restfb-1.6.14.jar|[RestFB 1.6.14](http://restfb.com)|
 |rhino-1.7R4.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |rrd4j-2.2.jar|[Neo4j 2.2.4](http://neo4j.com)|
