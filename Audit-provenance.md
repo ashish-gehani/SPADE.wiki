@@ -16,6 +16,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`sgid`|saved identifier when program's effective group has changed|unsigned<br>integer|optional|
 ||`fsuid`|program's user identifier for filesystem access checks|unsigned<br>integer|optional|
 ||`fsgid`|program's group identifier for filesystem access checks|unsigned<br>integer|optional|
+||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem|string (as enumerated)|required|
 ||||||
 |_Process_|||||
 ||`name`|command used to invoke program|string|optional|
@@ -61,7 +62,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||`size`|only for operations `write` and `send`, number of bytes transferred|long<br>integer|optional|
-||`mode`|only for operation `chmod`, permissions applied to file|integer (in octal)|optional|
+||`mode`|only for operations `chmod`, `open` and `create`, permissions applied to file|integer (in octal)|optional|
 ||`protection`|only for operation `mprotect`, permissions set for memory location|hexadecimal integer|optional|
 ||||||
 |_Used_|||||
@@ -70,6 +71,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||`size`|only for operations `read` and `recv`, number of bytes transferred|long<br>integer|optional|
+||`mode`|only for operation `open`, permissions applied to file|integer (in octal)|optional|
 ||||||
 |_WasDerivedFrom_|||||
 ||`operation`|can be one of: <br> `update` - the artifact has been modified <br> `rename` - the same artifact has a new name <br> `link` - a new name can be used to refer to the old artifact <br> `mmap` - a file has been mapped into memory|string (as enumerated)|required|
