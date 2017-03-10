@@ -43,9 +43,9 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||`size`|only for artifact type `memory`, length of allocated memory|hexadecimal integer|optional|
 ||`pid`|only for artifact type `memory`, `unnamed pipe`, `unknown`, and `pipe`, process that created the artifact|integer|optional|
-||`fd`|only for artifact type 'unknown', the file descriptor on which the IO call happened|integer|optional|
-||'read fd'|only for artifact type `unnamed pipe`, the read file descriptor of the pipe|integer|optional|
-||'write fd'|only for artifact type `unnamed pipe`, the write file descriptor of the pipe|integer|optional|
+||`fd`|only for artifact type `unknown`, the file descriptor on which the IO call happened|integer|optional|
+||`read fd`|only for artifact type `unnamed pipe`, the read file descriptor of the pipe|integer|optional|
+||`write fd`|only for artifact type `unnamed pipe`, the write file descriptor of the pipe|integer|optional|
 ||
 ||||||
 |_WasControlledBy_|||||
