@@ -31,22 +31,21 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||||||
 |_Artifact_|||||
-||`path`|only for artifact types `file`, `named pipe`, and `unix socket`, location in the local filesystem|string|optional|
-||`memory address`|only for artifact type `memory`, location in memory|integer (in hexadecimal)|optional|
-||`source address`|only for artifact type `network socket`, host from which connection originates|dotted octet|optional|
-||`source port`|only for artifact type `network socket`, connection port used at originating host|unsigned<br>short<br>integer|optional|
-||`destination address`|only for artifact type `network socket`, host at which connection terminates|dotted octet|optional|
-||`destination port`|only for artifact type `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
-||`version`|only for artifact types `file`, `named pipe`, `unnamed pipe`, `memory`, `unix socket`, and `unknown`, how many times it has been written|integer|optional|
-||`epoch`|only for artifact types `file`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, and `unknown`, how many times it has been created|integer|optional|
-||`subtype`|can be one of: <br> `file` - for filesystem entities <br> `network socket` - for network flows <br> `memory` - for memory addresses <br> `unix socket`, `named pipe`, and `unnamed pipe` - for inter-process flow <br> `unknown` - underlying artifact can be of type `file`, `network socket`, `unix socket`, `unnamed pipe`, or `named pipe`|string (as enumerated)|required|
+||`subtype`|can be one of: <br> `memory` - for memory addresses <br> `file` - for filesystem entities <br> `named pipe`, `unnamed pipe`, and `unix socket` - for inter-process flow <br> `network socket` - for network flows <br> `unknown` - underlying artifact can be of subtype `file`, `named pipe`, `unnamed pipe`, `unix socket`, or `network socket`|string (as enumerated)|required|
+||`memory address`|only for subtype `memory`, location in memory|integer (in hexadecimal)|optional|
+||`size`|only for subtype `memory`, length of allocated memory|hexadecimal integer|optional|
+||`pid`|only for subtype `memory`, `named pipe`, `unnamed pipe`, or `unknown`, process that created the artifact|integer|optional|
+||`path`|only for subtype `file`, `named pipe`, or `unix socket`, location in the local filesystem|string|optional|
+||`version`|only for subtype `file`, `named pipe`, `unnamed pipe`, `memory`, `unix socket`, or `unknown`, how many times it has been written|integer|optional|
+||`epoch`|only for subtype `file`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, or `unknown`, how many times an artifact has been created at specified path|integer|optional|
+||`fd`|only for subtype `unknown`, descriptor used to access file|integer|optional|
+||`read fd`|only for subtype `unnamed pipe`, descriptor used to read pipe|integer|optional|
+||`write fd`|only for subtype `unnamed pipe`, descriptor used to write pipe|integer|optional|
+||`source address`|only for subtype `network socket`, host from which connection originates|dotted octet|optional|
+||`source port`|only for subtype `network socket`, connection port used at originating host|unsigned<br>short<br>integer|optional|
+||`destination address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
+||`destination port`|only for subtype `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
-||`size`|only for artifact type `memory`, length of allocated memory|hexadecimal integer|optional|
-||`pid`|only for artifact type `memory`, `unnamed pipe`, `unknown`, and `pipe`, process that created the artifact|integer|optional|
-||`fd`|only for artifact type `unknown`, descriptor used to access file|integer|optional|
-||`read fd`|only for artifact type `unnamed pipe`, descriptor used to read pipe|integer|optional|
-||`write fd`|only for artifact type `unnamed pipe`, descriptor used to write pipe|integer|optional|
-||
 ||||||
 |_WasControlledBy_|||||
 ||`time`|if known, when the event occurred (in Unix time)|floating<br>point|optional|
@@ -61,28 +60,28 @@ The table below outlines the key-value annotations that decorate the OPM element
 ||||||
 |_WasGeneratedBy_|||||
 ||`operation`|can be one of: <br> `create` - file was created <br> `open` - file was opened for writing <br> `write` - data was transferred to memory, file, or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `rename (write)` - to new file, after renaming <br> `link (write)` - to new file, after linking <br> `mmap (write)` - to mapped memory <br> `chmod` - changed file permissions <br> `mprotect` - changed memory protection|string (as enumerated)|required|
-||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
-||`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|required|
-||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||`size`|only for operations `write` and `send`, number of bytes transferred|long<br>integer|optional|
 ||`mode`|only for operations `chmod`, `open` and `create`, permissions applied to file|integer (in octal)|optional|
 ||`protection`|only for operation `mprotect`, permissions set for memory location|hexadecimal integer|optional|
+||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
+||`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|required|
+||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 ||||||
 |_Used_|||||
 ||`operation`|can be one of: <br> `open` - file was opened for reading <br> `read` - data was transferred from memory, file, or network <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename (read)` - from original file, before renaming <br> `link (read)` - from original file, before linking <br> `mmap (read)` - from mapped file <br> `load` - dynamic library loaded|string (as enumerated)|required|
+||`size`|only for operations `read` and `recv`, number of bytes transferred|long<br>integer|optional|
+||`mode`|only for operation `open`, permissions applied to file|integer (in octal)|optional|
 ||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 ||`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
-||`size`|only for operations `read` and `recv`, number of bytes transferred|long<br>integer|optional|
-||`mode`|only for operation `open`, permissions applied to file|integer (in octal)|optional|
 ||||||
 |_WasDerivedFrom_|||||
 ||`operation`|can be one of: <br> `update` - the artifact has been modified <br> `rename` - the same artifact has a new name <br> `link` - a new name can be used to refer to the old artifact <br> `mmap` - a file has been mapped into memory|string (as enumerated)|required|
+||`pid`|process that performed the operation|integer|optional|
+||`protection`|only for operation `mmap`, permissions set for allocated memory|hexadecimal integer|optional|
 ||`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 ||`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|required|
 ||`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
-||`pid`|process that performed the operation|integer|optional|
-||`protection`|only for operation `mmap`, permissions set for allocated memory|hexadecimal integer|optional|
 ||||||
 
 **NOTE**: Though some `operation` values match system call names, the semantics differ. In particular, the interpretation is provenance-oriented. Multiple system calls may map to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`). Some system calls have an indirect effect (such as _dup()_ resulting in a new file descriptor resolving to the old path during _read()_ and _write()_ calls). The mapping of system calls to OPM edges is outlined [here](Linux Audit System Call Events).
