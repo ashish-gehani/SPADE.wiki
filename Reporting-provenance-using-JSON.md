@@ -8,17 +8,17 @@ The file must contain a JSON array of JSON objects. Each provenance vertex and e
 
 |Provenance element|Key|Value|Required|
 |---|---|---|---|
-|||||
-|_Vertex_||||
-||`type`|can be one of:<br> `Agent`<br> `Activity`<br> `Entity`|Yes|
-||`id`|unique identifier|Yes|
-||`annotations`|JSON object with key-value pairs|No|
-|||||
-|_Edge_||||
-||`type`|can be one of:<br> `ActedOnBehalfOf`<br> `WasInformedBy`<br> `WasDerivedFrom`<br> `WasAssociatedWith` <br> `WasAttributedTo`<br> `Used`<br> `WasGeneratedBy`|Yes|
-||`from`|unique identifier of source vertex|Yes|
-||`to`|unique identifier of destination vertex|Yes|
-||`annotations`|JSON object with key-value pairs|No|
+| | | | |
+|_Vertex_| | | |
+| |`type`|can be one of:<br> `Agent`<br> `Activity`<br> `Entity`|Yes|
+| |`id`|unique identifier|Yes|
+| |`annotations`|JSON object with key-value pairs|No|
+| | | | |
+|_Edge_| | | |
+| |`type`|can be one of:<br> `ActedOnBehalfOf`<br> `WasInformedBy`<br> `WasDerivedFrom`<br> `WasAssociatedWith` <br> `WasAttributedTo`<br> `Used`<br> `WasGeneratedBy`|Yes|
+| |`from`|unique identifier of source vertex|Yes|
+| |`to`|unique identifier of destination vertex|Yes|
+| |`annotations`|JSON object with key-value pairs|No|
 
 ---
 
