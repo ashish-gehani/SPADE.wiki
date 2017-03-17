@@ -1,41 +1,41 @@
-* [Setting up SPADE](Setting up SPADE)
-  * [Requirements](Requirements)
-  * [Downloading and compiling](Downloading and compiling)
-  * [Starting and controlling SPADE](Starting and controlling SPADE)
-* [Storing provenance](Storing provenance)
-  * [Storing provenance in a graph database](Storing provenance in a Neo4j graph database)
-  * [Storing provenance in a relational database](Storing provenance in a SQL relational database)
-  * [Creating Graphviz output](Creating Graphviz output)
-  * [Creating Prov output](Creating Prov output)
-* [Collecting provenance](Collecting provenance)
+* [[Setting up SPADE|Setting up SPADE]]
+  * [[Requirements|Requirements]]
+  * [[Downloading and compiling|Downloading and compiling]]
+  * [[Starting and controlling SPADE|Starting and controlling SPADE]]
+* [[Storing provenance|Storing provenance]]
+  * [[Storing provenance in a graph database|Storing provenance in a Neo4j graph database]]
+  * [[Storing provenance in a relational database|Storing provenance in a SQL relational database]]
+  * [[Creating Graphviz output|Creating Graphviz output]]
+  * [[Creating Prov output|Creating Prov output]]
+* [[Collecting provenance|Collecting provenance]]
   * Across the operating system
-    * [On Linux](Collecting system-wide provenance on Linux)
-    * [On Mac OS X](Collecting system-wide provenance on Mac OS X)
-    * [On Windows](Collecting system-wide provenance on Windows)
-    * [On Android](Collecting system-wide provenance on Android)
+    * [[On Linux|Collecting system-wide provenance on Linux]]
+    * [[On Mac OS X|Collecting system-wide provenance on Mac OS X]]
+    * [[On Windows|Collecting system-wide provenance on Windows]]
+    * [[On Android|Collecting system-wide provenance on Android]]
   * Limiting collection to a part of the filesystem
-    * [On Linux](Limiting filesystem provenance collection on Linux)
-    * [On Mac OS X](Limiting filesystem provenance collection on Mac OS X)
-  * [From an external application](Collecting provenance from an external application)
-    * [In a DSL](Reporting provenance in a Domain Specific Language)
-    * [In Graphviz](Reporting provenance using Graphviz)
-    * [In JSON](Reporting provenance using JSON)
-  * [With compile-time instrumentation](Adding provenance instrumentation during compilation)
-  * [Using the reporting API](Using SPADE's provenance reporting API)
-  * [Of transactions in the Bitcoin blockchain](Of transactions in the Bitcoin blockchain)
+    * [[On Linux|Limiting filesystem provenance collection on Linux]]
+    * [[On Mac OS X|Limiting filesystem provenance collection on Mac OS X]]
+  * [[From an external application|Collecting provenance from an external application]]
+    * [[In a DSL|Reporting provenance in a Domain Specific Language]]
+    * [[In Graphviz|Reporting provenance using Graphviz]]
+    * [[In JSON|Reporting provenance using JSON]]
+  * [[With compile-time instrumentation|Adding provenance instrumentation during compilation]]
+  * [[Using the reporting API|Using SPADE's provenance reporting API]]
+  * [[Of transactions in the Bitcoin blockchain|Of transactions in the Bitcoin blockchain]]
   * Filtering provenance
-    * [Using filters](Using filters)
-    * [Available filters](Available filters)
-* [Viewing provenance](Viewing provenance)
-  * [In a graph database](Viewing provenance in a graph database)
-  * [In a relational database](Viewing provenance in a relational database)
-* [Querying SPADE](Querying SPADE)
-  * [Illustrative example](Example illustrating provenance querying)
+    * [[Using filters|Using filters]]
+    * [[Available filters|Available filters]]
+* [[Viewing provenance|Viewing provenance]]
+  * [[In a graph database|Viewing provenance in a graph database]]
+  * [[In a relational database|Viewing provenance in a relational database]]
+* [[Querying SPADE|Querying SPADE]]
+  * [[Illustrative example|Example illustrating provenance querying]]
   * Transforming query responses
-    * [Using transformers](Using transformers)
-    * [Available transformers](Available transformers)
+    * [[Using transformers|Using transformers]]
+    * [[Available transformers|Available transformers]]
 * Miscellaneous
-  * [External Dependencies](Dependencies)
-  * [ProvBench Traces](ProvBench Traces)
-  * [Transparent Computing](Transparent Computing)
-  * [Packaging Instructions](Packaging Instructions)
+  * [[External Dependencies|Dependencies]]
+  * [[ProvBench Traces|ProvBench Traces]]
+  * [[Transparent Computing|Transparent Computing]]
+  * [[Packaging Instructions|Packaging Instructions]]
