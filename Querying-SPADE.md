@@ -126,4 +126,4 @@ Imported /tmp/galileo_parents.dot to var3
 
 ---
 
-  * [An illustration of the use of the query command.](Example\ illustrating\ provenance\ querying)
+  * [[An illustration of the use of the query command.|Example illustrating provenance querying]]
