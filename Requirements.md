@@ -12,16 +12,16 @@ sudo apt-get update
 sudo apt-get install oracle-java8-installer
 ```
 
-In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), and [lsof](http://people.freebsd.org/~abe/). On Ubuntu 14.04, all of these can be installed via the following command:
+In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu 14.04, all of these can be installed via the following command:
 
 ```
-sudo apt-get install git libaudit-dev auditd libfuse-dev fuse pkg-config lsof
+sudo apt-get install git libaudit-dev auditd libfuse-dev fuse pkg-config lsof uthash-dev
 ```
 
 For Fedora, use the following command:
 
 ```
-sudo yum install git audit fuse-devel fuse-libs lsof
+sudo yum install git audit fuse-devel fuse-libs lsof uthash
 ```
 
 
