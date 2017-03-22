@@ -63,6 +63,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`size`|only for operations `write` and `send`, number of bytes transferred|long<br>integer|optional|
 | |`mode`|only for operations `chmod`, `open` and `create`, permissions applied to file|integer (in octal)|optional|
 | |`protection`|only for operation `mprotect`, permissions set for memory location|hexadecimal integer|optional|
+| |`offset`|only for system calls `pwrite`, and `pwritev`, offset in the file where bytes were written|long|optional|
 | |`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 | |`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|required|
 | |`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
@@ -71,6 +72,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`operation`|can be one of: <br> `open` - file was opened for reading <br> `read` - data was transferred from memory, file, or network <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename (read)` - from original file, before renaming <br> `link (read)` - from original file, before linking <br> `mmap (read)` - from mapped file <br> `load` - dynamic library loaded|string (as enumerated)|required|
 | |`size`|only for operations `read` and `recv`, number of bytes transferred|long<br>integer|optional|
 | |`mode`|only for operation `open`, permissions applied to file|integer (in octal)|optional|
+| |`offset`|only for system calls `pread`, and `preadv`, offset in the file from where bytes were read|long|optional|
 | |`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 | |`event id`|if `source` is `/dev/audit`, underlying event's identifier|unsigned<br>integer|required|
 | |`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
