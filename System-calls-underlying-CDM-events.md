@@ -23,6 +23,6 @@
 |open() <br> openat() <br> creat()|EVENT_OPEN|
 |pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE|
 |rename() <br> renameat()|EVENT_RENAME|
-|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2()|None*|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket()|None*|
 
 *Interpretation has indirect effect
