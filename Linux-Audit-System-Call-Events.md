@@ -28,4 +28,4 @@
 |pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __or__ <br> _WasDerivedFrom_|`write` <br> <br> `update`|
 |rename() <br> renameat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename_read` <br> <br> `rename_write` <br> <br> `rename`|
 | | | |
-|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2()|None|(Interpretation has indirect effect)|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket()|None|(Interpretation has indirect effect)|
