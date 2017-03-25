@@ -8,7 +8,7 @@
 |setuid() <br> setreuid() <br> setresuid()|EVENT_CHANGE_PRINCIPAL|
 |exit() <br> exit_group()|EVENT_EXIT|
 |accept() <br> accept4()|EVENT_ACCEPT|
-|pread64() <br> read() <br> readv()|EVENT_READ|
+|pread() <br> preadv() <br> read() <br> readv()|EVENT_READ|
 |recvfrom() <br> recvmsg()|EVENT_RECVMSG|
 |chmod() <br> fchmod() <br> fchmodat()|EVENT_MODIFY_FILE_ATTRIBUTES|
 |connect()|EVENT_CONNECT|
@@ -21,7 +21,7 @@
 |link() <br> linkat() <br> symlink() <br> symlinkat()|EVENT_LINK|
 |mmap()|EVENT_MMAP|
 |open() <br> openat() <br> creat()|EVENT_OPEN|
-|pwrite64() <br> write() <br> writev()|EVENT_WRITE|
+|pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE|
 |rename() <br> renameat()|EVENT_RENAME|
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2()|None*|
 
