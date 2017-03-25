@@ -45,7 +45,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`source port`|only for subtype `network socket`, connection port used at originating host|unsigned<br>short<br>integer|optional|
 | |`destination address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
 | |`destination port`|only for subtype `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
-| |`protocol`|can be one of: <br> `udp` <br> `tcp`, only for subtype `network socket`, connection protocol used at terminating host|string (as enumerated)|optional|
+| |`protocol`|can be one of: `udp` or `tcp`, only for subtype `network socket`, connection protocol used at terminating host|string (as enumerated)|optional|
 | |`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 | | | | | |
 |_WasControlledBy_| | | | |
