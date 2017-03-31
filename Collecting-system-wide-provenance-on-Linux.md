@@ -38,7 +38,7 @@ The Audit reporter can be started using **SPADE**'s controller:
 Adding reporter Audit... done
 ```
 
-The reporter will transform records from the Linux audit dispatcher into an [Open Provenance Model](http://openprovenance.org) representation. The details of the key-value annotations are available [here](Audit provenance).
+The reporter will transform records from the Linux audit dispatcher into an [[Open Provenance Model|http://openprovenance.org]] representation. The details of the key-value annotations are available [[here|Audit provenance]].
 
 ---
 
