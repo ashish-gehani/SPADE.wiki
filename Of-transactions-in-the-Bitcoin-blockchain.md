@@ -60,7 +60,7 @@ The Bitcoin reporter can be started using **SPADE**'s controller:
 -> add reporter Bitcoin
 ```
 
-The reporter will connect to `bitcoind` and start downloading blocks from the genesis block (which has height 0). The blocks and transactions will be represented as data provenance using the [W3C PROV](http://www.w3.org/TR/prov-primer/) data model. Details of the key-value annotations are available [here](Bitcoin provenance).
+The reporter will connect to `bitcoind` and start downloading blocks from the genesis block (which has height 0). The blocks and transactions will be represented as data provenance using the [W3C PROV](http://www.w3.org/TR/prov-primer/) data model. Details of the key-value annotations are available [[here|Bitcoin provenance]].
 
 Since ingestion of the entire blockchain can take days even on a server, the reporter supports collection of a limited set of blocks. This can be done using the optional arguments `start` and `end`. For example, to ingest the blocks with height 10, 11, and 12, the reporter can be started with:
 
