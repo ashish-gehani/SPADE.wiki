@@ -27,7 +27,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`start time`|if known, when the process started (in Unix time)|floating<br>point|optional|
 | |`unit`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used, unique identifier of unit (with `0` denoting the non-unit part of the process)|long<br>integer|optional|
 | |`count`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used and `unit`&ne;`0`, number of times entire `unit` loop ran previously|long<br>integer|optional|
-| |`iteration`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used and `unit`&ne;`0`, number of times `count` instance of `unit` loop has iterated|long<br>integer|optional|
+| |`iteration`|only if [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) used and `unit`&ne;`0`, number of times `unit` loop has iterated|long<br>integer|optional|
 | |`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 | | | | | |
 |_Artifact_| | | | |
