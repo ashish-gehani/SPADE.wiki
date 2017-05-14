@@ -1,3 +1,5 @@
+  * Sheung Chi Chan, Ashish Gehani, James Cheney, Ripduman Sohan, and Hassaan Irshad, **Expressiveness Benchmarking for System-Level Provenance**, _9th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2017. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2017.Benchmarking.pdf)]
+
   * Ashish Gehani, Hasanat Kazmi, and Hassaan Irshad, **Scaling SPADE to "Big Provenance"**, _8th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2016. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2016.Scaling.pdf)]
 
   * Manolis Stamatogiannakis, Hasanat Kazmi, Hashim Sharif, Remco Vermeulen, Ashish Gehani, Herbert Bos, and Paul Groth, **Tradeoffs in Automatic Provenance Capture**, _6th International Provenance and Annotation Workshop (IPAW)_, 2016. [[PDF](http://www.csl.sri.com/users/gehani/papers/IPAW-2016.Instrumentation.pdf)]
