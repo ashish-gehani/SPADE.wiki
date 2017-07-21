@@ -41,10 +41,10 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`fd`|only for subtype `unknown`, descriptor used to access file|integer|optional|
 | |`read fd`|only for subtype `unnamed pipe`, descriptor used to read pipe|integer|optional|
 | |`write fd`|only for subtype `unnamed pipe`, descriptor used to write pipe|integer|optional|
-| |`source address`|only for subtype `network socket`, host from which connection originates|dotted octet|optional|
-| |`source port`|only for subtype `network socket`, connection port used at originating host|unsigned<br>short<br>integer|optional|
-| |`destination address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
-| |`destination port`|only for subtype `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
+| |`local address`|only for subtype `network socket`, host from which connection originates|dotted octet|optional|
+| |`local port`|only for subtype `network socket`, connection port used at originating host|unsigned<br>short<br>integer|optional|
+| |`remote address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
+| |`remote port`|only for subtype `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
 | |`protocol`|can be one of: `udp` or `tcp`, only for subtype `network socket`, connection protocol used|string (as enumerated)|optional|
 | |`source`|can be one of: <br> `/dev/audit` - if information came from the Linux kernel's Audit subsystem <br> `/proc` - if information was extracted from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 | | | | | |
