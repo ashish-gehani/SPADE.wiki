@@ -66,7 +66,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`operation`|can be one of: <br> `create` - file was created <br> `open` - file was opened for writing <br> `write` - data was transferred to memory, file, or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `rename (write)` - to new file, after renaming <br> `link (write)` - to new file, after linking <br> `mmap (write)` - to mapped memory <br> `chmod` - changed file permissions <br> `mprotect` - changed memory protection <br> `unlink` - file was deleted <br> `close` - file descriptor was closed|string (as enumerated)|required|
 | |`size`|only for operations `write` and `send`, number of bytes transferred|long<br>integer|optional|
 | |`mode`|only for operations `chmod`, `open` and `create`, permissions applied to file|integer (in octal)|optional|
-| |`flags`|only for operations `open`, and `create`, flags passed in system call as mentioned in open(2) manpage. Example: `O_TRUNCATE|O_RDWR`|string|optional|
+| |`flags`|only for operations `open`, and `create`, flags passed in system call as mentioned in open(2) manpage. Example: `O_TRUNCATE\|O_RDWR`|string|optional|
 | |`protection`|only for operations `mmap`, and `mprotect`, permissions set for memory location|hexadecimal integer|optional|
 | |`offset`|only for system calls `pwrite`, and `pwritev`, offset in the file where bytes were written|long|optional|
 | |`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
