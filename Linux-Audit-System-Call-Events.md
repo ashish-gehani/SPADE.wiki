@@ -3,15 +3,18 @@
 |System call|OPM edge|Operation|
 |---|---|---|
 | | | |
-| clone() |_WasControlledBy_<br> __and__ <br>_WasTriggeredBy_|<br> <br> `clone`/`fork`|
-|fork() <br> vfork()|_WasControlledBy_<br> __and__ <br>_WasTriggeredBy_|<br> <br> `fork`|
-|setuid() <br> setreuid() <br> setresuid()|_WasControlledBy_<br> __and__ <br>_WasTriggeredBy_|`setuid` <br> <br> `setuid`|
+|clone()|_WasTriggeredBy_|`clone` <br> __or__ <br> `fork`|
+|fork() <br> vfork()|_WasTriggeredBy_|`fork`|
+|setuid() <br> setreuid() <br> setresuid() <br> setfsuid()|_WasTriggeredBy_|`setuid`|
+|setgid() <br> setregid() <br> setresgid() <br> setfsgid()|_WasTriggeredBy_|`setgid`|
 |exit() <br> exit_group()|_WasTriggeredBy_|`exit`|
+|kill()*|_WasTriggeredBy_|`unit` <br> __or__ <br> `unit dependency`|
 | | | |
 |accept() <br> accept4()|_Used_|`accept`|
 |preadv() <br> pread() <br> read() <br> readv()|_Used_|`read`|
 |recvfrom() <br> recvmsg()|_Used_|`recv`|
 | | | |
+|creat()|_WasGeneratedBy_|`create`|
 |chmod() <br> fchmod() <br> fchmodat()|_WasGeneratedBy_|`chmod`|
 |connect()|_WasGeneratedBy_|`connect`|
 |ftruncate() <br> truncate()|_WasGeneratedBy_|`truncate`|
@@ -19,13 +22,19 @@
 |sendto() <br> sendmsg()|_WasGeneratedBy_|`send`|
 |unlink() <br> unlinkat()|_WasGeneratedBy_|`unlink`|
 | | | |
+|execve()|_Used_<br> <br>_WasTriggeredBy_|`load` <br> <br>`execve`|
 |close()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`close`|
-|execve()|_WasControlledBy_<br> __and__ <br>_Used_<br> __and__ <br>_WasTriggeredBy_|<br> <br> `load` <br> <br>`execve`|
-|kill()|_WasTriggeredBy_ <br> __or__ <br> _Used_ <br> __or__ <br> _WasGeneratedBy_|`unit` <br> <br> `read` <br> <br> `write`|
-|link() <br> linkat() <br> symlink() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link_read` <br> <br> `link_write` <br> <br> `link`|
-|mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap_read` <br> <br> `mmap_write` <br> <br> `mmap`|
-|open() <br> openat() <br> creat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`open` <br> <br> `open`/`create`|
-|pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __or__ <br> _WasDerivedFrom_|`write` <br> <br> `update`|
-|rename() <br> renameat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename_read` <br> <br> `rename_write` <br> <br> `rename`|
+|link() <br> linkat() <br> symlink() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link (read)` <br> <br> `link (write)` <br> <br> `link`|
+|mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap (read)` <br> <br> `mmap (write)` <br> <br> `mmap`|
+|open() <br> openat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`open` <br> <br> `open`/`create`|
+|pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_**|`write` <br> <br> `update`|
+|rename() <br> renameat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename (read)` <br> <br> `rename (write)` <br> <br> `rename`|
 | | | |
-|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket()|None|(Interpretation has indirect effect)|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl()|None|(Interpretation has indirect effect)|
+
+*[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) instrumented kill() system call.
+
+**If versioning is on and regular file is written to.
+
+***If agents enabled then whenever a process is seen for the first time (irrespective of the system call) a _WasControlledBy_ edge is outputted too along with the edge(s) listed above for that system call.
+
