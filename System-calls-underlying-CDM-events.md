@@ -3,9 +3,9 @@
 |System call|CDM event|
 |---|---|
 | | |
-|clone()|EVENT_CLONE / EVENT_FORK|
+|clone()|EVENT_CLONE <br> or <br> EVENT_FORK|
 |fork() <br> vfork()|EVENT_FORK|
-|setuid() <br> setreuid() <br> setresuid()|EVENT_CHANGE_PRINCIPAL|
+|setuid() <br> setreuid() <br> setresuid() <br> setfsuid() <br> setgid() <br> setregid() <br> setresgid() <br> setfsgid()|EVENT_CHANGE_PRINCIPAL|
 |exit() <br> exit_group()|EVENT_EXIT|
 |accept() <br> accept4()|EVENT_ACCEPT|
 |pread() <br> preadv() <br> read() <br> readv()|EVENT_READ|
@@ -17,12 +17,16 @@
 |sendto() <br> sendmsg()|EVENT_SENDMSG|
 |unlink() <br> unlinkat()|EVENT_UNLINK|
 |close()|EVENT_CLOSE|
-|execve()|EVENT_EXECUTE|
+|execve()|EVENT_EXECUTE <br> and <br> EVENT_LOADLIBRARY|
 |link() <br> linkat() <br> symlink() <br> symlinkat()|EVENT_LINK|
 |mmap()|EVENT_MMAP|
-|open() <br> openat() <br> creat()|EVENT_OPEN|
-|pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE|
+|open() <br> openat()|EVENT_OPEN <br> or <br> EVENT_CREATE_OBJECT|
+|creat()|EVENT_CREATE_OBJECT|
+|pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE <br> and <br> EVENT_UPDATE***|
 |rename() <br> renameat()|EVENT_RENAME|
-|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket()|None*|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl()|None*|
+|kill()**|EVENT_UNIT|
 
 *Interpretation has indirect effect
+**[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) instrumented kill() system call
+***If versioning on and regular file being written to
