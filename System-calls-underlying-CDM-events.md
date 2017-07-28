@@ -28,5 +28,7 @@
 |kill()**|EVENT_UNIT|
 
 *Interpretation has indirect effect
+
 **[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) instrumented kill() system call
+
 ***If versioning on and regular file being written to
