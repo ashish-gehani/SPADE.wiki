@@ -48,7 +48,6 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`remote address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
 | |`remote port`|only for subtype `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
 | |`protocol`|can be one of: `udp` or `tcp`, only for subtype `network socket`, connection protocol used|string (as enumerated)|optional|
-| |`time`|only for source `netfilter`, the time of the netfilter packet event|floating<br>point|optional|
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `netfilter` - if information came from a Linux kernel Audit network filter record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 | | | | | |
 |_WasControlledBy_| | | | |
