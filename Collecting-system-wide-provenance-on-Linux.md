@@ -11,6 +11,7 @@ The next two commands grant users access to the audit stream:
 
 ```
 sudo chmod ug+s `which auditctl`
+sudo chmod ug+s `which iptables`
 sudo chown root lib/spadeAuditBridge
 sudo chmod ug+s lib/spadeAuditBridge
 ```
