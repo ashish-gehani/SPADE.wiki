@@ -27,14 +27,9 @@
 |link() <br> linkat() <br> symlink() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link (read)` <br> <br> `link (write)` <br> <br> `link`|
 |mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap (read)` <br> <br> `mmap (write)` <br> <br> `mmap`|
 |open() <br> openat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`open` <br> <br> `open`/`create`|
-|pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_**|`write` <br> <br> `update`|
+|pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`write` <br> <br> `update`|
 |rename() <br> renameat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename (read)` <br> <br> `rename (write)` <br> <br> `rename`|
 | | | |
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl()|None|(Interpretation has indirect effect)|
 
-*[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) instrumented kill() system call.
-
-**If versioning is on and regular file is written to.
-
-***If agents enabled then whenever a process is seen for the first time (irrespective of the system call) a _WasControlledBy_ edge is outputted too along with the edge(s) listed above for that system call.
-
+*Only [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, not signals, are reported.
