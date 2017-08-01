@@ -22,13 +22,11 @@
 |mmap()|EVENT_MMAP|
 |open() <br> openat()|EVENT_OPEN <br> or <br> EVENT_CREATE_OBJECT|
 |creat()|EVENT_CREATE_OBJECT|
-|pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE <br> and <br> EVENT_UPDATE***|
+|pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE <br> and <br> EVENT_UPDATE|
 |rename() <br> renameat()|EVENT_RENAME|
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl()|None*|
 |kill()**|EVENT_UNIT|
 
 *Interpretation has indirect effect
 
-**[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) instrumented kill() system call
-
-***If versioning on and regular file being written to
+**Only [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, not signals, are reported.
