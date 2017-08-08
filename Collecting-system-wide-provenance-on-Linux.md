@@ -6,8 +6,7 @@ This reporter is built automatically when **SPADE**'s top-level `make` command i
 
 Before this reporter can be used, the below commands must be run. These commands only need to be executed once after **SPADE** is compiled. (**Note**: This will allow a normal user to configure and access the audit stream.)
 
-The first command allows users to configure the audit rules needed to generate the provenance graph. 
-The next two commands grant users access to the audit stream:
+The first two commands allow users to configure the audit rules and packet filtering needed to generate the provenance graph. The next two commands grant users access to the audit stream:
 
 ```
 sudo chmod ug+s `which auditctl`
