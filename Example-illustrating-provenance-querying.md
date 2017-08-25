@@ -30,7 +30,7 @@ echo type:WasControlledBy from:1 to:user >> /tmp/spade_pipe
 echo type:WasControlledBy from:2 to:user >> /tmp/spade_pipe 
 ```
 
-(Note that the **Agent** vertex has a non-numeric `id`. This illustrates that a vertex's `id` key can have any value as long as it is unique.)
+(Note that the **Agent** vertex has a non-numeric `id`. This is different from the unique id for each vertex which is a content-based `hash`.)
 
 ---
 
@@ -56,13 +56,15 @@ Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449
 
 ---
 
-Using the **SPADE** query client (invoked with `spade dig`), the graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved:
+Using the **SPADE** query client (invoked with `spade query`), the graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved:
 ```
--> graph1 = getLineage(1, 10, ancestors)
+-> c1 = vertexId = 1
+-> export > /tmp/ancestors.dot
+-> GetLineage(c1, 100, ancestors, 10)
 Time taken for query: 389 ms
--> export graph1 /tmp/ancestors.dot
-Exported graph1 to /tmp/ancestors.dot
+Output exported to file /tmp/ancestors.dot
 ```
+
 The file `/tmp/ancestors.dot` is in [Graphviz](http://www.graphviz.org) format. When rendered it looks like this:
 
 <p align='center'>
@@ -74,10 +76,10 @@ The file `/tmp/ancestors.dot` is in [Graphviz](http://www.graphviz.org) format. 
 Similarly, the graph in which the same vertex is part of the provenance can be retrieved with:
 
 ```
--> graph2 = getLineage(1, 10, descendants)
+-> export > /tmp/descendants.dot
+-> GetLineage(c1, 100, descendants, 10)
 Time taken for query: 560 ms
--> export graph2 /tmp/descendants.dot
-Exported graph2 to /tmp/descendants.dot
+Output exported to file /tmp/descendants.dot
 ```
 
 When rendered, it looks like this:
