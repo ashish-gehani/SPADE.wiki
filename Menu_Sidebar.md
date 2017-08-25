@@ -4,7 +4,7 @@
   * [[Starting and controlling SPADE|Starting and controlling SPADE]]
 * [[Storing provenance|Storing provenance]]
   * [[Storing provenance in a graph database|Storing provenance in a Neo4j graph database]]
-  * [[Storing provenance in a relational database|Storing provenance in an SQL relational database]]
+  * [[Storing provenance in a relational database|Storing provenance in a relational database]]
   * [[Creating Graphviz output|Creating Graphviz output]]
   * [[Creating Prov output|Creating Prov output]]
 * [[Collecting provenance|Collecting provenance]]
