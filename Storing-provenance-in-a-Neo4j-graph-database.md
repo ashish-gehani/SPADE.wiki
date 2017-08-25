@@ -1,4 +1,4 @@
-Storage in the Neo4j graph database can be activated using the **SPADE** controller. A single argument must be provided which is the path in the filesystem where the database is to be created. The database will not be created again if it already exists at the given path. If the path is absolute, it should start with a `/` and will be treated literally. However, if its a relative path, it will be treated relative to the `db` directory in spade root directory.
+Storage in the Neo4j graph database can be activated using the **SPADE** controller. A single argument must be provided which is the path in the filesystem where the database is to be created. The database will not be created again if it already exists at the given path. If the path is absolute, it should start with a `/` and will be treated literally. However, if its a relative path, it will be treated relative to the `db` directory in **SPADE** root directory.
 The following example illustrates the creation of Neo4j storage:
 
 ```
