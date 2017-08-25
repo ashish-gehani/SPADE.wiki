@@ -43,7 +43,7 @@ Available commands:
 
 ---
 
-###Creating Constraints###
+### Creating Constraints ###
 
 Constraints are used to specify different properties of vertices and edges that filter out rows during querying. The general form of creating a constraint looks like this:
 ```
