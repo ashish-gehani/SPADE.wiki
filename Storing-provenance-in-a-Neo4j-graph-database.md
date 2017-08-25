@@ -5,7 +5,9 @@ The following example illustrates the creation of Neo4j storage:
 -> add storage Neo4j spade.neo4j
 Adding storage Neo4j... done
 ```
+
 Here, the effective path will become `SPADE_ROOT/db/spade.neo4j`.
+
 ---
 
 Storage can be added and removed while the **SPADE** server is running. For example, this will cause the server to stop sending provenance records to the Neo4j database:
