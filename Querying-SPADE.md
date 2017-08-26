@@ -18,7 +18,6 @@ SPADE 3.0 Query Client
 
 Available commands:
 	available functions:
-		GetVertex | GetEdge | GetChildren | GetParents | GetLineage | GetPaths
 		GetVertex(expression, limit)
 		GetEdge(expression, limit)
 		GetChildren(expression, limit)
@@ -103,11 +102,11 @@ Result: <result here>
 ### Finding paths between vertices ###
 
 The `GetPaths` function lets the user find all paths between two vertices. 
-  * The first argument is the expression specifying source and destination vertices of the path. It should contain 
-    two constraints joined together by an `AND`. The first should be `sourceVertexHash` and second should be 
-    `destinationVertexHash`, both being the source and the destination vertex identifiers.
-  * The second argument is the limit on number of records to return.
-  * The third argument specifies the maximum length of path.
+  * The first argument is the expression specifying source and destination vertices of the path. It should 
+    contain two constraints joined together by an `AND`. The first should be `sourceVertexHash` and second 
+    should be `destinationVertexHash`, both being the source and the destination vertex identifiers.
+  * The second argument specifies the maximum length of path.
+  * The third argument is the limit on number of records to return.
 
 The following example illustrates the usage:
 
@@ -126,10 +125,10 @@ Result: <result here>
 The `GetLineage` function finds the ancestors or descendants of a specific provenance vertex. 
 
   * The first argument is the expression used to identify the starting vertex for the query.
-  * The second argument is the limit on number of records to return.
+  * The second argument specifies the maximum number of levels of the graph that should be returned.
   * The third argument is (any prefix of) either `ancestors` or `descendants` to indicate whether to return the 
     upstream or downstream subgraph.
-  * The fourth argument specifies the maximum number of levels of the graph that should be returned.
+  * The fourth argument is the limit on number of records to return.
 
 The following example illustrates the usage:
 
