@@ -23,8 +23,8 @@ Available commands:
 		GetEdge(expression, limit)
 		GetChildren(expression, limit)
 		GetParents(expression, limit)
-		GetLineage(expression, limit, direction, maxDepth)
-		GetPaths(expression, limit, maxLength)
+		GetLineage(expression, maxDepth, direction, limit)
+		GetPaths(expression, maxLength, limit)
 	expression:
 		<constraint_name> [<boolean_operator> <constraint_name> ...]
 	constraint creation:
