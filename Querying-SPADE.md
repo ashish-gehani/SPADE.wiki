@@ -114,7 +114,7 @@ The following example illustrates the usage:
 ```
 -> const1 = sourceVertexHash = d2b05ce7777609433f9590717b7cbdf4
 -> const2 = destinationVertexHash = 4b05c776095b7cbdf477e3390717d2f9
--> GetPaths(const1 AND const2, 10000, 7)
+-> GetPaths(const1 AND const2, 7, 10000)
 Time taken for query: 219 ms
 Result: <result here>
 ```
@@ -136,7 +136,7 @@ The following example illustrates the usage:
 ```
 -> lc1 = type = Process
 -> lc2 =  version > 5
--> GetLineage(lc1 AND lc2, 1000, a, 5)
+-> GetLineage(lc1 AND lc2, 5, a, 1000)
 Time taken for query: 688 ms
 Result: <result here>
 ```
@@ -151,7 +151,7 @@ By default, result of a query is printed on the terminal. For storage and analys
 ```
 -> export > /tmp/galileo_lineage.dot
 -> test_constraint = name = Galileo
--> GetParents(test_constraint, 100, a, 5)
+-> GetParents(test_constraint, 5, a, 100)
 Output exported to file /tmp/galileo_lineage.dot
 ```
 
