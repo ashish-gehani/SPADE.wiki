@@ -18,12 +18,12 @@ SPADE 3.0 Query Client
 
 Available commands:
 	available functions:
-		GetVertex(expression, limit)
-		GetEdge(expression, limit)
-		GetChildren(expression, limit)
-		GetParents(expression, limit)
-		GetLineage(expression, maxDepth, direction, limit)
-		GetPaths(expression, maxLength, limit)
+		GetVertex(expression [, limit])
+		GetEdge(expression [, limit])
+		GetChildren(expression [, limit])
+		GetParents(expression [, limit])
+		GetLineage(expression, maxDepth, direction)
+		GetPaths(expression, maxLength)
 	expression:
 		<constraint_name> [<boolean_operator> <constraint_name> ...]
 	constraint creation:
@@ -69,7 +69,7 @@ Constraints are stored in the system for the lifetime of the client and can be r
 
 ### Finding provenance vertices/edges ###
 
-The `GetVertices` and `GetEdges` functions finds all the provenance vertices/edges that have specific properties. The properties are framed as an expression that can be evaluated by the underlying storage(s). A second argument to these functions is `limit`, which limits the number of records in the result. 
+The `GetVertex` and `GetEdge` functions finds all the provenance vertices/edges that have specific properties. The properties are framed as an expression that can be evaluated by the underlying storage(s). A second optional argument to these functions is `limit`, which limits the number of records in the result.
 
 For example, to query for all vertices that have the annotation `type` equals to `Process`, we use the following commands:
 
@@ -86,12 +86,12 @@ Result: <result here>
 The `GetChildren` and `GetParents` functions find the descendants and ancestors up to a distance of one from a given vertex. The expression given as argument to these functions finds the starting vertex whose parents or children are to be searched. For `GetChildren`, it must contain the constraint for annotation `parentVertexHash`, and for `GetParents` it should have `childVertexHash`. Following is an example:
 
 ```
--> child_const = parentVertexHash = aede48bfd29e831d0d0cb41259d9a54d
--> GetChildren(child_const, 5)
-Time taken for query: 15 ms
+-> child_const = parentVertexHash = 9fd2e948b31d0d0cb41259da548deaed
+-> GetChildren(child_const)
+Time taken for query: 13 ms
 Result: <result here>
 
--> parent_const = childVertexHash = 259de4dae29ed9a54d831d0d0cb418bf
+-> parent_const = childVertexHash = 259de4dae9a54d831d0d0cb29ed418bf
 -> GetParents(parent_const, 10)
 Time taken for query: 21 ms
 Result: <result here>
@@ -106,14 +106,13 @@ The `GetPaths` function lets the user find all paths between two vertices.
     contain two constraints joined together by an `AND`. The first should be `sourceVertexHash` and second 
     should be `destinationVertexHash`, both being the source and the destination vertex identifiers.
   * The second argument specifies the maximum length of path.
-  * The third argument is the limit on number of records to return.
 
 The following example illustrates the usage:
 
 ```
 -> const1 = sourceVertexHash = d2b05ce7777609433f9590717b7cbdf4
 -> const2 = destinationVertexHash = 4b05c776095b7cbdf477e3390717d2f9
--> GetPaths(const1 AND const2, 7, 10000)
+-> GetPaths(const1 AND const2, 7)
 Time taken for query: 219 ms
 Result: <result here>
 ```
@@ -124,19 +123,17 @@ Result: <result here>
 
 The `GetLineage` function finds the ancestors or descendants of a specific provenance vertex. 
 
-  * The first argument is the expression used to identify the starting vertex for the query.
+  * The first argument is the `hash` of the starting or root vertex for the query.
   * The second argument specifies the maximum number of levels of the graph that should be returned.
   * The third argument is (any prefix of) either `ancestors` or `descendants` to indicate whether to return the 
     upstream or downstream subgraph.
-  * The fourth argument is the limit on number of records to return.
 
 The following example illustrates the usage:
 
 ```
--> lc1 = type = Process
--> lc2 =  version > 5
--> GetLineage(lc1 AND lc2, 5, a, 1000)
-Time taken for query: 688 ms
+-> root_const = hash = 79b957b0c706c4b7df457e390731d2f7
+-> GetLineage(root_const, 5, d)
+Time taken for query: 458 ms
 Result: <result here>
 ```
 
@@ -149,8 +146,8 @@ By default, result of a query is printed on the terminal. For storage and analys
 
 ```
 -> export > /tmp/galileo_lineage.dot
--> test_constraint = name = Galileo
--> GetParents(test_constraint, 5, a, 100)
+-> test_constraint = hash = bbb2000cc6dd443ff155e99937777777
+-> GetLineage(test_constraint, 3, a)
 Output exported to file /tmp/galileo_lineage.dot
 ```
 
