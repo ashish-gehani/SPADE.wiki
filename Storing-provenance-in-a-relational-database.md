@@ -11,14 +11,14 @@ Adding storage H2... done
 
 This will create `/tmp/sql/spade.sql_db` in the filesystem if it does not exist, or use the existing database if it has previously been created. The username for connecting to this database will be `sa` and no password will be used.
 
----
-
-The following will cause **SPADE** to stop sending provenance records to the SQL database:
+The following command will cause **SPADE** to stop sending provenance records to the H2 database:
 
 ```
 -> remove storage H2
 Shutting down storage H2... done
 ```
+
+---
 
 ### PostgreSQL ###
 
@@ -29,3 +29,10 @@ To use **SPADE* with PostgresSQL, the database must be installed and running. It
 Adding storage PostgreSQL... done
 ```
 This will create a database at `db/spade_pg` in the **SPADE** directory if it does not exist, or use the existing database if it has previously been created. The username and password for connecting to this database will be `john_doe` and `12345`.
+
+The following command will cause **SPADE** to stop sending provenance records to the PostgreSQL database:
+
+```
+-> remove storage PostgreSQL
+Shutting down storage PostgreSQL... done
+```
