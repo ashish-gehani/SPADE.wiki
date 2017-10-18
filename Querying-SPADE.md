@@ -165,6 +165,5 @@ Output exported to file /tmp/galileo_lineage.dot
 ```
 
 ---
----
 
   * [[An illustration of the use of the query command.|Example illustrating provenance querying]]
