@@ -1,3 +1,5 @@
+### Activating support for querying ###
+
 **SPADE** supports querying provenance with a command line client. Support for this can be activated in the **SPADE** Kernel using the controller:
 
 ```
@@ -6,6 +8,8 @@ Adding analyzer CommandLine... done
 ```
 
 ---
+
+### Starting the query client ###
 
 **SPADE** supports several types of queries. They are invoked using the query client, which is started with the following command:
 
@@ -74,7 +78,9 @@ Constraints are retained and can be reused till the query client exits. The curr
 
 _Expressions_ combine multiple constraints using Boolean operations `AND` and `OR`.
 
-### Finding provenance vertices or edges ###
+---
+
+### Finding vertices or edges ###
 
 The `GetVertex` and `GetEdge` functions find all the provenance vertices or edges, respectively, that have specific properties. The properties are framed as an expression that can be evaluated by the underlying storage(s). A second optional argument to these functions is _limit_, which specifies the maximum number of elements that will be returned.
 
@@ -88,7 +94,7 @@ Time taken for query: 158 ms
 
 ---
 
-### Finding children and parents ###
+### Finding children or parents ###
 
 The `GetChildren` and `GetParents` functions find the immediate descendants or ancestors, respectively, of a given vertex. The expression provided as an argument defines starting vertex, whose parents or children will be retrieved. For `GetChildren`, a constraint for annotation `parentVertexHash` must be provided; for `GetParents`, the constraint must specify the annotation `childVertexHash`. For example:
 
@@ -100,6 +106,7 @@ Time taken for query: 13 ms
 
 To limit the number of elements returned, an optional second argument can be provided. In this example, the number of parents is limited to `10`:
 
+```
 -> parent_constraint = childVertexHash = 259de4dae9a54d831d0d0cb29ed418bf
 -> GetParents(parent_constraint, 10)
 Time taken for query: 21 ms
@@ -146,7 +153,7 @@ Time taken for query: 458 ms
 ---
 
 
-### Exporting output ###
+### Exporting results ###
 
 The result of a query is displayed in the client. However, it can also be exported in [Graphviz](http://www.graphviz.org/) DOT format. The `export` command specifies the file in which to store the result of the next query. For example:
 
