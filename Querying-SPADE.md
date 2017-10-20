@@ -54,7 +54,7 @@ _Constraints_ are used to define the properties of vertices and edges that are r
 ```
 <constraint_name> = <key> <arithmetic_operator> <value>
 ```
-where `<constraint_name>` is a label that allows the constraint to be referenced in queries; `<key>` specifies an an annotation key; `<arithmetic_operator>` defines the relationship that must hold between the specified `<value>` and the value of any annotation with a matching `<key>`. The operators allowed are `= | > | < | >= | <=`.
+where `<constraint_name>` is a label that allows the constraint to be referenced in queries; `<key>` specifies an an annotation key; `<arithmetic_operator>` defines the relationship that must hold between the specified `<value>` and the value of any annotation with a matching `<key>`. The arithmetic comparison operators allowed are `=`, `>`, `<`, `>=`, and `<=`.
 
 For example, this constraint will limit vertices and edges to ones with annotation `date = 7-20-1969`:
 
