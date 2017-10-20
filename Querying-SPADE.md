@@ -33,8 +33,8 @@ Available commands:
 	expression:
 		<constraint_name> [<boolean_operator> <constraint_name> ...]
 	constraint creation:
-		<constraint_name> = <key> <arithmetic_operator> <value>
-	arithmetic operators:	
+		<constraint_name> = <key> <comparison_operator> <value>
+	comparison operators:
 		= | > | < | >= | <=
 	boolean operators:	
 		AND | OR	
@@ -52,9 +52,9 @@ Available commands:
 
 _Constraints_ are used to define the properties of vertices and edges that are retrieved during querying. Each constraint has the form:
 ```
-<constraint_name> = <key> <arithmetic_operator> <value>
+<constraint_name> = <key> <comparison_operator> <value>
 ```
-where `<constraint_name>` is a label that allows the constraint to be referenced in queries; `<key>` specifies an an annotation key; `<arithmetic_operator>` defines the relationship that must hold between the specified `<value>` and the value of any annotation with a matching `<key>`. The arithmetic comparison operators allowed are `=`, `>`, `<`, `>=`, and `<=`.
+where `<constraint_name>` is a label that allows the constraint to be referenced in queries; `<key>` specifies an an annotation key; `<comparison_operator>` defines the relationship that must hold between the specified `<value>` and the value of any annotation with a matching `<key>`. The comparison operators allowed are `=`, `>`, `<`, `>=`, and `<=`.
 
 For example, this constraint will limit vertices and edges to ones with annotation `date = 7-20-1969`:
 
