@@ -30,8 +30,6 @@ echo type:WasControlledBy from:1 to:user >> /tmp/spade_pipe
 echo type:WasControlledBy from:2 to:user >> /tmp/spade_pipe 
 ```
 
-(Note that the **Agent** vertex has a non-numeric `id`. This is different from the unique id for each vertex which is a content-based `hash`.)
-
 ---
 
 If the `Graphviz` storage had been added, the resulting graph would be:
@@ -58,7 +56,7 @@ Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449
 
 Using the **SPADE** query client (invoked with `spade query`), the graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved:
 ```
--> c1 = vertexId = 1
+-> c1 : id = 1
 -> export > /tmp/ancestors.dot
 -> GetLineage(c1, 100, ancestors, 10)
 Time taken for query: 389 ms
