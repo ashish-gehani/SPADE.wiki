@@ -33,7 +33,7 @@ Available commands:
 	expression:
 		<constraint_name> [<boolean_operator> <constraint_name> ...]
 	constraint creation:
-		<constraint_name> = <key> <comparison_operator> <value>
+		<constraint_name> : <key> <comparison_operator> <value>
 	comparison operators:
 		= | > | < | >= | <=
 	boolean operators:	
@@ -52,21 +52,21 @@ Available commands:
 
 _Constraints_ are used to define the properties of vertices and edges that are retrieved during querying. Each constraint has the form:
 ```
-<constraint_name> = <key> <comparison_operator> <value>
+<constraint_name> : <key> <comparison_operator> <value>
 ```
 where `<constraint_name>` is a label that allows the constraint to be referenced in queries; `<key>` specifies an an annotation key; `<comparison_operator>` defines the relationship that must hold between the specified `<value>` and the value of any annotation with a matching `<key>`. The comparison operators allowed are `=`, `>`, `<`, `>=`, and `<=`.
 
 For example, this constraint will limit vertices and edges to ones with annotation `date = 7-20-1969`:
 
 ```
--> moon_landing = date = 7-20-1969
+-> moon_landing : date = 7-20-1969
 ```
 
 Other examples:
 
 ```
--> process_constraint = type = Process
--> time_constraint = time > 1000
+-> process_constraint : type = Process
+-> time_constraint : time > 1000
 ```
 
 Constraints are retained and can be reused till the query client exits. The current set can be viewed with:
@@ -87,7 +87,7 @@ The `GetVertex` and `GetEdge` functions find all the provenance vertices or edge
 For example, to find at most `10` vertices that have an annotation with key `type` and value `Process`, use the following:
 
 ```
--> type_constraint = type = Process
+-> type_constraint : type = Process
 -> GetVertex(type_constraint, 10)
 Time taken for query: 158 ms
 ```
@@ -99,7 +99,7 @@ Time taken for query: 158 ms
 The `GetChildren` and `GetParents` functions find the immediate descendants or ancestors, respectively, of a given vertex. The expression provided as an argument defines starting vertex, whose parents or children will be retrieved. For `GetChildren`, a constraint for annotation `parentVertexHash` must be provided; for `GetParents`, the constraint must specify the annotation `childVertexHash`. For example:
 
 ```
--> child_constraint = parentVertexHash = 9fd2e948b31d0d0cb41259da548deaed
+-> child_constraint : parentVertexHash = 9fd2e948b31d0d0cb41259da548deaed
 -> GetChildren(child_constraint)
 Time taken for query: 13 ms
 ```
@@ -107,7 +107,7 @@ Time taken for query: 13 ms
 To limit the number of elements returned, an optional second argument can be provided. In this example, the number of parents is limited to `10`:
 
 ```
--> parent_constraint = childVertexHash = 259de4dae9a54d831d0d0cb29ed418bf
+-> parent_constraint : childVertexHash = 259de4dae9a54d831d0d0cb29ed418bf
 -> GetParents(parent_constraint, 10)
 Time taken for query: 21 ms
 ```
@@ -126,8 +126,8 @@ The `GetPaths` function lets the user find all paths between two vertices.
 For example, this will find all paths of length at most `7` from vertex with hash `d2b05ce7777609433f9590717b7cbdf4` to the vertex with hash `4b05c776095b7cbdf477e3390717d2f9`:
 
 ```
--> source_constraint = sourceVertexHash = d2b05ce7777609433f9590717b7cbdf4
--> destination_constraint = destinationVertexHash = 4b05c776095b7cbdf477e3390717d2f9
+-> source_constraint : sourceVertexHash = d2b05ce7777609433f9590717b7cbdf4
+-> destination_constraint : destinationVertexHash = 4b05c776095b7cbdf477e3390717d2f9
 -> GetPaths(source_constraint AND destination_constraint, 7)
 Time taken for query: 219 ms
 ```
@@ -145,13 +145,12 @@ The `GetLineage` function finds the ancestors or descendants of a specific verte
 For example, this query will find `5` levels of descendants, starting from the vertex with hash `79b957b0c706c4b7df457e390731d2f7`:
 
 ```
--> root_constraint = hash = 79b957b0c706c4b7df457e390731d2f7
+-> root_constraint : hash = 79b957b0c706c4b7df457e390731d2f7
 -> GetLineage(root_constraint, 5, d)
 Time taken for query: 458 ms
 ```
 
 ---
-
 
 ### Exporting results ###
 
@@ -159,7 +158,7 @@ The result of a query is displayed in the client. However, it can also be export
 
 ```
 -> export > /tmp/galileo_lineage.dot
--> test_constraint = hash = bbb2000cc6dd443ff155e99937777777
+-> test_constraint : hash = bbb2000cc6dd443ff155e99937777777
 -> GetLineage(test_constraint, 3, a)
 Output exported to file /tmp/galileo_lineage.dot
 ```
