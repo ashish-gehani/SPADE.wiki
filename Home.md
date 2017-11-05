@@ -17,7 +17,7 @@ Data is continuously transformed by computation. Understanding the origins of a 
 
 # Modular and Extensible #
 
-**SPADE** is designed to be extensible in four ways. A _reporter_ can be implemented to collect provenance activity about a new domain of interest. A new _filter_ can be written to perform novel transformations on provenance events. A new _storage_ system can be added to record provenance in a different format. A new _sketch_ can be designed to optimize the distributed querying. <br /><img src='wiki/img/frontpage_modular.png' width='250px'> <br />
+**SPADE** is designed to be extensible in multiple ways. A _reporter_ can be implemented to collect provenance activity about a new domain of interest. A new _filter_ can be written to perform novel transformations on provenance events. A new _storage_ system can be added to record provenance in a different format. A new _sketch_ can be designed to optimize the distributed querying. A new _transformer_ can be used to dynamically rewrite query responses. <br /><img src='wiki/img/frontpage_modular.png' width='250px'> <br />
 
 ---
 
