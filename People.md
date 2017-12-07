@@ -8,7 +8,7 @@
 | <img src="photos/Bru.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/melanie-bru/">Melanie Bru</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
 | <img src="photos/Chan.jpg" width="140px"/>    | <a href="https://www.inf.ed.ac.uk/people/students/Sheung_chi_Chan.html">Arthur Chan</a> | Student <br/> University of Edinburgh <br/> (was International Fellow, SRI)
 | <img src="photos/deSenneGarcia.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/carolina-de-senne-garcia-000887108/">Carolina de Senne Garcia</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
-| <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Staff Scientist, SRI
+| <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Principal Computer Scientist, SRI
 | <img src="photos/Husted.jpg" width="140px"/>    | <a href="https://www.linkedin.com/pub/nathaniel-husted/85/9bb/405">Nathaniel Husted</a> | Scientist <br/> Naval Surface Warfare Center <br/> (was Student Associate, SRI)
 | <img src="photos/Irshad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/hassaanirshad">Hassaan Irshad</a> | International Fellow, SRI
 | <img src="photos/Kaaniche.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/nesrine-kaaniche-1b37a028">Nesrine Kaaniche</a> | Research Engineer <br/> Telecom SudParis <br/> (was International Fellow, SRI)
