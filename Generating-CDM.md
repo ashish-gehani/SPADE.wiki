@@ -38,7 +38,7 @@ make
 Configure SPADE:
 ```
 echo 'add storage CDM output=/tmp/audit_cdm.json' > cfg/spade.config
-echo 'add reporter Audit syscall=all fileIO=true netIO=true unixSockets=true versions=false units=true' >> cfg/spade.config
+echo 'add reporter Audit fileIO=true netIO=true unixSockets=true versions=false units=true' >> cfg/spade.config
 ```
 
 ---
