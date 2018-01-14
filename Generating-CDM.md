@@ -59,7 +59,7 @@ sudo sed -i "s/active = no/active = yes/" /etc/audisp/plugins.d/af_unix.conf
 Adjust audit configuration from defaults:
 ```
 sudo sed -i "s/-b 320/-b 1000000/" /etc/audit/audit.rules
-sudo sed -i "s/freq = 320/freq = 10000/" /etc/audit/auditd.conf
+sudo sed -i "s/freq = 20/freq = 10000/" /etc/audit/auditd.conf
 sudo sed -i "s/q_depth = 150/q_depth = 100000/" /etc/audisp/audispd.conf
 ```
 
