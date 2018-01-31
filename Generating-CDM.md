@@ -47,8 +47,8 @@ Add access:
 ```
 sudo chmod ug+s `which auditctl`
 sudo chmod ug+s `which iptables`
-sudo chmod ug+s /usr/bin/lshw
-sudo chmod ug+s /bin/kmod
+sudo chmod ug+s `which lshw`
+sudo chmod ug+s `which kmod`
 sudo chown root lib/spadeAuditBridge
 sudo chmod ug+s lib/spadeAuditBridge
 sudo sed -i "s/active = no/active = yes/" /etc/audisp/plugins.d/af_unix.conf
