@@ -47,7 +47,6 @@ Add access:
 ```
 sudo chmod ug+s `which auditctl`
 sudo chmod ug+s `which iptables`
-sudo chmod ug+s `which lshw`
 sudo chmod ug+s `which kmod`
 sudo chown root lib/spadeAuditBridge
 sudo chmod ug+s lib/spadeAuditBridge
