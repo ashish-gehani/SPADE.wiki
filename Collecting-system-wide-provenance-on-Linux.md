@@ -27,6 +27,12 @@ to
 active = yes
 ```
 
+Restart `auditd` to activate the dispatcher (`audispd`):
+
+```
+sudo service auditd restart
+```
+
 ---
 
 ### Real-time collection
