@@ -16,7 +16,7 @@
 
   * Hasnain Lakhani, Rashid Tahir, Azeem Aqil, Fareed Zaffar, Dawood Tariq, and Ashish Gehani, **Optimized Rollback and Re-computation**, _46th IEEE Hawaii International Conference on Systems Science (HICSS), IEEE Computer Society_, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/HICSS-2013.Re-execution.pdf)]
 
-  * Tanu Malik, Ashish Gehani, Dawood Tariq, and Fareed Zaffar, **Sketching Distributed Data Provenance**, _Data Provenance and Data Management for eScience, Studies in Computational Intelligence_, Vol. 426, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/DPDM-2013.Sketch.pdf)]
+  * Tanu Malik, Ashish Gehani, Dawood Tariq, and Fareed Zaffar, **Sketching Distributed Data Provenance**, _Data Provenance and Data Management for eScience, Studies in Computational Intelligence_, Vol. 426, Springer, 2013. [[PDF](http://www.csl.sri.com/users/gehani/papers/DPDM-2013.Sketch.pdf)]
 
   * Ashish Gehani and Dawood Tariq, **SPADE: Support for Provenance Auditing in Distributed Environments**, _13th ACM/IFIP/USENIX International Conference on Middleware_, 2012. [[PDF](http://www.csl.sri.com/users/gehani/papers/MW-2012.SPADE.pdf)]
 

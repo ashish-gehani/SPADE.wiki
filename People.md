@@ -8,15 +8,15 @@
 | <img src="photos/Bru.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/melanie-bru/">Melanie Bru</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
 | <img src="photos/Chan.jpg" width="140px"/>    | <a href="https://www.inf.ed.ac.uk/people/students/Sheung_chi_Chan.html">Arthur Chan</a> | Student <br/> University of Edinburgh <br/> (was International Fellow, SRI)
 | <img src="photos/deSenneGarcia.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/carolina-de-senne-garcia-000887108/">Carolina de Senne Garcia</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
-| <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Senior Computer Scientist, SRI
+| <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Principal Computer Scientist <br/> SRI
 | <img src="photos/Husted.jpg" width="140px"/>    | <a href="https://www.linkedin.com/pub/nathaniel-husted/85/9bb/405">Nathaniel Husted</a> | Scientist <br/> Naval Surface Warfare Center <br/> (was Student Associate, SRI)
 | <img src="photos/Irshad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/hassaanirshad">Hassaan Irshad</a> | International Fellow, SRI
 | <img src="photos/Kaaniche.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/nesrine-kaaniche-1b37a028">Nesrine Kaaniche</a> | Research Engineer <br/> Telecom SudParis <br/> (was International Fellow, SRI)
-| <img src="photos/Kazmi.jpg" width="140px"/>     | <a href="https://danglingpointer.net">Hasanat Kazmi</a> | (was International Fellow, SRI)
-| <img src="photos/Kim.jpg" width="140px"/>       | <a href="http://www.csl.sri.com/people/kim">Minyoung Kim</a> | Computer Scientist, SRI
+| <img src="photos/Kazmi.jpg" width="140px"/>     | <a href="https://danglingpointer.net">Hasanat Kazmi</a> | <br/> LinkedIn <br/> (was International Fellow, SRI)
+| <img src="photos/Kim.jpg" width="140px"/>       | <a href="http://www.csl.sri.com/people/kim">Minyoung Kim</a> | Computer Scientist <br/> SRI
 | <img src="photos/Kirchner.jpg" width="140px"/>  | <a href="https://www.linkedin.com/in/fkirchner">Florent Kirchner</a> | Head of Laboratory <br/> CEA <br/> (was Postdoctoral Fellow, SRI)
-| <img src="photos/Mason.jpg" width="140px"/>  | <a href="http://www.csl.sri.com/people/mason">Ian Mason</a> | Senior Computer Scientist, SRI
-| <img src="photos/Moore.jpg" width="140px"/>     | <a href="http://thinkmoore.net/">Scott Moore</a> | Student <br/>  Harvard University <br/> (was Student Associate, SRI)
+| <img src="photos/Mason.jpg" width="140px"/>  | <a href="http://www.csl.sri.com/people/mason">Ian Mason</a> | Senior Computer Scientist <br/> SRI
+| <img src="photos/Moore.jpg" width="140px"/>     | <a href="http://thinkmoore.net/">Scott Moore</a> | Member of Technical Staff <br/>  Galois <br/> (was Student Associate, SRI)
 | <img src="photos/Nistor.jpg" width="140px"/>    | <a href="http://www.cs.cmu.edu/~lnistor/">Ligia Nistor</a> | Senior Member of Technical Staff <br/> Oracle <br/> (was Student Associate, SRI)
 | <img src="photos/Qureshi.jpg" width="140px"/>   | <a href="https://www.linkedin.com/in/sharjeelqureshi">Sharjeel Qureshi</a> | Software Engineer <br/> Google <br/> (was International Fellow, SRI)
 | <img src="photos/Rajharhia.jpg" width="140px"/> | <a href="https://cs.stanford.edu/people/adityar/">Aditya Rajgarhia</a> | Founder <br/> Instahyre <br/> (was Student Associate, SRI)

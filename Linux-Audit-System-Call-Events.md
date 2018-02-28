@@ -13,6 +13,7 @@
 |accept() <br> accept4()|_Used_|`accept`|
 |preadv() <br> pread() <br> read() <br> readv()|_Used_|`read`|
 |recvfrom() <br> recvmsg()|_Used_|`recv`|
+|init_module() <br> finit_module()|_Used_|`init_module` <br> `finit_module`|
 | | | |
 |creat()|_WasGeneratedBy_|`create`|
 |chmod() <br> fchmod() <br> fchmodat()|_WasGeneratedBy_|`chmod`|
@@ -21,10 +22,13 @@
 |mprotect()|_WasGeneratedBy_|`mprotect`|
 |sendto() <br> sendmsg()|_WasGeneratedBy_|`send`|
 |unlink() <br> unlinkat()|_WasGeneratedBy_|`unlink`|
+|vmsplice()|_WasGeneratedBy_|`vmsplice`|
 | | | |
 |execve()|_Used_<br> <br>_WasTriggeredBy_|`load` <br> <br>`execve`|
 |close()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`close`|
 |link() <br> linkat() <br> symlink() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link (read)` <br> <br> `link (write)` <br> <br> `link`|
+|tee()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`tee (read)` <br> <br> `tee (write)` <br> <br> `tee`|
+|splice()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`splice (read)` <br> <br> `splice (write)` <br> <br> `splice`|
 |mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap (read)` <br> <br> `mmap (write)` <br> <br> `mmap`|
 |open() <br> openat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`open` <br> <br> `open`/`create`|
 |pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`write` <br> <br> `update`|
