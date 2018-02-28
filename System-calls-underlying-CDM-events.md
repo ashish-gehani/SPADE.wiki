@@ -24,9 +24,12 @@
 |creat()|EVENT_CREATE_OBJECT|
 |pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE <br> and <br> EVENT_UPDATE|
 |rename() <br> renameat()|EVENT_RENAME|
+|tee() <br> splice() <br> vmsplice() <br> init_module() <br> finit_module()|EVENT_OTHER***|
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl()|None*|
 |kill()**|EVENT_UNIT|
 
-*Interpretation has indirect effect
+*Interpretation has indirect effect.
 
 **Only [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, not signals, are reported.
+
+***No matching CDM event available at the moment.
