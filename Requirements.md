@@ -21,7 +21,7 @@ sudo apt-get install git libaudit-dev auditd libfuse-dev fuse pkg-config lsof ut
 For Fedora, use the following command:
 
 ```
-sudo yum install git audit fuse-devel fuse-libs iptables lsof uthash-devel
+sudo yum install git audit fuse-devel fuse-libs iptables kernel-devel lsof uthash-devel
 ```
 
 
