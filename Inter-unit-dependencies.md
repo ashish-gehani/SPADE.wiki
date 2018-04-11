@@ -1,7 +1,7 @@
-The definition of a **_unit_** in Engagement 2 has not changed from Engagement 1. (It still pertains to 
+The definition of a **_unit_** in Engagements 2 and 3 has not changed from Engagement 1. (It still pertains to 
 [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) loops.)
 
-In Engagement 2, we no longer report **_unit &rarr; memory_** and **_memory &rarr; unit_** dependencies. Instead, we stream process these dependencies and only report final **_unit &rarr; unit_** dependencies.
+In Engagements 2 and 3, we no longer report **_unit &rarr; memory_** and **_memory &rarr; unit_** dependencies. Instead, we stream process these dependencies and only report final **_unit &rarr; unit_** dependencies.
 
 In particular, we:
 
