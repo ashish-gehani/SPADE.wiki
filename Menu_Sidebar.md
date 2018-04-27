@@ -20,6 +20,7 @@
     * [[In a DSL|Reporting provenance in a Domain Specific Language]]
     * [[In Graphviz|Reporting provenance using Graphviz]]
     * [[In JSON|Reporting provenance using JSON]]
+    * [[In CDM|Reporting provenance in CDM]]
   * [[With compile-time instrumentation|Adding provenance instrumentation during compilation]]
   * [[Using the reporting API|Using SPADE's provenance reporting API]]
   * [[Of transactions in the Bitcoin blockchain|Of transactions in the Bitcoin blockchain]]
