@@ -16,7 +16,7 @@ The Graphviz project at AT&T Research created the DOT language for graph visuali
 | _node_statement_ | _node_id_ [ _attribute_list_ ] |
 | _node_id_ | _ID_ |
 
-[["Terminals are shown in bold font and nonterminals in italics. Literal characters are given in single quotes. Parentheses ( and ) indicate grouping. Square brackets [ and ] enclose optional items. Vertical bars &#124; separate alternatives."|http://www.graphviz.org/content/dot-language]] An _ID_ can be an alphanumeric string or a numeral.
+[["Terminals are shown in bold font and nonterminals in italics. Literal characters are given in single quotes. Parentheses ( and ) indicate grouping. Square brackets [ and ] enclose optional items. Vertical bars separate alternatives."|http://www.graphviz.org/content/dot-language]] An _ID_ can be an alphanumeric string or a numeral.
 
 ---
 
