@@ -31,6 +31,7 @@
 |javax.servlet-api-3.1.0.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jcl-over-slf4j-1.7.7.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |je-6.4.25.jar|[Berkeley DB Java Edition 6.4.25](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/downloads/index.html)|
+|jedis-2.9.0.jar|[Redus Client-Jedis 2.9.0](https://github.com/xetorthio/jedis/releases)|
 |jersey-core-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jersey-multipart-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |jersey-server-1.19.jar|[Neo4j 2.2.4](http://neo4j.com)|
@@ -48,6 +49,8 @@
 |jna-4.1.0.jar|[JNA 4.1.0](https://github.com/twall/jna)|
 |jsr311-api-1.1.2.r612.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |junit-4.12.jar|[JUnit 4.12](http://junit.org)|
+|kafkaclients-CDM18.jar|[Kafka Client](http://kafka.apache.org/)|
+|leveldbjni-all-1.8.jar|[Level DB 1.8](https://github.com/google/leveldb/releases)|
 |logback-access-1.1.2.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |logback-classic-1.1.2.jar|[Neo4j 2.2.4](http://neo4j.com)|
 |logback-core-1.1.2.jar|[Neo4j 2.2.4](http://neo4j.com)|
