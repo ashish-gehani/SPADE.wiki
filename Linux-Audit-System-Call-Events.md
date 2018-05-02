@@ -34,6 +34,6 @@
 |pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`write` <br> <br> `update`|
 |rename() <br> renameat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename (read)` <br> <br> `rename (write)` <br> <br> `rename`|
 | | | |
-|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl()|None|(Interpretation has indirect effect)|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None|(Interpretation has indirect effect)|
 
 *Only [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, not signals, are reported.
