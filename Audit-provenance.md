@@ -32,11 +32,10 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 | | | | | |
 |_Artifact_| | | | |
-| |`subtype`|can be one of: <br> `memory` - for memory addresses <br> `file`, `link`, `directory`, `block device`, `character device` - for filesystem entities <br> `named pipe`, `unnamed pipe`, and `unix socket` - for inter-process flow <br> `network socket` - for network flows <br> `unknown` - underlying artifact can be of subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `unix socket`, or `network socket`|string (as enumerated)|required|
+| |`subtype`|can be one of: <br> `memory` - for memory addresses <br> `file`, `link`, `directory`, `block device`, `character device` - for filesystem entities <br> `named pipe`, `unnamed pipe`, `unix socket`, `unnamed unix socket pair`, and `unnamed network socket pair` - for inter-process flow <br> `network socket` - for network flows <br> `unknown` - underlying artifact can be of subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, `unnamed network socket pair`, or `unnamed unix socket pair`|string (as enumerated)|required|
 | |`memory address`|only for subtype `memory`, location in memory|integer (in hexadecimal)|optional|
 | |`size`|only for subtype `memory`, length of allocated memory|hexadecimal integer|optional|
-| |`pid`|only for subtype `unnamed pipe`, or `unknown`, process that created the artifact|integer|optional|
-| |`tgid`|only for subtype `memory`, group identifier of threads that share memory|integer|optional|
+| |`tgid`|only for subtype `memory`, `unnamed pipe`, `unknown`, `unnamed unix socket pair`, or `unnamed network socket pair` group identifier of threads that share memory or file descriptors|integer|optional|
 | |`path`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, or `unix socket`, location in the local filesystem|string|optional|
 | |`permissions`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, or `unix socket`, filesystem access mode|integer (in octal)|optional|
 | |`version`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `memory`, `unix socket`, or `unknown`, how many times it has been written|integer|optional|
@@ -44,6 +43,8 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`fd`|only for subtype `unknown`, descriptor used to access file|integer|optional|
 | |`read fd`|only for subtype `unnamed pipe`, descriptor used to read pipe|integer|optional|
 | |`write fd`|only for subtype `unnamed pipe`, descriptor used to write pipe|integer|optional|
+| |`fd 0`|only for subtype `unnamed unix socket pair`, and `unnamed network socket pair`, one of the descriptors assigned using `socketpair` system call|integer|optional|
+| |`fd 1`|only for subtype `unnamed unix socket pair`, and `unnamed network socket pair`, one of the descriptors assigned using `socketpair` system call|integer|optional|
 | |`local address`|only for subtype `network socket`, host from which connection originates|dotted octet|optional|
 | |`local port`|only for subtype `network socket`, connection port used at originating host|unsigned<br>short<br>integer|optional|
 | |`remote address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
