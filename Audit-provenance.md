@@ -60,6 +60,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | | | | | |
 |_WasTriggeredBy_| | | | |
 | |`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `unknown` - underlying operation can be of type `fork`, `clone`, or `execve` <br> `update` - implicit process ownership change <br> `setuid` or `setgid` - explicit process ownership change <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop) <br> `unit dependency` - dependent unit read memory written by another unit|string (as enumerated)|optional|
+| |`flags`|only for operation `clone`, clone flags|string|optional|
 | |`time`|if known, when the event occurred (in Unix time)|floating<br>point|optional|
 | |`event id`|if `source` is `syscall`, underlying event's identifier|unsigned<br>integer|optional|
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
@@ -79,6 +80,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`operation`|can be one of: <br> `open` - file was opened for reading <br> `read` - data was transferred from memory, file, or network <br> `recv` - data was transferred from network to process <br> `accept` - incoming network connection was established <br> `rename (read)` - from original file, before renaming <br> `link (read)` - from original file, before linking <br> `mmap (read)` - from mapped file <br> `tee (read)` - data copied from pipe <br> `splice (read)` - data transferred from source <br> `load` - dynamic library loaded <br> `close` - file was closed <br> `init_module` - module loaded from memory <br> `finit_module` - module loaded from file |string (as enumerated)|required|
 | |`size`|only for operations `read`, `tee (read)`, `splice (read)`, and `recv`, number of bytes transferred|long<br>integer|optional|
 | |`mode`|only for operation `open`, permissions applied to file|integer (in octal)|optional|
+| |`flags`|only for operation `open`, status flags|string|optional|
 | |`offset`|only for system calls `pread`, and `preadv`, offset in the file from where bytes were read|long|optional|
 | |`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
 | |`event id`|if `source` is `syscall`, underlying event's identifier|unsigned<br>integer|required|
