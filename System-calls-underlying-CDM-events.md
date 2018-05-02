@@ -25,7 +25,7 @@
 |pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE <br> and <br> EVENT_UPDATE|
 |rename() <br> renameat()|EVENT_RENAME|
 |tee() <br> splice() <br> vmsplice() <br> init_module() <br> finit_module()|EVENT_OTHER***|
-|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl()|None*|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None*|
 |kill()**|EVENT_UNIT|
 
 *Interpretation has indirect effect.
