@@ -22,7 +22,7 @@ Shutting down storage H2... done
 
 ### PostgreSQL ###
 
-To use **SPADE* with PostgresSQL, the database must be installed and running. It is available [here](https://www.postgresql.org/download/). The following command can be used in the **SPADE** controller to store provenance in a PostrgreSQL database:
+To use **SPADE** with PostgresSQL, the database must be installed and running. It is available [here](https://www.postgresql.org/download/). The following command can be used in the **SPADE** controller to store provenance in a PostrgreSQL database:
 
 ```
 -> add storage PostgreSQL spade_pg john_doe 12345
