@@ -4,7 +4,9 @@ This page lists the requirements for setting up **SPADE** on various operating s
 
 ### Linux ###
 
-On Ubuntu 14.04, the JDK can be installed with:
+**Ubuntu**
+
+On Ubuntu 14 onwards, the JDK can be installed with:
 
 ```
 sudo add-apt-repository ppa:webupd8team/java
@@ -12,16 +14,24 @@ sudo apt-get update
 sudo apt-get install oracle-java8-installer
 ```
 
-In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu 14.04, all of these can be installed via the following command:
+In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
 
 ```
 sudo apt-get install auditd fuse git libaudit-dev libfuse-dev linux-headers-`uname -r` lsof pkg-config uthash-dev
 ```
 
-For Fedora, use the following command:
+**Fedora**
+
+For Fedora 28, use the following commands to install JDK:
 
 ```
-sudo yum install audit fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof uthash-devel
+wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jdk/8u181-b13/96a7b8442fe848ef90c96a2fad6ed6d1/jdk-8u181-linux-x64.rpm"
+sudo dnf install jdk-8u181-linux-x64.rpm
+```
+
+Other dependencies can be installed as following:
+```
+sudo dnf install audit fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof uthash-devel
 ```
 
 
