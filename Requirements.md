@@ -1,4 +1,4 @@
-This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Oracle Java Development Kit (JDK 8) is required to compile **SPADE**. This can be downloaded from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/).
+This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Oracle Java Development Kit (JDK 8) is required to compile **SPADE**. This can be downloaded from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/). Installation instructions for different platforms are given below. 
 
 ---
 
@@ -6,7 +6,7 @@ This page lists the requirements for setting up **SPADE** on various operating s
 
 **Ubuntu**
 
-On Ubuntu 14 onwards, the JDK can be installed with:
+On Ubuntu 14 and onwards, the JDK can be installed with:
 
 ```
 sudo add-apt-repository ppa:webupd8team/java
