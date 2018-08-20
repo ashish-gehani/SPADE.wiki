@@ -67,7 +67,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | | | | | |
 |_WasGeneratedBy_| | | | |
 | |`operation`|can be one of: <br> `create` - file was created <br> `open` - file was opened for writing <br> `write` - data was transferred to memory, file, or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `rename (write)` - to new file, after renaming <br> `link (write)` - to new file, after linking <br> `mmap (write)` - to mapped memory <br> `tee (write)` - data copied to pipe <br> `splice (write)` - data transferred to destination <br> `vmsplice` - data mapped to pipe <br> `chmod` - changed file permissions <br> `mprotect` - changed memory protection <br> `unlink` - file was deleted <br> `close` - file was closed|string (as enumerated)|required|
-| |`size`|only for operations `tee (write)`, `splice (write)`, `vmsplice`, `write`, and `send`, number of bytes transferred|long<br>integer|optional|
+| |`size`|only for operations `truncate`, `tee (write)`, `splice (write)`, `vmsplice`, `write`, and `send`, number of bytes transferred|long<br>integer|optional|
 | |`mode`|only for operations `chmod`, `open` and `create`, permissions applied to file|integer (in octal)|optional|
 | |`flags`|only for operations `open` and `create`, creation and status flags|string|optional|
 | |`protection`|only for operations `mmap`, and `mprotect`, permissions set for memory location|hexadecimal integer|optional|
