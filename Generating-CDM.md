@@ -1,4 +1,4 @@
-On Ubuntu 14.04, SPADE can be used to generate CDM as follows.
+On Ubuntu 14.04, SPADE can be used to generate CDM 19 as follows.
 
 ---
 
@@ -20,7 +20,9 @@ sudo apt-get install git libaudit-dev auditd pkg-config uthash-dev linux-headers
 
 Download SPADE:
 ```
-git clone https://github.com/ashish-gehani/SPADE.git
+wget https://github.com/ashish-gehani/SPADE/archive/tc-e4.zip
+unzip tc-e4.zip
+mv SPADE-tc-e4 SPADE
 ```
 
 ---
@@ -28,7 +30,6 @@ git clone https://github.com/ashish-gehani/SPADE.git
 Build SPADE:
 ```
 cd SPADE
-git checkout tc-e3
 ./configure
 make
 ```
@@ -37,8 +38,8 @@ make
 
 Configure SPADE:
 ```
-echo 'add storage CDM output=/tmp/audit_cdm.json' > cfg/spade.config
-echo 'add reporter Audit fileIO=true netIO=true unixSockets=true versions=false units=true' >> cfg/spade.config
+echo 'add storage CDM output=/tmp/audit_cdm.avro' > cfg/spade.client.Control.config
+echo 'add reporter Audit fileIO=true netIO=true unixSockets=true versions=false units=true' >> cfg/spade.client.Control.config
 ```
 
 ---
@@ -80,4 +81,4 @@ Stop SPADE:
 ```
 bin/spade stop
 ```
-CDM JSON will be in `/tmp/audit_cdm.json`
+CDM (in Avro) will be in `/tmp/audit_cdm.avro`
