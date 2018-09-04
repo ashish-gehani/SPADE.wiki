@@ -57,7 +57,7 @@ sudo service auditd restart
 
 ---
 
-Adjust audit configuration from defaults:
+Adjust audit configuration from defaults (for performance):
 ```
 sudo sed -i "s/-b 320/-b 1000000/" /etc/audit/audit.rules
 sudo sed -i "s/freq = 20/freq = 10000/" /etc/audit/auditd.conf
