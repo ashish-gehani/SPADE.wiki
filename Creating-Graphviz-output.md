@@ -3,7 +3,7 @@
 To do this, add the _Graphviz_ storage before sending provenance metadata (by adding a **SPADE** reporter):
 
 ```
--> add storage Graphviz /tmp/provenance.dot
+-> add storage Graphviz outputFilePath=/tmp/provenance.dot
 Adding storage Graphviz... done
 ```
 
