@@ -23,15 +23,15 @@ spade control
 The following will appear:
 
 ```
-SPADE 2.0 Control Client
+SPADE 3.0 Control Client
 
 Available commands:
        add reporter|storage <class name> <initialization arguments>
-       add filter|transformer <class name> <index> <initialization arguments>
-       add sketch <class name> <storage class name>
-       remove reporter|storage|sketch <class name>
-       remove filter|transformer <index>
-       list reporters|storages|filters|transformers|sketches|all
+       add analyzer|sketch <class name>
+       add filter|transformer <class name> position=<number> <initialization arguments>
+       remove reporter|analyzer|storage|sketch <class name>
+       remove filter|transformer <position number>
+       list reporters|storages|analyzers|filters|sketches|transformers|all
        config load|save <filename>
        exit
 
