@@ -25,7 +25,7 @@ The Graphviz project at AT&T Research created the DOT language for graph visuali
 The _Graphviz_ reporter takes a single argument, which is the location in the filesystem where the Graphviz file is located. Note that this must be done in the **SPADE** controller (after the **SPADE** server has been started):
 
 ```
--> add reporter Graphviz /tmp/provenance.dot
+-> add reporter Graphviz outputFilePath=/tmp/provenance.dot
 Adding reporter Graphviz... done
 ```
 
