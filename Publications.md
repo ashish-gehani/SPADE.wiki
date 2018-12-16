@@ -1,3 +1,5 @@
+  * Raza Ahmad, Melanie Bru, and Ashish Gehani, **Streaming Provenance Compression**, _Provenance and Annotation of Data and Processes, Lecture Notes in Computer Science_, Vol. 11017, Springer, 2018. [[PDF](http://www.csl.sri.com/users/gehani/papers/PW-2018.Compression.pdf)]
+
   * Sheung Chi Chan, Ashish Gehani, James Cheney, Ripduman Sohan, and Hassaan Irshad, **Expressiveness Benchmarking for System-Level Provenance**, _9th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2017. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2017.Benchmarking.pdf)]
 
   * Ashish Gehani, Hasanat Kazmi, and Hassaan Irshad, **Scaling SPADE to "Big Provenance"**, _8th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2016. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2016.Scaling.pdf)]
