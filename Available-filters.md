@@ -39,6 +39,15 @@ The Fusion filter will check to see if the incoming vertices satisfy the merging
 
 Reads and writes in an operating system often occurs as _runs_ of one or the other type. For example, a single function that reads in a file may result in multiple read system calls. This can result in a high volume of provenance metadata, especially when reading or writing large files. The IORuns filter can be used to fuse consecutive edges of the same type of I/O operation (i.e., either read or write) into a single edge.
 
+By default only the reads, and writes for artifacts with the annotation `path` are merged. To merge reads, and writes for some other artifact specify the annotation(s) for the artifact as `key` in arguments to the filter or update the value specified in the default config file for the filter at `cfg/spade.filter.IORuns.config`.
+
+The filter can be added using **SPADE**'s controller: 
+```
+-> add filter IORuns position=1 key="path,permissions"`
+Adding filter IORuns... done
+````
+The above-mentioned command tells the filter to merge reads, and writes for artifacts which have both the annotations `path`, and `permissions`.
+
 ---
 
 ### CycleAvoidance
