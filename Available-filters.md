@@ -43,7 +43,7 @@ By default only the reads, and writes for artifacts with the annotation `path` a
 
 The filter can be added using **SPADE**'s controller: 
 ```
--> add filter IORuns position=1 key="path,permissions"`
+-> add filter IORuns position=1 key="path,permissions"
 Adding filter IORuns... done
 ````
 The above-mentioned command tells the filter to merge reads, and writes for artifacts which have both the annotations `path`, and `permissions`.
