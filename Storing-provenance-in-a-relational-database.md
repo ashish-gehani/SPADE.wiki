@@ -1,11 +1,11 @@
-An SQL storage can be added to **SPADE** using the controller, allowing provenance records to be sent to a relational database. The configuration arguments are loaded from `cfg/spade.storage.PostgreSQL.config`, or could be overriden through the command line in the form of space-separated key-value pair. If the username or password are not defined, the string literal `null` should be used.
+An SQL storage can be added to **SPADE** using the controller, allowing provenance records to be sent to a relational database. The configuration arguments are loaded from `cfg/spade.storage.<database>.config`, or could be overriden through the command line in the form of space-separated key-value pair. If the username or password are not defined, the string literal `null` should be used.
 
 ### H2 ###
 
 **SPADE** includes the H2 embedded SQL library. The following command can be used in the **SPADE** controller to store provenance in an H2 SQL database:
 
 ```
--> add storage H2 databasePath=/tmp/sql/spade.sql_db databasePassword=null
+-> add storage H2 database=/tmp/sql/spade.sql_db databasePassword=null
 Adding storage H2... done
 ```
 
@@ -25,10 +25,15 @@ Shutting down storage H2... done
 To use **SPADE** with PostgresSQL, the database must be installed and running. This could be done by executing the script `bin/installPostgres`. After successful execution of this script, PostgreSQL is installed and started, and a database `spadedb` is created by the user `spade`. The following command can be used in the **SPADE** controller to store provenance in a PostrgreSQL database:
 
 ```
--> add storage PostgreSQL databasePath=spade_pg databaseUsername=john_doe databasePassword=12345
+-> add storage PostgreSQL database=spade_pg
 Adding storage PostgreSQL... done
 ```
-This will create a database `spade_pg` in the **SPADE** directory if it does not exist, or use the existing database if it has previously been created. The username and password for connecting to this database will be `john_doe` and `12345`.
+This will create a database `spade_pg` in the **SPADE** directory if it does not exist, or use the existing database if it has previously been created. Notice that the username and password are not provided through the command line here. They are automatically loaded from the configuration file `cfg/spade.storage.PostgreSQL.config` which looks like this:
+
+```
+databaseUsername=john_doe
+databasePassword=12345
+```
 
 The following command will cause **SPADE** to stop sending provenance records to the PostgreSQL database:
 
