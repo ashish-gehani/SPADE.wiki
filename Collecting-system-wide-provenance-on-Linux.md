@@ -11,6 +11,7 @@ The first two commands allow users to configure the audit rules and packet filte
 ```
 sudo chmod ug+s `which auditctl`
 sudo chmod ug+s `which iptables`
+sudo chmod ug+s `which kmod`
 sudo chown root lib/spadeAuditBridge
 sudo chmod ug+s lib/spadeAuditBridge
 ```
