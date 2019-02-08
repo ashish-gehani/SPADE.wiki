@@ -1,6 +1,6 @@
 Neo4j bundle allows users to connect to and visualize Neo4j graph databases. When you compile **SPADE**, [Neo4j 3.4.4](http://neo4j.com/download/other-releases/) is automatically downloaded for your operating system. (Note that the version of Neoclipse must correspond to the version of Neo4j used by **SPADE**.)
 
-  1. Edit file ```lib/neo4j-community-3.4.4/conf/neo4j.conf``` and set ```dbms.active_database``` to the location of your Neo4j database.
+  1. Edit file ```lib/neo4j-community-3.4.4/conf/neo4j.conf``` and set ```dbms.active_database``` to the location of your Neo4j database. The default location of your database in configuration file is `lib/neo4j-community-3.4.4/data/databases/graph.db`.
   1. Run Neo4j server by running ```bin/neo4j start``` command.
   1. Navigate to ```http://localhost:7474``` in your browser.
   1. Login using default credentials (neo4j/neo4j). You will be asked to set a new password when you login for the first time.<p align='center'><img src='img/neo4j_web_firstscreen.png' /></p>
