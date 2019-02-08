@@ -21,7 +21,11 @@ The following will appear:
 
 ```
 SPADE 3.0 Query Client
+->
+```
 
+Following is a description of the commands that you can use inside the query client:
+```
 Available commands:
 	functions:
 		GetVertex(expression [, limit])
@@ -43,7 +47,7 @@ Available commands:
 	export > <path_to_file_for_next_query>	
 	list constraints
 	exit
-->
+
 ```
 
 ---
