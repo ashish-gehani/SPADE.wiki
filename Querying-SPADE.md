@@ -11,7 +11,7 @@ Adding analyzer CommandLine... done
 
 ### Starting the query client ###
 
-**SPADE** supports several types of queries. They are invoked using the query client, which is started with the following command:
+**SPADE** supports several types of queries. They are invoked using the query client, which is started with the following command (from within the `SPADE/bin` directory):
 
 ```
 spade query
@@ -24,7 +24,16 @@ SPADE 3.0 Query Client
 ->
 ```
 
-Following is a description of the commands that you can use inside the query client:
+Before you start querying, you have to specify the underlying SPADE storage to consult. Use the following command:
+```
+set storage <storage class name>
+```
+For example, 
+```
+set storage PostgreSQL
+```
+
+Now you can starting sending queries, using the following commands inside the query client:
 ```
 Available commands:
 	functions:
