@@ -7,6 +7,7 @@
 |fork() <br> vfork()|EVENT_FORK|
 |setuid() <br> setreuid() <br> setresuid() <br> setfsuid() <br> setgid() <br> setregid() <br> setresgid() <br> setfsgid()|EVENT_CHANGE_PRINCIPAL|
 |exit() <br> exit_group()|EVENT_EXIT|
+|ptrace()|EVENT_MODIFY_PROCESS|
 |accept() <br> accept4()|EVENT_ACCEPT|
 |pread() <br> preadv() <br> read() <br> readv()|EVENT_READ|
 |recvfrom() <br> recvmsg()|EVENT_RECVMSG|
