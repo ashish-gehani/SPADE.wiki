@@ -9,6 +9,7 @@
 |setgid() <br> setregid() <br> setresgid() <br> setfsgid()|_WasTriggeredBy_|`setgid`|
 |exit() <br> exit_group()|_WasTriggeredBy_|`exit`|
 |kill()*|_WasTriggeredBy_|`unit` <br> __or__ <br> `unit dependency`|
+|ptrace()|_WasTriggeredBy_|`ptrace`|
 | | | |
 |accept() <br> accept4()|_Used_|`accept`|
 |preadv() <br> pread() <br> read() <br> readv()|_Used_|`read`|
