@@ -8,9 +8,8 @@
 |setuid() <br> setreuid() <br> setresuid() <br> setfsuid()|_WasTriggeredBy_|`setuid`|
 |setgid() <br> setregid() <br> setresgid() <br> setfsgid()|_WasTriggeredBy_|`setgid`|
 |exit() <br> exit_group()|_WasTriggeredBy_|`exit`|
-|kill()*|_WasTriggeredBy_|`unit` <br> __or__ <br> `unit dependency`|
+|kill()*|_WasTriggeredBy_|`unit` <br> __or__ <br> `unit dependency` <br> __or__ <br> `kill`|
 |ptrace()|_WasTriggeredBy_|`ptrace`|
-|kill()|_WasTriggeredBy_|`kill`|
 | | | |
 |accept() <br> accept4()|_Used_|`accept`|
 |preadv() <br> pread() <br> read() <br> readv()|_Used_|`read`|
