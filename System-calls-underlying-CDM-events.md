@@ -27,10 +27,10 @@
 |rename() <br> renameat()|EVENT_RENAME|
 |tee() <br> splice() <br> vmsplice() <br> init_module() <br> finit_module()|EVENT_OTHER***|
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None*|
-|kill()**|EVENT_UNIT|
+|kill()**|EVENT_UNIT <br> or <br> EVENT_SIGNAL|
 
 *Interpretation has indirect effect.
 
-**Only [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, not signals, are reported.
+**[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, and signals, are reported.
 
 ***No matching event in CDM18.
