@@ -10,6 +10,7 @@
 |exit() <br> exit_group()|_WasTriggeredBy_|`exit`|
 |kill()*|_WasTriggeredBy_|`unit` <br> __or__ <br> `unit dependency`|
 |ptrace()|_WasTriggeredBy_|`ptrace`|
+|kill()|_WasTriggeredBy_|`kill`|
 | | | |
 |accept() <br> accept4()|_Used_|`accept`|
 |preadv() <br> pread() <br> read() <br> readv()|_Used_|`read`|
@@ -37,4 +38,4 @@
 | | | |
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None|(Interpretation has indirect effect)|
 
-*Only [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, not signals, are reported.
+*[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, and signals, are reported.
