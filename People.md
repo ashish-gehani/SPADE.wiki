@@ -10,9 +10,9 @@
 | <img src="photos/deSenneGarcia.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/carolina-de-senne-garcia-000887108/">Carolina de Senne Garcia</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
 | <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Principal Computer Scientist <br/> SRI
 | <img src="photos/Husted.jpg" width="140px"/>    | <a href="https://www.linkedin.com/pub/nathaniel-husted/85/9bb/405">Nathaniel Husted</a> | Scientist <br/> Naval Surface Warfare Center <br/> (was Student Associate, SRI)
-| <img src="photos/Irshad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/hassaanirshad">Hassaan Irshad</a> | International Fellow, SRI
+| <img src="photos/Irshad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/hassaanirshad">Hassaan Irshad</a> | Computer Scientist <br/> SRI
 | <img src="photos/Kaaniche.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/nesrine-kaaniche-1b37a028">Nesrine Kaaniche</a> | Research Engineer <br/> Telecom SudParis <br/> (was International Fellow, SRI)
-| <img src="photos/Kazmi.jpg" width="140px"/>     | <a href="https://danglingpointer.net">Hasanat Kazmi</a> | <br/> LinkedIn <br/> (was International Fellow, SRI)
+| <img src="photos/Kazmi.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/hasanatkazmi">Hasanat Kazmi</a> | Software Engineer<br/> LinkedIn <br/> (was International Fellow, SRI)
 | <img src="photos/Kim.jpg" width="140px"/>       | <a href="http://www.csl.sri.com/people/kim">Minyoung Kim</a> | Computer Scientist <br/> SRI
 | <img src="photos/Kirchner.jpg" width="140px"/>  | <a href="https://www.linkedin.com/in/fkirchner">Florent Kirchner</a> | Head of Laboratory <br/> CEA <br/> (was Postdoctoral Fellow, SRI)
 | <img src="photos/Mason.jpg" width="140px"/>  | <a href="http://www.csl.sri.com/people/mason">Ian Mason</a> | Senior Computer Scientist <br/> SRI
