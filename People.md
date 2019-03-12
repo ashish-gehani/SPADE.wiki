@@ -1,8 +1,8 @@
 | | | |
 | ------------- |:-------------:|:-----:|
 | <img src="photos/Ahmad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/sranasir">Raza Ahmad</a> | International Fellow, SRI
-| <img src="photos/Ali.jpg" width="140px"/>       | <a href="http://www.linkedin.com/pub/maisem-ali/14/9ba/25">Maisem Ali</a> | Software Engineer<br />Microsoft <br/> (was International Fellow, SRI)
-| <img src="photos/Baig.jpg" width="140px"/>      | <a href="https://www.linkedin.com/in/basimbaig">Basim Baig</a> | Software Engineer <br/> Yelp <br/> (was International Fellow, SRI)
+| <img src="photos/Ali.jpg" width="140px"/>       | <a href="http://www.linkedin.com/pub/maisem-ali/14/9ba/25">Maisem Ali</a> | Software Engineer <br/> Google <br/> (was International Fellow, SRI)
+| <img src="photos/Baig.jpg" width="140px"/>      | <a href="https://www.linkedin.com/in/basimbaig">Basim Baig</a> | Engineering Manager <br/> Yelp <br/> (was International Fellow, SRI)
 | <img src="photos/Barre.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/mathieu-barré-206a61a1/">Mathieu Barre</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
 | <img src="photos/Bayram.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/ulyabayram">Ulya Bayram</a> | Student <br/> University of Cincinnati <br/> (was Student Associate, SRI)
 | <img src="photos/Bru.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/melanie-bru/">Melanie Bru</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
@@ -13,7 +13,7 @@
 | <img src="photos/Irshad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/hassaanirshad">Hassaan Irshad</a> | Computer Scientist <br/> SRI
 | <img src="photos/Kaaniche.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/nesrine-kaaniche-1b37a028">Nesrine Kaaniche</a> | Research Engineer <br/> Telecom SudParis <br/> (was International Fellow, SRI)
 | <img src="photos/Kazmi.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/hasanatkazmi">Hasanat Kazmi</a> | Software Engineer<br/> LinkedIn <br/> (was International Fellow, SRI)
-| <img src="photos/Kim.jpg" width="140px"/>       | <a href="http://www.csl.sri.com/people/kim">Minyoung Kim</a> | Computer Scientist <br/> SRI
+| <img src="photos/Kim.jpg" width="140px"/>       | <a href="http://www.csl.sri.com/people/kim">Minyoung Kim</a> | Senior Computer Scientist <br/> SRI
 | <img src="photos/Kirchner.jpg" width="140px"/>  | <a href="https://www.linkedin.com/in/fkirchner">Florent Kirchner</a> | Head of Laboratory <br/> CEA <br/> (was Postdoctoral Fellow, SRI)
 | <img src="photos/Mason.jpg" width="140px"/>  | <a href="http://www.csl.sri.com/people/mason">Ian Mason</a> | Senior Computer Scientist <br/> SRI
 | <img src="photos/Moore.jpg" width="140px"/>     | <a href="http://thinkmoore.net/">Scott Moore</a> | Member of Technical Staff <br/>  Galois <br/> (was Student Associate, SRI)
@@ -22,7 +22,7 @@
 | <img src="photos/Rajharhia.jpg" width="140px"/> | <a href="https://cs.stanford.edu/people/adityar/">Aditya Rajgarhia</a> | Founder <br/> Instahyre <br/> (was Student Associate, SRI)
 | <img src="photos/Sharif.jpg" width="140px"/>     | <a href="https://www.linkedin.com/pub/hashim-sharif/a2/295/715">Hashim Sharif</a> | Student <br/> University of Illinois, Urbana-Champaign <br/> (was Student Associate, SRI)
 | <img src="photos/Manolis.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/mstamat">Manolis Stamatogiannakis</a> | Student <br/> Vrije University, Amsterdam <br/> (was International Fellow, SRI)
-| <img src="photos/Tariq.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/dawoodtariq">Dawood Tariq</a> | Software Engineer <br/> Microsoft <br/> (was International Fellow, SRI)
+| <img src="photos/Tariq.jpg" width="140px"/>     | <a href="https://www.linkedin.com/in/dawoodtariq">Dawood Tariq</a> | Software Engineer <br/> eBay <br/> (was International Fellow, SRI)
 | <img src="photos/Zaffar.jpg" width="140px"/> | <a href="https://lums.edu.pk/lums_employee/422">Fareed Zaffar</a> | Assistant Professor <br/>  Lahore University of Management Sciences <br/> (was International Fellow, SRI)
 | <img src="photos/Zaman.jpg" width="140px"/> | <a href="https://www.linkedin.com/in/hambudi">Muhammad Zaman</a> | Software Developer <br/> Microsoft <br/> (was Visiting Fellow, SRI)
 | <img src="photos/Zhang.jpg" width="140px"/>     | <a href="http://csc.lsu.edu/~zhang/">Jian Zhang</a> | Associate Professor <br/> Louisiana State University <br/> (was Postdoctoral Fellow, SRI)
