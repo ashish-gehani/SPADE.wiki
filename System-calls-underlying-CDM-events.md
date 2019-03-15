@@ -25,12 +25,14 @@
 |creat()|EVENT_CREATE_OBJECT|
 |pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE <br> and <br> EVENT_UPDATE|
 |rename() <br> renameat()|EVENT_RENAME|
-|tee() <br> splice() <br> vmsplice() <br> init_module() <br> finit_module()|EVENT_OTHER***|
+|tee()|EVENT_TEE|
+|splice()|EVENT_SPLICE|
+|vmsplice()|EVENT_VMSPLICE|
+|init_module()|EVENT_INIT_MODULE|
+|finit_module()|EVENT_FINIT_MODULE|
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None*|
 |kill()**|EVENT_UNIT <br> or <br> EVENT_SIGNAL|
 
 *Interpretation has indirect effect.
 
-**[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events, and signals, are reported.
-
-***No matching event in CDM18.
+**[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events and signals are reported.
