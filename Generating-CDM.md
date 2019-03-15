@@ -1,4 +1,4 @@
-On Ubuntu 14.04, SPADE can be used to generate CDM 19 as follows.
+On Ubuntu 14.04, SPADE can be used to generate CDM 20 as follows.
 
 ---
 
@@ -20,9 +20,9 @@ sudo apt-get install git libaudit-dev auditd pkg-config uthash-dev linux-headers
 
 Download SPADE:
 ```
-wget https://github.com/ashish-gehani/SPADE/archive/tc-e4.zip
-unzip tc-e4.zip
-mv SPADE-tc-e4 SPADE
+wget https://github.com/ashish-gehani/SPADE/archive/tc-e5.zip
+unzip tc-e5.zip
+mv SPADE-tc-e5 SPADE
 ```
 
 ---
@@ -49,8 +49,8 @@ Add access:
 sudo chmod ug+s `which auditctl`
 sudo chmod ug+s `which iptables`
 sudo chmod ug+s `which kmod`
-sudo chown root lib/spadeAuditBridge
-sudo chmod ug+s lib/spadeAuditBridge
+sudo chown root bin/spadeAuditBridge bin/deleteModule
+sudo chmod ug+s bin/spadeAuditBridge bin/deleteModule
 sudo sed -i "s/active = no/active = yes/" /etc/audisp/plugins.d/af_unix.conf
 sudo service auditd restart
 ```
