@@ -32,11 +32,11 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf)|string (as enumerated)|required|
 | | | | | |
 |_Artifact_| | | | |
-| |`subtype`|can be one of: <br> `memory` - for memory addresses <br> `file`, `link`, `directory`, `block device`, `character device` - for filesystem entities <br> `named pipe`, `unnamed pipe`, `unix socket`, `unnamed unix socket pair`, and `unnamed network socket pair` - for inter-process flow <br> `network socket` - for network flows <br> `unknown` - underlying artifact can be of subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, `unnamed network socket pair`, or `unnamed unix socket pair`|string (as enumerated)|required|
+| |`subtype`|can be one of: <br> `memory` - for memory addresses <br> `file`, `link`, `directory`, `block device`, `character device` - for filesystem entities <br> `named pipe`, `unnamed pipe`, `unix socket`, `unix socket pair`, and `network socket pair` - for inter-process flow <br> `network socket` - for network flows <br> `unknown` - underlying artifact can be of subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, `network socket pair`, or `unix socket pair`|string (as enumerated)|required|
 | |`memory address`|only for subtype `memory`, location in memory|integer (in hexadecimal)|optional|
 | |`size`|only for subtype `memory`, length of allocated memory|hexadecimal integer|optional|
-| |`tgid`|only for subtype `memory`, `unnamed pipe`, `unknown`, `unnamed unix socket pair`, or `unnamed network socket pair`, group identifier of threads that share memory or file descriptors|integer|optional|
-| |`time`|only for subtype `memory`, `unnamed pipe`, 'unknown', `unnamed unix socket pair`, or `unnamed network socket pair`, start or seen time of group identifier of threads that share memory or file descriptors|floating point|optional|
+| |`tgid`|only for subtype `memory`, `unnamed pipe`, `unknown`, `unix socket pair`, or `network socket pair`, group identifier of threads that share memory or file descriptors|integer|optional|
+| |`time`|only for subtype `memory`, `unnamed pipe`, 'unknown', `unix socket pair`, or `network socket pair`, start or seen time of group identifier of threads that share memory or file descriptors|floating point|optional|
 | |`path`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, or `unix socket`, location in the local filesystem|string|optional|
 | |`permissions`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, or `unix socket`, filesystem access mode|integer (in octal)|optional|
 | |`version`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `memory`, `unix socket`, or `unknown`, how many times it has been written|integer|optional|
@@ -44,8 +44,8 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`fd`|only for subtype `unknown`, descriptor used to access file|integer|optional|
 | |`read fd`|only for subtype `unnamed pipe`, descriptor used to read pipe|integer|optional|
 | |`write fd`|only for subtype `unnamed pipe`, descriptor used to write pipe|integer|optional|
-| |`fd 0`|only for subtype `unnamed unix socket pair`, and `unnamed network socket pair`, one of the descriptors assigned using `socketpair` system call|integer|optional|
-| |`fd 1`|only for subtype `unnamed unix socket pair`, and `unnamed network socket pair`, one of the descriptors assigned using `socketpair` system call|integer|optional|
+| |`fd 0`|only for subtypes `unix socket pair` and `network socket pair`, descriptor used to access connected socket pair|integer|optional|
+| |`fd 1`|only for subtypes `unix socket pair` and `network socket pair`, descriptor used to access connected socket pair|integer|optional|
 | |`local address`|only for subtype `network socket`, host from which connection originates|dotted octet|optional|
 | |`local port`|only for subtype `network socket`, connection port used at originating host|unsigned<br>short<br>integer|optional|
 | |`remote address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
@@ -60,7 +60,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem|string (as enumerated)|required|
 | | | | | |
 |_WasTriggeredBy_| | | | |
-| |`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `unknown` - underlying operation can be of type `fork`, `clone`, or `execve` <br> `update` - implicit process ownership change <br> `setuid` or `setgid` - explicit process ownership change <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop) <br> `unit dependency` - dependent unit read memory written by another unit <br> `ptrace` - a process modified/controlled by another process <br> `kill` - a process sent a signal to another process |string (as enumerated)|optional|
+| |`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `unknown` - underlying operation can be of type `fork`, `clone`, or `execve` <br> `update` - implicit process ownership change <br> `setuid` or `setgid` - explicit process ownership change <br> `unit` - creation of a [BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) unit (by a program loop) <br> `unit dependency` - dependent unit read memory written by another unit <br> `ptrace` - trace another process <br> `kill` - send signal to another process|string (as enumerated)|optional|
 | |`flags`|only for operation `clone`, clone flags|string|optional|
 | |`request`|only for operation `ptrace`, action performed on the tracee|string|optional|
 | |`signal`|only for operation `kill`, signal sent|integer|optional|
@@ -72,7 +72,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`operation`|can be one of: <br> `create` - file was created <br> `open` - file was opened for writing <br> `write` - data was transferred to memory, file, or network <br> `send` - data was transferred from process to network <br> `connect` - outgoing network connection was established <br> `truncate` - data at end of file was removed <br> `rename (write)` - to new file, after renaming <br> `link (write)` - to new file, after linking <br> `mmap (write)` - to mapped memory <br> `tee (write)` - data copied to pipe <br> `splice (write)` - data transferred to destination <br> `vmsplice` - data mapped to pipe <br> `chmod` - changed file permissions <br> `mprotect` - changed memory protection <br> `unlink` - file was deleted <br> `close` - file was closed|string (as enumerated)|required|
 | |`size`|only for operations `truncate`, `tee (write)`, `splice (write)`, `vmsplice`, `write`, and `send`, number of bytes transferred|long<br>integer|optional|
 | |`mode`|only for operations `chmod`, `open` and `create`, permissions applied to file|integer (in octal)|optional|
-| |`flags`|only for operations `open` and `create`, creation and status flags|string|optional|
+| |`flags`|only for operations `open` and `create`, status or creation flags|string|optional|
 | |`protection`|only for operations `mmap`, and `mprotect`, permissions set for memory location|hexadecimal integer|optional|
 | |`offset`|only for system calls `pwrite`, and `pwritev`, offset in the file where bytes were written|long|optional|
 | |`time`|if known, when the event occurred (in Unix time)|floating<br>point|required|
