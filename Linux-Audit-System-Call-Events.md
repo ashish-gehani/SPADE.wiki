@@ -37,4 +37,4 @@
 | | | |
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None|(Interpretation has indirect effect)|
 
-*[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events and signals are reported.
+*[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) signals are translated into unit events.
