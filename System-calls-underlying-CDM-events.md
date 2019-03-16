@@ -30,9 +30,10 @@
 |vmsplice()|EVENT_VMSPLICE|
 |init_module()|EVENT_INIT_MODULE|
 |finit_module()|EVENT_FINIT_MODULE|
-|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None*|
-|kill()**|EVENT_UNIT <br> or <br> EVENT_SIGNAL|
+|kill()*|EVENT_UNIT <br> or <br> EVENT_SIGNAL|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None**|
 
-*Interpretation has indirect effect.
+*[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) signals are translated into unit events.
 
-**[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) events and signals are reported.
+**Interpretation has indirect effect.
+
