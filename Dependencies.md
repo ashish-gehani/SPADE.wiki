@@ -15,9 +15,9 @@
 |httpcore-4.2.5.jar| [Apache HttpComponents](http://hc.apache.org/) |
 |iris-0.60.jar|[IRIS Reasoner](http://iris-reasoner.org) |
 |iris-parser-0.60.jar|[IRIS Reasoner](http://iris-reasoner.org) |
-|jackson-annotations-2.3.0.jar|[Apache Jena](https://jena.apache.org/)|
-|jackson-core-2.3.3.jar|[Apache Jena](https://jena.apache.org/)|
-|jackson-databind-2.3.3.jar|[Apache Jena](https://jena.apache.org/)|
+|jackson-annotations-2.3.0.jar|[Jackson](https://github.com/FasterXML/jackson)|
+|jackson-core-2.3.3.jar|[Jackson](https://github.com/FasterXML/jackson)|
+|jackson-databind-2.3.3.jar|[Jackson](https://github.com/FasterXML/jackson)|
 |je-7.3.7.jar|[Oracle Berkeley DB](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/downloads/)|
 |jedis-2.9.0.jar|[Jedis](https://github.com/xetorthio/jedis/releases)|
 |jena-arq-3.0.0.jar|[Apache Jena](https://jena.apache.org/)|
