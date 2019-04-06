@@ -70,3 +70,23 @@ On Windows, **SPADE** can be installed using [Cygwin](http://www.cygwin.com/). D
   * `wget` (under the `Web` category)
 
 To use the `ProcMon` reporter for Windows, you will need to download and install [Process Monitor](http://technet.microsoft.com/en-us/sysinternals/bb896645.aspx).
+
+---
+
+### Windows Subsystem for Linux ###
+
+**Ubuntu**
+
+On Ubuntu 16 and onwards, the JDK can be installed with:
+
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java8-installer
+```
+
+In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
+
+```
+sudo apt-get install git pkg-config uthash-dev
+```
