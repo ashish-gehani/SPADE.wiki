@@ -66,5 +66,7 @@ On Windows, **SPADE** can be installed using [Cygwin](http://www.cygwin.com/). D
   * `gcc-core` (under the `Devel` category)
   * `make` (under the `Devel` category)
   * `git` (under the `Devel` category)
+  * `tar` (under the `Base` category)
+  * `wget` (under the `Web` category)
 
 To use the `ProcMon` reporter for Windows, you will need to download and install [Process Monitor](http://technet.microsoft.com/en-us/sysinternals/bb896645.aspx).
