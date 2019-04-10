@@ -34,6 +34,4 @@ The Process Monitor log should contain the following columns which can be select
 * Process ID
 * Parent PID
 
-
-
 The ProcMon reporter will ingest the log file and send provenance information corresponding to the recorded activity to the **SPADE** kernel.
