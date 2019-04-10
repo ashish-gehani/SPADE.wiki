@@ -33,14 +33,11 @@ Other dependencies can be installed as following:
 ```
 sudo dnf install audit fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof uthash-devel
 ```
-
-
 ---
 
+### macOS ###
 
-### Mac OS X ###
-
-If you are using Mac OS X, you will need Git to retrieve the **SPADE** source files.
+If you are using macOS, you will need Git to retrieve the **SPADE** source files.
 
 [Fuse4X](http://fuse4x.github.com/) is required, unless you already have [MacFUSE](http://code.google.com/p/macfuse/) installed.
 
@@ -60,24 +57,11 @@ brew install git pkgconfig Caskroom/cask/osxfuse
 
 ### Windows ###
 
-On Windows, **SPADE** can be installed using [Cygwin](http://www.cygwin.com/). Detailed instructions on setting up Cygwin can be found on its homepage. The following Cygwin packages are required:
-
-  * `gcc` (under the `Devel` category)
-  * `gcc-core` (under the `Devel` category)
-  * `make` (under the `Devel` category)
-  * `git` (under the `Devel` category)
-  * `tar` (under the `Base` category)
-  * `wget` (under the `Web` category)
-
 To use the `ProcMon` reporter for Windows, you will need to download and install [Process Monitor](http://technet.microsoft.com/en-us/sysinternals/bb896645.aspx).
 
----
+**WSL**
 
-### Windows Subsystem for Linux ###
-
-**Ubuntu**
-
-On Ubuntu 16 and onwards, the JDK can be installed with:
+On Windows, **SPADE** can be installed using [WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Select the Ubuntu distribution. Then install the JDK with:
 
 ```
 sudo add-apt-repository ppa:webupd8team/java
@@ -85,8 +69,19 @@ sudo apt-get update
 sudo apt-get install oracle-java8-installer
 ```
 
-In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
+Building **SPADE** also requires [Git](http://git-scm.com) to be installed. It is used to download the source files for compilation. Further, [uthash](https://troydhanson.github.io/uthash/) is also needed. In an Ubuntu shell, these can be installed with:
 
 ```
 sudo apt-get install git pkg-config uthash-dev
 ```
+
+**Cygwin**
+
+Alternatively, **SPADE** can be installed using [Cygwin](http://www.cygwin.com/). Detailed instructions on setting up Cygwin can be found on its homepage. The following Cygwin packages are required:
+
+  * `gcc` (under the `Devel` category)
+  * `gcc-core` (under the `Devel` category)
+  * `make` (under the `Devel` category)
+  * `git` (under the `Devel` category)
+  * `tar` (under the `Base` category)
+  * `wget` (under the `Web` category)
