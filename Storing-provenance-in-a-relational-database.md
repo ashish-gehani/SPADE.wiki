@@ -28,12 +28,23 @@ To use **SPADE** with PostgresSQL, the database must be installed and running. T
 -> add storage PostgreSQL database=spade_pg
 Adding storage PostgreSQL... done
 ```
-This will create a database `spade_pg` in the **SPADE** directory if it does not exist, or use the existing database if it has previously been created. Notice that the username and password are not provided through the command line here. They are automatically loaded from the configuration file `cfg/spade.storage.PostgreSQL.config` which looks like this:
+This will create a database `spade_pg` if it does not exist, or use the existing database if it has previously been created. 
 
+#### Configuration File ####
+Notice that the username and password are not provided through the command line here. They are automatically loaded from the configuration file `cfg/spade.storage.PostgreSQL.config` which looks like this:
 ```
-databaseUsername=john_doe
-databasePassword=12345
+databaseDriver = org.postgresql.Driver
+databaseURLPrefix = jdbc:postgresql://localhost:5432/
+database = spadedb
+databaseUsername = spade
+databasePassword = 12345
+reportingEnabled = false
+bulkUpload = true
+setPrimaryKey = false
+buildSecondaryIndexes = false
+globalTxSize = 1000
 ```
+You can override the parameters in the config file by providing arguments from the command line. The default configuration uses bulk copying, assuming that the database is local with an authorized account for access. To use a remote database, change `bulkUpload` to `false`. In case bulk copying is disabled, the insert operations are batched into transactions of size `globalTxSize`. For data insertions to take effect immediately, set `globalTxSize` to `1`.
 
 The following command will cause **SPADE** to stop sending provenance records to the PostgreSQL database:
 
