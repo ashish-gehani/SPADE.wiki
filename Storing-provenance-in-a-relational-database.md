@@ -1,4 +1,4 @@
-An SQL storage can be added to **SPADE** using the controller, allowing provenance records to be sent to a relational database. The configuration arguments are loaded from `cfg/spade.storage.<database>.config`, or could be overriden through the command line in the form of space-separated key-value pair. If the username or password are not defined, the string literal `null` should be used.
+An SQL storage can be added to **SPADE** using the controller, allowing provenance records to be sent to a relational database. The configuration is loaded from `cfg/spade.storage.<database>.config`. An entry from the file can be overridden by passing `<key>=<value>` as an argument when adding the storage in the controller. If the username or password are not defined, the string literal `null` should be used.
 
 ### H2 ###
 
@@ -31,9 +31,11 @@ Adding storage PostgreSQL... done
 This will create a database `spade_pg` if it does not exist, or use the existing database if it has previously been created. 
 
 #### Configuration File ####
-Notice that the username and password are not provided through the command line here. They are automatically loaded from the configuration file `cfg/spade.storage.PostgreSQL.config` which looks like this:
+
+Note that the username and password are not provided when adding the storage in the **SPADE** controller. They are automatically loaded from the configuration file `cfg/spade.storage.PostgreSQL.config`. This is the default version of the file:
+
 ```
-databaseDriver = org.postgresql.Driver
+databaseDriver=org.postgresql.Driver
 databaseURLPrefix = jdbc:postgresql://localhost:5432/
 database = spadedb
 databaseUsername = spade
@@ -44,7 +46,10 @@ setPrimaryKey = false
 buildSecondaryIndexes = false
 globalTxSize = 1000
 ```
-You can override the parameters in the config file by providing arguments from the command line. The default configuration uses bulk copying, assuming that the database is local with an authorized account for access. To use a remote database, change `bulkUpload` to `false`. In case bulk copying is disabled, the insert operations are batched into transactions of size `globalTxSize`. For data insertions to take effect immediately, set `globalTxSize` to `1`.
+
+_bulkUpload_ is used to accelerate insertion into the database, but requires PostgresSQL to run on the same host as **SPADE** and the PostgresSQL user specified above to have SQL COPY permission. If either of those are not true, `bulkUpload = false` should be used.
+
+If `bulkUpload = false` is used, _globalTxSize_ insertions are batched together into a single transaction. Using `globalTxSize = 1` ensures that each provenance element is visible to queries as soon as it enters the storage (but imposes higher overhead from the increased number of transactions).
 
 The following command will cause **SPADE** to stop sending provenance records to the PostgreSQL database:
 
