@@ -1,4 +1,4 @@
-This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Oracle Java Development Kit (JDK 8) is required to compile **SPADE**. This can be downloaded from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/). Installation instructions for different platforms are given below. 
+This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Open Java Development Kit (OpenJDK 8 or 10) is required to compile **SPADE**. This can be downloaded from [OpenJDK](https://jdk.java.net/archive/). Installation instructions for different platforms are given below. 
 
 ---
 
@@ -9,9 +9,9 @@ This page lists the requirements for setting up **SPADE** on various operating s
 On Ubuntu 14 and onwards, the JDK can be installed with:
 
 ```
-sudo add-apt-repository ppa:webupd8team/java
+sudo add-apt-repository ppa:openjdk-r/ppa
 sudo apt-get update
-sudo apt-get install oracle-java8-installer
+sudo apt-get install openjdk-8-jdk
 ```
 
 In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
@@ -22,11 +22,10 @@ sudo apt-get install auditd fuse git libaudit-dev libfuse-dev linux-headers-`una
 
 **Fedora**
 
-For Fedora 28, use the following commands to install JDK:
+For Fedora 28, use the following commands to install the JDK:
 
 ```
-wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jdk/8u181-b13/96a7b8442fe848ef90c96a2fad6ed6d1/jdk-8u181-linux-x64.rpm"
-sudo dnf install jdk-8u181-linux-x64.rpm
+sudo dnf install java-1.8.0-openjdk-devel
 ```
 
 Other dependencies can be installed as following:
@@ -36,6 +35,14 @@ sudo dnf install audit fuse-devel fuse-libs git iptables kernel-devel-`uname -r`
 ---
 
 ### macOS ###
+
+For macOS, the following commands can be used to install the JDK (if no other JDK already present):
+
+```
+curl -o openjdk-10.0.2_osx-x64_bin.tar.gz https://download.java.net/java/GA/jdk10/10.0.2/19aef61b38124481863b1413dce1855f/13/openjdk-10.0.2_osx-x64_bin.tar.gz
+tar -zxvf openjdk-10.0.2_osx-x64_bin.tar.gz
+sudo mv jdk-10.0.2.jdk /Library/Java/JavaVirtualMachines/
+```
 
 If you are using macOS, you will need Git to retrieve the **SPADE** source files.
 
@@ -64,9 +71,9 @@ To use the `ProcMon` reporter for Windows, you will need to download and install
 On Windows, **SPADE** can be installed using [WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Select the Ubuntu distribution. Then install the JDK with:
 
 ```
-sudo add-apt-repository ppa:webupd8team/java
+sudo add-apt-repository ppa:openjdk-r/ppa
 sudo apt-get update
-sudo apt-get install oracle-java8-installer
+sudo apt-get install openjdk-8-jdk
 ```
 
 Building **SPADE** also requires [Git](http://git-scm.com) to be installed. It is used to download the source files for compilation. Further, [uthash](https://troydhanson.github.io/uthash/) is also needed. In an Ubuntu shell, these can be installed with:
