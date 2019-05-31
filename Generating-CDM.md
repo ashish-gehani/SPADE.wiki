@@ -2,11 +2,11 @@ On Ubuntu 14.04, SPADE can be used to generate CDM 20 as follows.
 
 ---
 
-Install Oracle JDK8:
+Install OpenJDK8:
 ```
-sudo add-apt-repository ppa:webupd8team/java
+sudo add-apt-repository ppa:openjdk-r/ppa
 sudo apt-get update
-sudo apt-get install oracle-java8-installer
+sudo apt-get install openjdk-8-jdk
 ```
 
 ---
