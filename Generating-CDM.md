@@ -13,7 +13,7 @@ sudo apt-get install openjdk-8-jdk
 
 Install Linux dependencies:
 ```
-sudo apt-get install git libaudit-dev auditd pkg-config unzip uthash-dev linux-headers-`uname -r`
+sudo apt-get install git ifupdown libaudit-dev auditd pkg-config unzip uthash-dev linux-headers-`uname -r`
 ```
 
 ---
