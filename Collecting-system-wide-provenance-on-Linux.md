@@ -13,8 +13,8 @@ The first two commands allow users to configure the audit rules and packet filte
 sudo chmod ug+s `which auditctl`
 sudo chmod ug+s `which iptables`
 sudo chmod ug+s `which kmod`
-sudo chown root lib/spadeAuditBridge
-sudo chmod ug+s lib/spadeAuditBridge
+sudo chown root bin/spadeAuditBridge
+sudo chmod ug+s bin/spadeAuditBridge
 ```
 
 To let the above utility access the audit stream, edit the file `/etc/audisp/plugins.d/af_unix.conf` and activate the plugin by changing the line that says
