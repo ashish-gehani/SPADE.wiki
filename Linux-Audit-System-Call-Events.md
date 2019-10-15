@@ -24,6 +24,8 @@
 |sendto() <br> sendmsg()|_WasGeneratedBy_|`send`|
 |unlink() <br> unlinkat()|_WasGeneratedBy_|`unlink`|
 |vmsplice()|_WasGeneratedBy_|`vmsplice`|
+|lseek()|_WasGeneratedBy_|`lseek`|
+|madvise()|_WasGeneratedBy_|`madvise`|
 | | | |
 |execve()|_Used_<br> <br>_WasTriggeredBy_|`load` <br> <br>`execve`|
 |close()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`close`|
