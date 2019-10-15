@@ -15,6 +15,7 @@
 |connect()|EVENT_CONNECT|
 |ftruncate() <br> truncate()|EVENT_TRUNCATE|
 |mprotect()|EVENT_MPROTECT|
+|madvise()|EVENT_OTHER|
 |sendto() <br> sendmsg()|EVENT_SENDMSG|
 |unlink() <br> unlinkat()|EVENT_UNLINK|
 |close()|EVENT_CLOSE|
@@ -24,6 +25,7 @@
 |open() <br> openat()|EVENT_OPEN <br> or <br> EVENT_CREATE_OBJECT|
 |creat()|EVENT_CREATE_OBJECT|
 |pwrite() <br> pwritev() <br> write() <br> writev()|EVENT_WRITE <br> and <br> EVENT_UPDATE|
+|lseek()|EVENT_LSEEK|
 |rename() <br> renameat()|EVENT_RENAME|
 |tee()|EVENT_TEE|
 |splice()|EVENT_SPLICE|
