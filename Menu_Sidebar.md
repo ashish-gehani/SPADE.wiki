@@ -9,8 +9,9 @@
   * [[Creating Prov output|Creating Prov output]]
 * [[Collecting provenance|Collecting provenance]]
   * Across the operating system
-    * [[On Linux|Collecting system-wide provenance on Linux]]
-    * [[On Mac OS X|Collecting system-wide provenance on Mac OS X]]
+    * [[On Linux (with Audit)|Collecting system-wide provenance on Linux with Audit]]
+    * [[On Linux (with CamFlow)|Collecting system-wide provenance on Linux with CamFlow]]
+    * [[On macOS|Collecting system-wide provenance on macOS]]
     * [[On Windows|Collecting system-wide provenance on Windows]]
     * [[On Android|Collecting system-wide provenance on Android]]
   * Limiting collection to a part of the filesystem
