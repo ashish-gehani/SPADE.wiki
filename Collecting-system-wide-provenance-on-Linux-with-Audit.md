@@ -92,4 +92,4 @@ Logs must be sorted by event identifier. This is done automatically during prepr
 Adding reporter Audit... done
 ```
 
-The end of audit log processing is reported in **SPADE**'s log (that is stored in `log/SPADE_<date>-<time>.log`).
+The end of Audit log processing is reported in **SPADE**'s log (that is stored in `log/SPADE_<date>-<time>.log`).
