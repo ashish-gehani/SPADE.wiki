@@ -16,7 +16,7 @@
     * [[On Android|Collecting system-wide provenance on Android]]
   * Limiting collection to a part of the filesystem
     * [[On Linux|Limiting filesystem provenance collection on Linux]]
-    * [[On Mac OS X|Limiting filesystem provenance collection on macOS]]
+    * [[On macOS|Limiting filesystem provenance collection on macOS]]
   * [[From an external application|Collecting provenance from an external application]]
     * [[In a DSL|Reporting provenance in a Domain Specific Language]]
     * [[In Graphviz|Reporting provenance using Graphviz]]
