@@ -76,20 +76,15 @@ Adding reporter Audit... done
 
 ### Using a saved log
 
-Instead of collecting Linux Audit records from the running system, a previously saved log can be used by specifying it with the `inputLog` argument. The hardware architecture of the machine on which the log was generated must be provided with the argument `arch`.
+Instead of collecting Linux Audit records from the running system, a previously saved log can be used by specifying it with the `inputLog` argument. The hardware architecture of the machine on which the log was collected must be x86-64.
 
-Currently, the architecture can only be set to `32` or `64`, to indicate IA-32 or x86-64, respectively. For example, to read records from the file `/tmp/audit.log` from an x86-64 machine, this command can be used to start the reporter in the **SPADE** controller:
+For example, to read records from the file `/tmp/audit.log` collected on an x86-64 machine, this command can be used to start the reporter in the **SPADE** controller:
 
 ```
--> add reporter Audit inputLog=/tmp/audit.log arch=64
+-> add reporter Audit inputLog=/tmp/audit.log
 Adding reporter Audit... done
 ```
 
-Logs must be sorted by event identifier. This is done automatically during preprocessing. If a sorted log is used, the `sortLog` argument can be used to disable sorting:
-
-```
--> add reporter Audit inputLog=/tmp/audit.log arch=64 sortLog=false
-Adding reporter Audit... done
-```
+Logs must be sorted by event identifier. This is done automatically during preprocessing. 
 
 The end of Audit log processing is reported in **SPADE**'s log (that is stored in `log/SPADE_<date>-<time>.log`).
