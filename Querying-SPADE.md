@@ -82,7 +82,7 @@ Other examples:
 
 ```
 -> %name_ends_with_constraint = "name" like '%fox' # To get all names which end with fox
--> %event_id_constraint = "event id" > '1000' and "event id" < '2000' # To get all events between 1000 and 2000
+-> %event_id_constraint = "event id" >= '1000' and "event id" <= '2000' # To get all events between 1000 and 2000
 ```
 
 All constraints can be viewed using the following command:
@@ -99,14 +99,14 @@ A single constraint can be viewed using the following command:
 
 ### Finding vertices or edges ###
 
-The `GetVertex` and `GetEdge` functions find all the provenance vertices or edges, respectively, that have specific properties. The properties are framed as an expression that can be evaluated by the underlying storage(s). A second optional argument to these functions is _limit_, which specifies the maximum number of elements that will be returned.
+The `getVertex` and `getEdge` functions find all the provenance vertices or edges, respectively, in the subject graph that have specific properties. The properties are framed as an expression that can be evaluated by the underlying storage(s). If no constraint is specified then all vertices or edges are returned in the subject graph.
 
 For example, to find at most `10` vertices that have an annotation with key `type` and value `Process`, use the following:
 
 ```
--> type_constraint : type = Process
--> GetVertex(type_constraint, 10)
-Time taken for query: 158 ms
+-> %type_constraint = "type" == 'Process'
+-> $all_processes = $base.getVertex(%type_constraint)
+-> $ten_processes = $all_processes.limit(10)
 ```
 
 ---
