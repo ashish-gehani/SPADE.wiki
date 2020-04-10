@@ -28,10 +28,13 @@ Before you start querying, you have to specify the underlying SPADE storage to c
 ```
 set storage <storage class name>
 ```
+The storage can also be set by writing the storage class name to the file `cfg/spade.client.CommandLine.config`. This file is read when query client is started to set the storage automatically.
+
 For example, 
 ```
 set storage PostgreSQL
 ```
+Doing the above also writes the storage class name to the file `cfg/spade.client.CommandLine.config`.
 
 Now you can starting sending queries, using the following commands inside the query client:
 ```
