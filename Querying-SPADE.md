@@ -68,32 +68,33 @@ Available commands:
 
 _Constraints_ are used to define the properties of vertices and edges that are retrieved during querying. Each constraint has the form:
 ```
-<constraint_name> : <key> <comparison_operator> <value>
+<constraint_name> = [ not ] "<key>" <comparison_operator> '<value>' [ and|or [ not ] "<key>" <comparison_operator> '<value>' ]*
 ```
-where `<constraint_name>` is a label that allows the constraint to be referenced in queries; `<key>` specifies an an annotation key; `<comparison_operator>` defines the relationship that must hold between the specified `<value>` and the value of any annotation with a matching `<key>`. The comparison operators allowed are `=`, `>`, `<`, `>=`, and `<=`.
+where `<constraint_name>` is a label that allows the constraint to be referenced in queries and must be prefixed by `%`; `<key>` specifies an an annotation key; `<comparison_operator>` defines the relationship that must hold between the specified `<value>` and the value of any annotation with a matching `<key>`. The comparison operators allowed are `==`, `!=`, `>`, `<`, `>=`, `<=`, and `like`.
 
-For example, this constraint will limit vertices and edges to ones with annotation `date = 7-20-1969`:
+For example, this constraint will limit vertices and edges to ones with annotation `"pid" == '1'`:
 
 ```
--> moon_landing : date = 7-20-1969
+-> %init_process = "pid" == '1'
 ```
 
 Other examples:
 
 ```
--> process_constraint : type = Process
--> time_constraint : time > 1000
+-> %name_ends_with_constraint = "name" like '%fox' # To get all names which end with fox
+-> %event_id_constraint = "event id" > '1000' and "event id" < '2000' # To get all events between 1000 and 2000
 ```
 
-Constraints are retained and can be reused till the query client exits. The current set can be viewed with:
+All constraints can be viewed using the following command:
 
 ```
--> list constraints
+-> list predicate
 ```
- command to view all of them. 
 
-_Expressions_ combine multiple constraints using Boolean operations `AND` and `OR`.
-
+A single constraint can be viewed using the following command:
+```
+-> dump <constraint_name>
+```
 ---
 
 ### Finding vertices or edges ###
