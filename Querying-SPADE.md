@@ -125,20 +125,19 @@ The `getNeighbor` function find the immediate descendants or ancestors of vertic
 
 ### Finding all paths between vertices ###
 
-The `GetPaths` function lets the user find all paths between two vertices. 
-  * The first argument is the expression specifying the source and destination vertices of the path. It should 
-    contain two constraints joined together by an `AND`. The first should have an annotation key `sourceVertexHash` and the
-    second should have key `destinationVertexHash`. The annotation values should be the source or destination vertex
-    identifiers, respectively.
-  * The second argument specifies the maximum length of path.
+The `getPath` function lets the user find all paths between two vertices. 
+  * The first argument is the expression specifying the source of the path.
+  * The second argument is the expression specifying the destination of the path.
+  * The third argument specifies the maximum length of path.
 
-For example, this will find all paths of length at most `7` from vertex with hash `d2b05ce7777609433f9590717b7cbdf4` to the vertex with hash `4b05c776095b7cbdf477e3390717d2f9`:
+For example, this will find all paths of length at most `7` from vertex with `firefox` as its `name` to the vertex with `/etc/passwd` as its `path`:
 
 ```
--> source_constraint : sourceVertexHash = d2b05ce7777609433f9590717b7cbdf4
--> destination_constraint : destinationVertexHash = 4b05c776095b7cbdf477e3390717d2f9
--> GetPaths(source_constraint AND destination_constraint, 7)
-Time taken for query: 219 ms
+-> %source_constraint = "name" == 'firefox'
+-> %destination_constraint = "path" == '/etc/passwd'
+-> $source_vertices = $base.getVertex(%source_constraint)
+-> $destination_vertices = $base.getVertex(%destination_constraint)
+-> $paths = $base.getPath($source_vertices, $destination_vertices, 7)
 ```
 
 ---
