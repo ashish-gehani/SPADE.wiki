@@ -144,18 +144,18 @@ For example, this will find all paths of length at most `7` from vertex with `fi
 
 ### Retrieving lineage ###
 
-The `GetLineage` function finds the ancestors or descendants of a specific vertex. 
+The `getLineage` function finds the ancestors or descendants of given vertices. 
 
-  * The first argument is the `hash` of the starting vertex for the query.
+  * The first argument is the expression specifying the source of the lineage.
   * The second argument specifies the maximum number of levels of the graph that should be returned.
-  * The third argument is (any prefix of) either `ancestors` or `descendants`, used to indicate the direction of traversal.
+  * The third argument is (any prefix of) either `ancestors`, `descendants` or `both`, used to indicate the direction of traversal.
 
-For example, this query will find `5` levels of descendants, starting from the vertex with hash `79b957b0c706c4b7df457e390731d2f7`:
+For example, this query will find `5` levels of descendants, starting from the vertex with `firefox` as its `name`:
 
 ```
--> root_constraint : hash = 79b957b0c706c4b7df457e390731d2f7
--> GetLineage(root_constraint, 5, d)
-Time taken for query: 458 ms
+-> %root_constraint = "name" == 'firefox'
+-> $root_vertices = $base.getVertex(%root_constraint)
+-> $lineage = $base.getLineage($root_vertices, 5, 'ancestors')
 ```
 
 ---
