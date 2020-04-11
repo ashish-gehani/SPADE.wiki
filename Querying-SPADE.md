@@ -113,20 +113,12 @@ For example, to find at most `10` vertices that have an annotation with key `typ
 
 ### Finding children or parents ###
 
-The `GetChildren` and `GetParents` functions find the immediate descendants or ancestors, respectively, of a given vertex. The expression provided as an argument defines starting vertex, whose parents or children will be retrieved. For `GetChildren`, a constraint for annotation `parentVertexHash` must be provided; for `GetParents`, the constraint must specify the annotation `childVertexHash`. For example:
+The `getNeighbor` function find the immediate descendants or ancestors of vertices in a given graph with respect to a subject graph. The expression provided as the first argument defines starting vertices, whose parents or children will be retrieved. An example that gets all the processes that were created by the `firefox` process i.e. the `descendants` of a vertex whose `name` is `firefox`:
 
 ```
--> child_constraint : parentVertexHash = 9fd2e948b31d0d0cb41259da548deaed
--> GetChildren(child_constraint)
-Time taken for query: 13 ms
-```
-
-To limit the number of elements returned, an optional second argument can be provided. In this example, the number of parents is limited to `10`:
-
-```
--> parent_constraint : childVertexHash = 259de4dae9a54d831d0d0cb29ed418bf
--> GetParents(parent_constraint, 10)
-Time taken for query: 21 ms
+-> %firefox_constraint = "name" == 'firefox'
+-> $firefox_vertices = $base.getVertex(%firefox_constraint)
+-> $firefox_children_vertices = $base.getNeighbor($firefox_vertices, 'descendants')
 ```
 
 ---
