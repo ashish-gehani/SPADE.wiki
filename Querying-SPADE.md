@@ -162,13 +162,20 @@ For example, this query will find `5` levels of descendants, starting from the v
 
 ### Exporting results ###
 
-The result of a query is displayed in the client. However, it can also be exported in [Graphviz](http://www.graphviz.org/) DOT format. The `export` command specifies the file in which to store the result of the next query. For example:
+The result of all queries are displayed in the client. However, the result any query can be exported to a file by first executing the following command:
 
 ```
--> export > /tmp/galileo_lineage.dot
--> test_constraint : hash = bbb2000cc6dd443ff155e99937777777
--> GetLineage(test_constraint, 3, a)
-Output exported to file /tmp/galileo_lineage.dot
+-> export > /tmp/will_write_result_of_next_command_here
+```
+
+A graph can also be exported in [Graphviz](http://www.graphviz.org/) DOT format. For example:
+
+```
+-> %test_constraint = "name" == 'galileo'
+-> $test_vertices = $base.getVertex(%test_constraint)
+-> export > /tmp/galileo.dot
+-> visualize force $test_vertices
+Output exported to file /tmp/galileo.dot
 ```
 
 ---
