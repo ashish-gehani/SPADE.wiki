@@ -56,10 +56,9 @@ Note that the [Open Provenance Model (OPM)](http://eprints.ecs.soton.ac.uk/21449
 
 Using the **SPADE** query client (invoked with `spade query`), the graph of the provenance of the `root process` (which has a `vertexId` of `1`) can be retrieved:
 ```
--> c1 : id = 1
+-> $c1_lineage_limit_10 = $base.getLineage($base.getVertex("id" == '1'), 100, 'ancestors').limit(10)
 -> export > /tmp/ancestors.dot
--> GetLineage(c1, 100, ancestors, 10)
-Time taken for query: 389 ms
+-> visualize force $c1_lineage_limit_10
 Output exported to file /tmp/ancestors.dot
 ```
 
@@ -74,9 +73,9 @@ The file `/tmp/ancestors.dot` is in [Graphviz](http://www.graphviz.org) format. 
 Similarly, the graph in which the same vertex is part of the provenance can be retrieved with:
 
 ```
+-> $c1_lineage_limit_10_desc = $base.getLineage($base.getVertex("id" == '1'), 100, 'descendants').limit(10)
 -> export > /tmp/descendants.dot
--> GetLineage(c1, 100, descendants, 10)
-Time taken for query: 560 ms
+-> visualize force $c1_lineage_limit_10_desc
 Output exported to file /tmp/descendants.dot
 ```
 
