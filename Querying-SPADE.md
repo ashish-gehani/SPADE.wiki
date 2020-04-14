@@ -36,31 +36,7 @@ set storage PostgreSQL
 ```
 Doing the above also writes the storage class name to the file `cfg/spade.client.CommandLine.config`.
 
-Now you can starting sending queries, using the following commands inside the query client:
-```
-Available commands:
-	functions:
-		GetVertex(expression [, limit])
-		GetEdge(expression [, limit])
-		GetChildren(expression [, limit])
-		GetParents(expression [, limit])
-		GetLineage(expression, maxDepth, direction)
-		GetPaths(expression, maxLength)
-	expression:
-		<constraint_name> [<boolean_operator> <constraint_name> ...]
-	constraint creation:
-		<constraint_name> : <key> <comparison_operator> <value>
-	comparison operators:
-		= | > | < | >= | <=
-	boolean operators:	
-		AND | OR	
-	direction:	
-		a[ncestors] | d[escendants]
-	export > <path_to_file_for_next_query>	
-	list constraints
-	exit
-
-```
+Now you can starting sending queries, using the commands mentioned [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md) inside the query client.
 
 ---
 
