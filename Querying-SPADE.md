@@ -38,6 +38,8 @@ Doing the above also writes the storage class name to the file `cfg/spade.client
 
 Now you can starting sending queries, using the commands mentioned [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md) inside the query client.
 
+Type `exit` to quit the query client.
+
 ---
 
 ### Specifying query constraints ###
