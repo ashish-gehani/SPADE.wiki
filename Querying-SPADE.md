@@ -71,7 +71,7 @@ This constraint will match elements that contain the annotation `name` and a val
 This constraint matches elements that have an annotation `event id` with a value in the numeric range that starts at `1000` and ends at `2000`:
 
 ```
--> %events_1-2k = "event id" >= '1000' and "event id" <= '2000'
+-> %events_1k_to_2k = "event id" >= '1000' and "event id" <= '2000'
 ```
 
 Currently defined constraints can be viewed with:
