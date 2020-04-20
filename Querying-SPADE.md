@@ -108,7 +108,10 @@ To retrieve at most `10` such vertices, use:
 
 ### Finding parents or children ###
 
-`getNeighbor` finds the immediate ancestors or descendants of a set of vertices in a given graph. Its first argument is an expression that defines a set of starting vertices. The second argument can be `ancestors` to find parents, or `descendants` to find children.
+`getNeighbor` finds the immediate ancestors or descendants of a set of vertices in a given graph. It takes two arguments:
+
+  * an expression that defines a set of initial vertices, and
+  * `ancestors` to find parents, or `descendants` to find children.
 
 For example, to find all the processes (and threads) created by `firefox` in the global `$base` graph:
 
@@ -141,11 +144,11 @@ For example, all paths of length at most `7` from vertices with `firefox` (as th
 
 ### Retrieving lineage ###
 
-`getLineage` finds the ancestors or descendants of given vertices. 
+`getLineage` finds the ancestors or descendants of given vertices. It takes three arguments:
 
-  * The first argument is an expression specifying the sources of the lineage.
-  * The second argument specifies the maximum number of levels that should be retrieved.
-  * The third argument is (any prefix of) either `ancestors`, `descendants` or `both`. It indicates the direction of traversal.
+  * an expression specifying the sources of the lineage.
+  * a natural number specifying the maximum number of levels that should be retrieved.
+  * (any prefix of) either `ancestors`, `descendants` or `both`. It indicates the direction of traversal.
 
 For example, this query will find `5` levels of descendants, starting from the vertices with `firefox` as their `name`:
 
