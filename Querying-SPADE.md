@@ -85,6 +85,12 @@ The expression that a constraint is currently bound to can seen with:
 -> dump <constraint_name>
 ```
 
+For example, the constraint `%init_process` (defined above) can be seen with:
+```
+-> dump %init_process
+(pid == 1)
+```
+
 ---
 
 ### Finding vertices or edges ###
