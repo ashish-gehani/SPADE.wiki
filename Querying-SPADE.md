@@ -24,6 +24,8 @@ SPADE 3.0 Query Client
 ->
 ```
 
+Complete help for the query client can be printed using the command `help`. 
+
 The SPADE storage that is to be queried can be specified using the command:
 
 ```
