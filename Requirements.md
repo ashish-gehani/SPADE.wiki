@@ -6,7 +6,7 @@ This page lists the requirements for setting up **SPADE** on various operating s
 
 **Ubuntu**
 
-On Ubuntu 14 and onwards, the JDK can be installed with:
+On Ubuntu 18, the JDK can be installed with:
 
 ```
 sudo add-apt-repository -y ppa:openjdk-r/ppa
@@ -17,7 +17,7 @@ sudo apt-get install -y openjdk-8-jdk
 In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
 
 ```
-sudo apt-get install auditd fuse git ifupdown libaudit-dev libfuse-dev linux-headers-`uname -r` lsof pkg-config unzip uthash-dev
+sudo apt-get install auditd fuse git ifupdown libaudit-dev libfuse-dev linux-headers-`uname -r` lsof pkg-config unzip uthash-dev curl cmake clang
 ```
 
 **Fedora**
