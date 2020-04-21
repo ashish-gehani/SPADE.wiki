@@ -57,3 +57,30 @@ The following command will cause **SPADE** to stop sending provenance records to
 -> remove storage PostgreSQL
 Shutting down storage PostgreSQL... done
 ```
+
+---
+
+### Quickstep ###
+
+To use **SPADE** with Quickstep, the database server must be installed and running. This could be done by executing the script `bin/installQuickstep`. After successful installation, a Quickstep database can be started in the background using the following command:
+
+```
+./bin/startQuickstep /tmp/quickstep-database &
+```
+
+The command above creates the directory `/tmp/quickstep-database` if it does not exist and starts the server at port `3000`, by default. If the directory `/tmp/quickstep-database` already exists then it must a directory which was previously a Quickstep database directory.
+
+The following command can be used in the **SPADE** controller to store provenance in a Quickstep database:
+
+```
+-> add storage Quickstep
+Adding storage Quickstep... done
+```
+This will connect to a Quickstep database running at `serverIP` and `serverPort` in the configuration file at `cfg/spade.storage.Quickstep.config`. All other configuration parameters are explained in `cfg/spade.storage.Quickstep.config`.
+
+The following command will cause **SPADE** to stop sending provenance records to the Quickstep database:
+
+```
+-> remove storage Quickstep
+Shutting down storage Quickstep... done
+```
