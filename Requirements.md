@@ -22,7 +22,7 @@ sudo apt-get install auditd fuse git ifupdown libaudit-dev libfuse-dev linux-hea
 
 **Fedora**
 
-For Fedora 28, use the following commands to install the JDK:
+For Fedora 31, use the following commands to install the JDK:
 
 ```
 sudo dnf install java-1.8.0-openjdk-devel
@@ -30,7 +30,7 @@ sudo dnf install java-1.8.0-openjdk-devel
 
 Other dependencies can be installed as following:
 ```
-sudo dnf install audit fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof uthash-devel
+sudo dnf install audit fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof uthash-devel curl cmake clang
 ```
 ---
 
