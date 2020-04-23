@@ -22,13 +22,16 @@ Shutting down storage H2... done
 
 ### PostgreSQL ###
 
-To use **SPADE** with PostgresSQL, the database must be installed and running. This could be done by executing the script `bin/installPostgres`. After successful execution of this script, PostgreSQL is installed and started, and a database `spadedb` is created by the user `spade`. The following command can be used in the **SPADE** controller to store provenance in a PostrgreSQL database:
+To use **SPADE** with PostgresSQL, the database must be installed and running. This can be effected with `bin/installPostgres`. After PostgreSQL is installed, and a database `spadedb` is created by the user `spade`.
+
+
+To store provenance in a PostgreSQL database named `spade_pg`, use this in the **SPADE** controller:
 
 ```
 -> add storage PostgreSQL database=spade_pg
 Adding storage PostgreSQL... done
 ```
-This will create a database `spade_pg` if it does not exist, or use the existing database if it has previously been created. 
+This will create the database `spade_pg` if it does not exist, or use the existing database if it had previously been created.
 
 #### Configuration File ####
 
@@ -62,21 +65,22 @@ Shutting down storage PostgreSQL... done
 
 ### Quickstep ###
 
-To use **SPADE** with Quickstep, the database server must be installed and running. This could be done by executing the script `bin/installQuickstep`. After successful installation, a Quickstep database can be started in the background using the following command:
+To use **SPADE** with Quickstep, the database server must be installed and running. This can be effected with `bin/installQuickstep`. After Quickstep is installed, the database can be started in the background with:
 
 ```
 ./bin/startQuickstep /tmp/quickstep-database &
 ```
 
-The command above creates the directory `/tmp/quickstep-database` if it does not exist and starts the server at port `3000`, by default. If the directory `/tmp/quickstep-database` already exists then it must a directory which was previously a Quickstep database directory.
+The command above creates the directory `/tmp/quickstep-database` if it does not exist and starts the server on port `3000`, by default. If the directory `/tmp/quickstep-database` already exists, it must a directory that was previously created by Quickstep.
 
-The following command can be used in the **SPADE** controller to store provenance in a Quickstep database:
+To store provenance in a Quickstep database, use this in the **SPADE** controller:
 
 ```
 -> add storage Quickstep
 Adding storage Quickstep... done
 ```
-This will connect to a Quickstep database running at `serverIP` and `serverPort` in the configuration file at `cfg/spade.storage.Quickstep.config`. All other configuration parameters are explained in `cfg/spade.storage.Quickstep.config`.
+
+This will connect the **SPADE** Kernel to the Quickstep database specified in the configuration file `cfg/spade.storage.Quickstep.config`. In particular, the database needs to be running on the host `serverIP` at port `serverPort` specified.
 
 The following command will cause **SPADE** to stop sending provenance records to the Quickstep database:
 
