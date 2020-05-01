@@ -2,7 +2,7 @@ An SQL storage can be added to **SPADE** using the controller, allowing provenan
 
 ### H2 ###
 
-**SPADE** includes the H2 embedded SQL library. The following command can be used in the **SPADE** controller to store provenance in an H2 SQL database:
+**SPADE** includes the [H2](https://www.h2database.com) embedded SQL library. The following command can be used in the **SPADE** controller to store provenance in an H2 SQL database:
 
 ```
 -> add storage H2 database=/tmp/sql/spade.sql_db databasePassword=null
@@ -22,7 +22,7 @@ Shutting down storage H2... done
 
 ### PostgreSQL ###
 
-To use **SPADE** with PostgresSQL, the database must be installed and running. This can be effected with `bin/installPostgres`. After PostgreSQL is installed, and a database `spadedb` is created by the user `spade`.
+To use **SPADE** with [PostgresSQL](https://www.postgresql.org), the database must be installed and running. This can be effected with `bin/installPostgres`. After PostgreSQL is installed, and a database `spadedb` is created by the user `spade`.
 
 
 To store provenance in a PostgreSQL database named `spade_pg`, use this in the **SPADE** controller:
@@ -65,7 +65,7 @@ Shutting down storage PostgreSQL... done
 
 ### Quickstep ###
 
-To use **SPADE** with Quickstep, the database server must be installed and running. This can be effected with `bin/installQuickstep`. After Quickstep is installed, the database can be started in the background with:
+To use **SPADE** with [Quickstep](https://quickstep.cs.wisc.edu), the database server must be installed and running. This can be effected with `bin/installQuickstep`. After Quickstep is installed, the database can be started in the background with:
 
 ```
 ./bin/startQuickstep /tmp/quickstep-database &
