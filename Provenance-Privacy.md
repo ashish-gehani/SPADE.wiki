@@ -37,7 +37,9 @@ To use the transformer, execute the following on the control client:
 
 `add transformer ABE [encryptionLevel={low,medium,high}]`
 
-'keysDirectory' contains the master public key for encryption and the secret keys used in decryption. One line in the file contains the encryption level, followed by a comma-separated list of annotations to encrypt/decrypt.
+'keysDirectory' contains the master public key for encryption and the secret keys used in decryption. One line in the file contains the encryption level, followed by a comma-separated list of annotations to encrypt/decrypt. Each annotation could be followed by the names of custom code handlers for encryption and decryption in square brackets like this:
+`<annotation_name>[encryptionHandler:decryptionHandler]`.
+In the absence of these code handlers, the annotation would be encrypted/decrypted with the default strategy.
 
 The various settings of the encryption process could be defined in the config file `spade.transformer.ABE.config` whose structure is as follows:
 
@@ -78,24 +80,12 @@ keysDirectory=cfg/keys/attributes
 
 
 low
-
-cwd, remote address, path, time
-
+cwd,fsgid,fsuid,sgid,suid,remote address[encryptIpAddress:decryptIpAddress],path[encryptPath:decryptPath],time[encryptTime:decryptTime]
 
 medium
-
-Process=command line
-
-Artifact=remote address,path
-
-Edge=time,size
-
+command line,uid,gid,remote address[encryptIpAddress:decryptIpAddress],path[encryptPath:decryptPath],time[encryptTime:decryptTime],size
 
 high
+name,euid,remote address[encryptIpAddress:decryptIpAddress],path[encryptPath:decryptPath],time[encryptTime:decryptTime],operation
 
-Process=name
-
-Artifact=remote address,path
-
-Edge=time,operation
 ```
