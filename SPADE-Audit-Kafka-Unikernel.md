@@ -17,7 +17,6 @@ Following is the list of files required to build a jar to store provenance in Ka
 | cfg/spade.storage.Kafka.avsc|[GPL-3.0](https://github.com/ashish-gehani/SPADE/blob/master/LICENSE)|
 | cfg/spade.storage.Kafka.config|[GPL-3.0](https://github.com/ashish-gehani/SPADE/blob/master/LICENSE)|
 | cfg/spade.storage.kafka.ServerWriter.config|[GPL-3.0](https://github.com/ashish-gehani/SPADE/blob/master/LICENSE)|
-| lib/avro-1.8.1.jar|[GPL-3.0](https://github.com/ashish-gehani/SPADE/blob/master/LICENSE)|
 | lib/avro-1.8.1.jar | [Apache License 2.0](https://avro.apache.org/) |
 | lib/commons-codec-1.10.jar | [Apache License 2.0](http://commons.apache.org/proper/commons-codec/) |
 | lib/commons-io-2.6.jar | [Apache License 2.0](https://commons.apache.org/proper/commons-io/download_io.cgi) |
