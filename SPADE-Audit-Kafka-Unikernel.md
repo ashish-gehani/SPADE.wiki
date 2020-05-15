@@ -29,7 +29,6 @@ Following is the list of files required to build a jar to store provenance in Ka
 | lib/leveldbjni-all-1.8.jar | [BSD 3-Clause "New" or "Revised" License](https://github.com/google/leveldb/blob/master/LICENSE) |
 | lib/org.json-20120521.jar | [MIT License](https://github.com/stleary/JSON-java/blob/master/LICENSE) |
 | lib/slf4j-api-1.7.30.jar | [MIT License](http://www.slf4j.org/license.html) |
-| src/atest/Main.java|[GPL-3.0](https://github.com/ashish-gehani/SPADE/blob/master/LICENSE)|
 | src/spade/client/QueryMetaData.java|[GPL-3.0](https://github.com/ashish-gehani/SPADE/blob/master/LICENSE)|
 | src/spade/core/AbstractAnalyzer.java|[GPL-3.0](https://github.com/ashish-gehani/SPADE/blob/master/LICENSE)|
 | src/spade/core/AbstractEdge.java|[GPL-3.0](https://github.com/ashish-gehani/SPADE/blob/master/LICENSE)|
