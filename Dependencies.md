@@ -20,8 +20,9 @@
 |iris-parser-0.60.jar|[IRIS Reasoner](http://iris-reasoner.org)|[LGPL License](http://www.iris-reasoner.org/license/)|
 |jackson-annotations-2.3.0.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jackson-core-2.3.3.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
+|jackson-core-asl-1.9.13.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0 or LGPL 2.1](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jackson-databind-2.3.3.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
-|jackson-mapper-asl-1.9.13.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
+|jackson-mapper-asl-1.9.13.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0 or LGPL 2.1](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |je-7.3.7.jar|[Oracle Berkeley DB](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/downloads/)|[Apache License 2.0](https://www.oracle.com/downloads/licenses/berkeleydb-jeoslicense.html)|
 |jedis-2.9.0.jar|[Jedis](https://github.com/xetorthio/jedis/releases)|[MIT License](https://github.com/xetorthio/jedis/blob/master/LICENSE.txt)|
 |jena-arq-3.0.0.jar|[Apache Jena](https://jena.apache.org/)|[Apache License 2.0](https://jena.apache.org/)|
