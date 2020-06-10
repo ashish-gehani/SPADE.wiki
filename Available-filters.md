@@ -2,6 +2,20 @@
 
 ---
 
+### AddAnnotation
+
+This filter can be used to add annotation(s) to all vertices and edges that pass through it. If the annotation already existed then it is replaced.
+
+The filter can be added using **SPADE**'s controller: 
+```
+-> add filter AddAnnotation position=1 host=spade-host
+Adding filter AddAnnotation... done
+````
+
+The command above will add the filter which will add the annotation key `host` with annotation value `spade-host` to vertices and edges.
+
+---
+
 ### Blacklist
 
 This filter is used to exclude files (based on their name) from being committed to persistent storage. The regular expression for matching filenames should be specified in `cfg/spade.filter.Blacklist.config`. 
