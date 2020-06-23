@@ -17,7 +17,7 @@ sudo chown root bin/spadeAuditBridge
 sudo chmod ug+s bin/spadeAuditBridge
 ```
 
-To let the above utility access the audit stream, edit the file `/etc/audisp/plugins.d/af_unix.conf` and activate the plugin by changing the line that says
+To let the above utility access the audit stream, edit the file `/etc/audisp/plugins.d/af_unix.conf` on Ubuntu or `/etc/audit/plugins.d/af_unix.conf` on Fedora and activate the plugin by changing the line that says
 
 ```
 active = no
