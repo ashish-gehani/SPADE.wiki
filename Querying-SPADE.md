@@ -95,12 +95,6 @@ For example, the constraint `%init_process` (defined above) can be seen with:
 
 ---
 
-### Querying the whole graph ###
-
-The whole graph in the storage can be accessed by the graph variable name `$base`. The name `$base` is reserved and cannot be redefined, reassigned, updated or erased. 
-
----
-
 ### Finding vertices or edges ###
 
 The `getVertex` and `getEdge` functions find all the provenance vertices or edges, respectively, in a particular graph that have specific properties. The properties are framed as an expression that can be evaluated by the underlying storage(s). If a constraint is not specified, all vertices or edges in the graph will be returned.
@@ -111,6 +105,8 @@ For example, this will find vertices that have an annotation with key `type` and
 -> %only_processes = "type" == 'Process'
 -> $all_processes = $base.getVertex(%only_processes)
 ```
+
+`$base` is a special variable that represents the entire graph.
 
 To retrieve at most `10` such vertices, use:
 
