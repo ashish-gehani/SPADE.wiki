@@ -1,4 +1,4 @@
-This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Open Java Development Kit (OpenJDK 8 or 10) is required to compile **SPADE**. This can be downloaded from [OpenJDK](https://jdk.java.net/archive/). Installation instructions for different platforms are given below. 
+This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Open Java Development Kit (OpenJDK 8 or later) is required to compile **SPADE**. This can be downloaded from [OpenJDK](https://jdk.java.net/archive/). Installation instructions for different platforms are given below. 
 
 ---
 
