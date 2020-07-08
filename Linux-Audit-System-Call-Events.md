@@ -7,6 +7,8 @@
 |fork() <br> vfork()|_WasTriggeredBy_|`fork`|
 |setuid() <br> setreuid() <br> setresuid() <br> setfsuid()|_WasTriggeredBy_|`setuid`|
 |setgid() <br> setregid() <br> setresgid() <br> setfsgid()|_WasTriggeredBy_|`setgid`|
+|setns()|_WasTriggeredBy_|`setns`|
+|unshare()|_WasTriggeredBy_|`unshare`|
 |exit() <br> exit_group()|_WasTriggeredBy_|`exit`|
 |kill()*|_WasTriggeredBy_|`unit` <br> __or__ <br> `unit dependency` <br> __or__ <br> `kill`|
 |ptrace()|_WasTriggeredBy_|`ptrace`|
@@ -37,6 +39,6 @@
 |pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`write` <br> <br> `update`|
 |rename() <br> renameat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename (read)` <br> <br> `rename (write)` <br> <br> `rename`|
 | | | |
-|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None|(Interpretation has indirect effect)|
+|bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair() <br> pivot_root() <br> chroot() <br> chdir() <br> fchdir()|None|(Interpretation has indirect effect)|
 
 *[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) signals are translated into unit events.
