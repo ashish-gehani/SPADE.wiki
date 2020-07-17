@@ -41,6 +41,12 @@ The CamFlow reporter can be started using **SPADE**'s controller:
 Adding reporter CamFlow... done
 ```
 
+CamFlow provenance generation can be enabled with:
+
+```
+> camflow -a true
+```
+
 ---
 
 ### Saving the CamFlow records
