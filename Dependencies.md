@@ -40,6 +40,7 @@
 |mysql-connector-java-5.1.38-bin.jar|[MySQL Connector/J](https://downloads.mysql.com/archives/c-j/)|[GPLv2](https://github.com/mysql/mysql-connector-j/blob/release/8.0/LICENSE)|
 |neo4j-community-3.4.4|[Neo4j](https://neo4j.com/)|[GPLv3](https://neo4j.com/licensing/)|
 |OoaBFilter_commit_31792eb.jar|[Opposite of a BloomFilter](https://github.com/jmhodges/opposite_of_a_bloom_filter/tree/31792eb58e55d67e7f8d7373f1b055a990241cb5)|[MIT License](https://github.com/jmhodges/opposite_of_a_bloom_filter/blob/master/LICENSE)|
+|opencsv-2.3.jar|[Opencsv](http://opencsv.sourceforge.net/)|[Apache License 2.0](http://opencsv.sourceforge.net/licenses.html)|
 |org.json-20120521.jar|[JSON-java](https://github.com/stleary/JSON-java)|[MIT License](https://github.com/stleary/JSON-java/blob/master/LICENSE)|
 |postgresql-9.4.1212.jar|[PostgreSQL JDBC Driver](https://jdbc.postgresql.org)|[BSD 2-Clause "Simplified" License](https://github.com/pgjdbc/pgjdbc/blob/master/LICENSE)|
 |restfb-1.6.14.jar|[RestFB](http://restfb.com)|[MIT License](https://restfb.com/)|
