@@ -1,4 +1,4 @@
-This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Open Java Development Kit (OpenJDK 8 or later) is required to compile **SPADE**. This can be downloaded from [OpenJDK](https://jdk.java.net/archive/). Installation instructions for different platforms are given below. 
+This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Open Java Development Kit (OpenJDK 11, 12, 13, or 14) is required to compile **SPADE**. This can be downloaded from [OpenJDK](https://jdk.java.net/archive/). Installation instructions for different platforms are given below. 
 
 ---
 
@@ -11,7 +11,7 @@ On Ubuntu 18, the JDK can be installed with:
 ```
 sudo add-apt-repository -y ppa:openjdk-r/ppa
 sudo apt-get update
-sudo apt-get install -y openjdk-8-jdk
+sudo apt-get install -y openjdk-11-jdk
 ```
 
 In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
@@ -25,7 +25,7 @@ sudo apt-get install auditd fuse git ifupdown libaudit-dev libfuse-dev linux-hea
 For Fedora 31, use the following commands to install the JDK:
 
 ```
-sudo dnf install java-1.8.0-openjdk-devel
+sudo dnf install java-11-openjdk-devel.x86_64
 ```
 
 Other dependencies can be installed as following:
@@ -39,9 +39,9 @@ sudo dnf install audit fuse-devel fuse-libs git iptables kernel-devel-`uname -r`
 For macOS, the following commands can be used to install the JDK (if no other JDK already present):
 
 ```
-curl -o openjdk-10.0.2_osx-x64_bin.tar.gz https://download.java.net/java/GA/jdk10/10.0.2/19aef61b38124481863b1413dce1855f/13/openjdk-10.0.2_osx-x64_bin.tar.gz
-tar -zxvf openjdk-10.0.2_osx-x64_bin.tar.gz
-sudo mv jdk-10.0.2.jdk /Library/Java/JavaVirtualMachines/
+curl -o openjdk-11.0.2_osx-x64_bin.tar.gz https://download.java.net/java/GA/jdk11/9/GPL/openjdk-11.0.2_osx-x64_bin.tar.gz
+tar -zxvf openjdk-11.0.2_osx-x64_bin.tar.gz
+sudo mv jdk-11.0.2.jdk /Library/Java/JavaVirtualMachines/
 ```
 
 If you are using macOS, you will need Git to retrieve the **SPADE** source files.
@@ -73,7 +73,7 @@ On Windows, **SPADE** can be installed using [WSL](https://docs.microsoft.com/en
 ```
 sudo add-apt-repository ppa:openjdk-r/ppa
 sudo apt-get update
-sudo apt-get install openjdk-8-jdk
+sudo apt-get install openjdk-11-jdk
 ```
 
 Building **SPADE** also requires [Git](http://git-scm.com) to be installed. It is used to download the source files for compilation. Further, [uthash](https://troydhanson.github.io/uthash/) is also needed. In an Ubuntu shell, these can be installed with:
