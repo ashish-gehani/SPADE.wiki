@@ -24,7 +24,11 @@ SPADE 3.0 Query Client
 ->
 ```
 
-Complete help for the query client can be printed using the command `help`. 
+Help for the query client can be printed using the command:
+
+```
+help [ all | control | constraint | graph | env ] 
+```
 
 The SPADE storage that is to be queried can be specified using the command:
 
@@ -47,6 +51,8 @@ set storage Neo4j
 Querying can then commence using the commands described [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md).
 
 Use `exit` to leave the query client.
+
+When the query client is started it reads the query commands in the file `cfg/spade.client.CommandLine.config` and tries to execute them first. Also, when the query client is properly exited the current query environment state is saved to the file `cfg/spade.client.CommandLine.config`, by overwriting it, in the form of query commands so that state is automatically restored when query client is started again. Query environment state involves the storage, environment variables, and etc. when query client is exited.
 
 ---
 
@@ -95,6 +101,40 @@ For example, the constraint `%init_process` (defined above) can be seen with:
 
 ---
 
+### Environment variables ###
+
+These are predefined variables which can be used in place of certain parameters for other query commands. At the moment, there are only two environment variables supported: a) `maxDepth`, and b) `limit`.
+
+All supported environment variables can be listed using the command:
+
+```
+list env
+```
+
+If the parameter `maxDepth` for path and lineage queries is not defined then the environment variable `maxDepth` is looked up to get the value for that parameter.
+
+If the parameter `limit` for limit query is not defined then the environment variable `limit` is looked up to get the value for that parameter.
+
+The environment variables can be set, unset, and printed using the commands:
+
+```
+-> env set maxDepth 10   # Setting the value 10 for the variable maxDepth
+OK
+
+-> env set limit 20      # Setting the value 20 for the variable limit
+OK
+
+-> env unset maxDepth    # Removes the value 10 (set above) for the variable maxDepth
+OK
+
+-> env print limit       # Prints the value 20 for the variable limit
+20
+
+-> env print maxDepth    # Prints UNSET because the value for maxDepth was unset above
+UNSET
+```
+---
+
 ### Finding vertices or edges ###
 
 The `getVertex` and `getEdge` functions find all the provenance vertices or edges, respectively, in a particular graph that have specific properties. The properties are framed as an expression that can be evaluated by the underlying storage(s). If a constraint is not specified, all vertices or edges in the graph will be returned.
@@ -120,7 +160,7 @@ To retrieve at most `10` such vertices, use:
 
 `getNeighbor` finds the immediate ancestors or descendants of a set of vertices in a given graph. It takes two arguments:
 
-  * an expression that defines a set of initial vertices, and
+  * a graph variable/expression that defines a set of initial vertices, and
   * `ancestors` to find parents, or `descendants` to find children.
 
 For example, to find all the processes (and threads) created by `firefox` in the global `$base` graph:
@@ -135,10 +175,11 @@ For example, to find all the processes (and threads) created by `firefox` in the
 
 ### Finding all paths between vertices ###
 
-`getPath` finds all paths between two vertices. It take three arguments:
-  * an expression specifying the set of source vertices,
-  * another expression to specify the set of destination vertices, and
-  * the maximum length of a path from a source to a destination.
+`getPath` finds all paths between vertices. It take variable number of arguments:
+  * first argument must be a graph variable/expression specifying the set of source vertices,
+  * second argument must be a graph variable/expression to specify the set of destination vertices,
+  * the maximum length of a path from the vertices in the first argument to the second argument, and
+  * optionally, second and third argument repeated `n` number of times with a different set of vertices and different maximum length of paths.
 
 For example, all paths of length at most `7` from vertices with `firefox` (as the value of their `name` key) to the vertices with `/etc/passwd` (as the value of their `path` key):
 
@@ -150,14 +191,22 @@ For example, all paths of length at most `7` from vertices with `firefox` (as th
 -> $paths = $base.getPath($sources, $destinations, 7)
 ```
 
+Another example to show the usage of variable arguments is given below:
+
+```
+-> $paths = $base.getPath($first, $second, 10, $third, 11, $fourth)
+```
+
+In the example above, a path is found (if any) between the vertices in `$first`, and `$fourth` graphs through the vertices in `$second`, and `$third` graphs. Specifically, a path from `$first` to `$second` of maximum length `10` then a path from `$second` to `$third` of maximum length `11` and then `$third` to `$fourth` where maximum length is taken from the environment variable `maxDepth`.
+
 ---
 
 ### Retrieving lineage ###
 
 `getLineage` finds the ancestors or descendants of given vertices. It takes three arguments:
 
-  * an expression specifying the sources of the lineage.
-  * a natural number specifying the maximum number of levels that should be retrieved.
+  * a graph variable/expression specifying the sources of the lineage.
+  * an optional natural number specifying the maximum number of levels that should be retrieved. If not specified then the environment variable `maxDepth` is used.
   * (any prefix of) either `ancestors`, `descendants` or `both`. It indicates the direction of traversal.
 
 For example, this query will find `5` levels of descendants, starting from the vertices with `firefox` as their `name`:
