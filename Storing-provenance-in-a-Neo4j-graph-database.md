@@ -4,7 +4,7 @@ Storage in the [Neo4j](https://neo4j.com/neo4j-graph-database/) graph database c
 Adding storage Neo4j... done
 ```
 
-Based on Neo4j convention, the above database will be located in **SPADE**'s top-level directory at `lib/neo4j-community-4.1.1/spade.graph/databases/neo4j`.
+The database corresponding to the above command will be stored in `lib/neo4j-community-4.1.1/spade.graph/` within **SPADE**'s top-level directory.
 
 ---
 
