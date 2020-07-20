@@ -52,7 +52,7 @@ Querying can then commence using the commands described [here](https://github.co
 
 Use `exit` to leave the query client.
 
-When the query client is started it reads the query commands in the file `cfg/spade.client.CommandLine.config` and tries to execute them first. Also, when the query client is properly exited the current query environment state is saved to the file `cfg/spade.client.CommandLine.config`, by overwriting it, in the form of query commands so that state is automatically restored when query client is started again. Query environment state involves the storage, environment variables, and etc. when query client is exited.
+Upon starting, the query client tries to execute the commands in `cfg/spade.client.CommandLine.config`. Upon exit, it saves the  query history at that point to the same file. This allows query state (such as the current storage and environment variables) to be automatically restored in subsequent sessions.
 
 ---
 
@@ -103,7 +103,7 @@ For example, the constraint `%init_process` (defined above) can be seen with:
 
 ### Environment variables ###
 
-These are predefined variables which can be used in place of certain parameters for other query commands. At the moment, there are only two environment variables supported: a) `maxDepth`, and b) `limit`.
+As a convenience, certain query arguments do not need to be provided explicitly. In this case, the default value can be specified by setting it in the environment. Currently, these variables can be set: `maxDepth`, `limit`.
 
 All supported environment variables can be listed using the command:
 
@@ -111,27 +111,25 @@ All supported environment variables can be listed using the command:
 list env
 ```
 
-If the parameter `maxDepth` for path and lineage queries is not defined then the environment variable `maxDepth` is looked up to get the value for that parameter.
-
-If the parameter `limit` for limit query is not defined then the environment variable `limit` is looked up to get the value for that parameter.
+If the parameter `maxDepth` is not defined in a path or lineage query, its value is retrieved from the environment. Similarly, a `limit` query will use the default from the environment if an explicit value is not provided.
 
 The environment variables can be set, unset, and printed using the commands:
 
 ```
--> env set maxDepth 10   # Setting the value 10 for the variable maxDepth
+-> env set maxDepth 10   # Sets the variable 'maxDepth' to value 10
 OK
 
--> env set limit 20      # Setting the value 20 for the variable limit
+-> env set limit 20      # Sets the variable 'limit' to value 20
 OK
 
--> env unset maxDepth    # Removes the value 10 (set above) for the variable maxDepth
+-> env unset maxDepth    # Removes the binding for variable 'maxDepth'
 OK
 
--> env print limit       # Prints the value 20 for the variable limit
+-> env print limit       # Prints the value of the variable 'limit'
 20
 
--> env print maxDepth    # Prints UNSET because the value for maxDepth was unset above
-UNSET
+-> env print maxDepth    # Prints UNDEFINED if there is no current binding for the variable 'maxDepth'
+UNDEFINED
 ```
 ---
 
@@ -175,13 +173,13 @@ For example, to find all the processes (and threads) created by `firefox` in the
 
 ### Finding all paths between vertices ###
 
-`getPath` finds all paths between vertices. It take variable number of arguments:
-  * first argument must be a graph variable/expression specifying the set of source vertices,
-  * second argument must be a graph variable/expression to specify the set of destination vertices,
-  * the maximum length of a path from the vertices in the first argument to the second argument, and
-  * optionally, second and third argument repeated `n` number of times with a different set of vertices and different maximum length of paths.
+`getPath` finds all paths between vertices. At minimum, it takes the following arguments:
+  * a graph variable/expression specifying the set of source vertices,
+  * a graph variable/expression specifying the set of destination vertices, and
+  * the maximum length of a path from the source to destination vertices.
+Optionally, further pairs of another destination graph variable/expression and maximum path length can be specified.
 
-For example, all paths of length at most `7` from vertices with `firefox` (as the value of their `name` key) to the vertices with `/etc/passwd` (as the value of their `path` key):
+For example, this finds all paths of length at most `7` from vertices with `firefox` as the value of their `name` key to vertices with `/etc/passwd` as the value of their `path` key:
 
 ```
 -> %source_constraint = "name" == 'firefox'
@@ -191,13 +189,13 @@ For example, all paths of length at most `7` from vertices with `firefox` (as th
 -> $paths = $base.getPath($sources, $destinations, 7)
 ```
 
-Another example to show the usage of variable arguments is given below:
+Here is another example illustrating the use of optional additional arguments:
 
 ```
 -> $paths = $base.getPath($first, $second, 10, $third, 11, $fourth)
 ```
 
-In the example above, a path is found (if any) between the vertices in `$first`, and `$fourth` graphs through the vertices in `$second`, and `$third` graphs. Specifically, a path from `$first` to `$second` of maximum length `10` then a path from `$second` to `$third` of maximum length `11` and then `$third` to `$fourth` where maximum length is taken from the environment variable `maxDepth`.
+Above, any paths between the vertices in the `$first` and `$fourth` graphs that pass through the vertices in the `$second` and `$third` graphs are found. Specifically, this will find paths from `$first` to `$second` with maximum length `10`, followed by paths from `$second` to `$third` with maximum length `11`, and finally from `$third` to `$fourth`. Note that the maximum path length to `$fourth` was not specified. Its value was transparently retrieved from the environment variable for `maxDepth`.
 
 ---
 
@@ -206,7 +204,7 @@ In the example above, a path is found (if any) between the vertices in `$first`,
 `getLineage` finds the ancestors or descendants of given vertices. It takes three arguments:
 
   * a graph variable/expression specifying the sources of the lineage.
-  * an optional natural number specifying the maximum number of levels that should be retrieved. If not specified then the environment variable `maxDepth` is used.
+  * an optional natural number that specifies the maximum number of levels that should be retrieved. If this is not specified, the environment variable `maxDepth` is used.
   * (any prefix of) either `ancestors`, `descendants` or `both`. It indicates the direction of traversal.
 
 For example, this query will find `5` levels of descendants, starting from the vertices with `firefox` as their `name`:
