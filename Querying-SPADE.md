@@ -20,7 +20,7 @@ spade query
 The following will appear:
 
 ```
-SPADE 3.0 Query Client
+SPADE Query Client
 ->
 ```
 
