@@ -5,7 +5,7 @@ The example below illustrates the use of the query client.
 After the **SPADE** server has been started, add the **Neo4j** storage and **DSL** reporter using the **SPADE** controller (invoked with `spade control`):
 
 ```
--> add storage Neo4j database=/tmp/spade_database
+-> add storage Neo4j database=spade_database
 Adding storage Neo4j... done
 
 -> add reporter DSL /tmp/spade_pipe
