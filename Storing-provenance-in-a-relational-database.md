@@ -30,7 +30,6 @@ To store provenance in a PostgreSQL database `spade_pg`, modify `bin/installPost
 -> add storage PostgreSQL database=spade_pg
 Adding storage PostgreSQL... done
 ```
-This will create the database `spade_pg` if it does not exist, or use the existing database if it had previously been created.
 
 #### Configuration File ####
 
