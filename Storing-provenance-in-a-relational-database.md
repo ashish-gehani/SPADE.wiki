@@ -22,10 +22,9 @@ Shutting down storage H2... done
 
 ### PostgreSQL ###
 
-To use **SPADE** with [PostgreSQL](https://www.postgresql.org), the database must be installed and running. This can be effected with `bin/installPostgres`. After PostgreSQL is installed, and a database `spadedb` is created by the user `spade`.
+To use **SPADE** with [PostgreSQL](https://www.postgresql.org), the database must be installed, started, and configured. These steps can be effected by running `bin/installPostgres`. When this is done, a database `spadedb` is created by user `spade`.
 
-
-To store provenance in a PostgreSQL database named `spade_pg`, use this in the **SPADE** controller:
+To store provenance in a PostgreSQL database `spade_pg`, modify `bin/installPostgres` so it creates one with this name. This can then be specified in the **SPADE** controller with:
 
 ```
 -> add storage PostgreSQL database=spade_pg
