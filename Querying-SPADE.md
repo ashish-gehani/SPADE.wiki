@@ -30,13 +30,20 @@ Help for the query client can be printed using the command:
 help [ all | control | constraint | graph | env ] 
 ```
 
-The SPADE storage that is to be queried can be specified using the command:
+The **SPADE** storage that is to be queried can be specified using the command:
 
 ```
 set storage <storage class name>
 ```
 
 Alternatively, a default can set in `cfg/spade.client.CommandLine.config`.
+
+Currently, three types of storage can be queried: [Quickstep](https://quickstep.cs.wisc.edu), [PostgreSQL](https://www.postgresql.org), or [Neo4j](https://neo4j.com/neo4j-graph-database/).
+
+To query the configured Quickstep database: 
+```
+set storage Quickstep
+```
 
 To query the configured Postgres relational database: 
 ```
