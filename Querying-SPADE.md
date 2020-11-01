@@ -245,3 +245,4 @@ Output exported to file /tmp/galileo.dot
 ---
 
   * [[An illustration of the use of the query command.|Example illustrating provenance querying]]
+  * [Reference description of complete query surface](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md)
