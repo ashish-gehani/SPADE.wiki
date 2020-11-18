@@ -88,3 +88,10 @@ Adding reporter Audit... done
 Logs must be sorted by event identifier. This is done automatically during preprocessing. 
 
 The end of Audit log processing is reported in **SPADE**'s log (that is stored in `log/SPADE_<date>-<time>.log`).
+
+---
+
+### Overview of generated provenance
+
+* [[Data model and schema of Audit provenance|Audit provenance]]
+* [[Monitored system call events|Linux Audit System Call Events]]
