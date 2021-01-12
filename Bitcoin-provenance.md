@@ -31,8 +31,8 @@ Each Bitcoin transaction is represented by an _Activity_ vertex. All the input p
 ||||
 |_Activity_||
 ||`transactionHash`|Identifier of the transaction|
-||`transactionLocktime`|Earliest time transaction is valid, explained [here](https://bitcoin.org/en/glossary/locktime)|
-||`transactionCoinbase`|Used to claim mining reward, explained [here](https://bitcoin.org/en/glossary/coinbase)|
+||`transactionLocktime`|Earliest time transaction is valid, explained [here](https://en.bitcoin.it/wiki/NLockTime)|
+||`transactionCoinbase`|Used to claim mining reward, explained [here](https://en.bitcoin.it/wiki/Coinbase)|
 ||||
 |_Used_||
 ||`transactionValue`|Input payment amount|
@@ -63,4 +63,4 @@ Each Bitcoin address is represented by an _Agent_ vertex.
 |---|---|---|
 ||||
 |_Agent_||
-||`address`|Payer's or payee's Bitcoin address, explained [here](https://bitcoin.org/en/glossary/address)|
+||`address`|Payer's or payee's Bitcoin address, explained [here](https://en.bitcoin.it/wiki/Invoice_address)|
