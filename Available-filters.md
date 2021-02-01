@@ -24,9 +24,11 @@ This filter is used to exclude files (based on their name) from being committed 
 
 ### CrossNamespaces
 
-This filter tracks the `ipc`, `mount`, `net`, `pid`, and `user` namespaces of every thread that performs a write to the filesystem. When any thread performs a read, its tuple of namespaces is compared to that of each thread that has performed a write to the same file in the past. If the tuples differ, this is logged. Log entries indicate the presence of cross-container flows. The default configuration is specified in `cfg/spade.filter.CrossNamespaces.config` to detect data flow between processes in different Linux namespaces through all artifacts.
+This filter tracks the `ipc`, `mount`, `net`, `pid`, and `user` namespaces of every thread that performs a write to the filesystem. When any thread performs a read, its tuple of namespaces is compared to that of each thread that has performed a write to the same path in the past. If the tuples differ, this is logged. Log entries indicate the presence of cross-container or host-container flows.
 
-The `grep` utility can be used to find all occurrences of logging done by the filter, as shown below with the relevant sample output:
+The default configuration is specified in `cfg/spade.filter.CrossNamespaces.config`. It detects flow between processes in different Linux namespaces through all artifact types.
+
+The `grep` utility can be used to find log entries from this filter:
 
 ```
 user@host:~$ grep 'CrossNamespaces event' <path to SPADE log>
@@ -35,7 +37,7 @@ user@host:~$ grep 'CrossNamespaces event' <path to SPADE log>
 [CrossNamespaces event#1] Reader  : {name=docker_container_process=100000002}
 ```
 
-The output above shows that the file `/etc/passwd` was written by the process with the name `host_process` and is being read by the process `docker_container_process`, where the two processes don't share the same `mount namespace`.
+Above, file `/etc/passwd` was written by process with name `host_process` and read by process `docker_container_process`. The flow was logged due to the difference in the value of the `mount namespace`.
 
 ---
 
