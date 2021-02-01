@@ -26,7 +26,7 @@ This filter is used to exclude files (based on their name) from being committed 
 
 This filter tracks the `ipc`, `mount`, `net`, `pid`, and `user` namespaces of every thread that performs a write to the filesystem. When any thread performs a read, its tuple of namespaces is compared to that of each thread that has performed a write to the same path in the past. If the tuples differ, this is logged. Log entries indicate the presence of cross-container or host-container flows.
 
-The default configuration is specified in `cfg/spade.filter.CrossNamespaces.config`. It detects flow between processes in different Linux namespaces through all artifact types.
+The default configuration is specified in `cfg/spade.filter.CrossNamespaces.config`. It detects flows between processes in different Linux namespaces through all artifact types.
 
 The `grep` utility can be used to find log entries from this filter:
 
