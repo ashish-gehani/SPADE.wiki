@@ -34,7 +34,7 @@ The `grep` utility can be used to find log entries from this filter:
 user@host:~$ grep 'CrossNamespaces event' <path to SPADE log>
 [CrossNamespaces event#1] Artifact: {path=/etc/passwd}
 [CrossNamespaces event#1] Writers : [{name=host_process, mount namespace=100000001}]
-[CrossNamespaces event#1] Reader  : {name=docker_container_process=100000002}
+[CrossNamespaces event#1] Reader  : {name=docker_container_process, mount namespace=100000002}
 ```
 
 Above, file `/etc/passwd` was written by process with name `host_process` and read by process `docker_container_process`. The flow was logged due to the difference in the value of the `mount namespace`.
