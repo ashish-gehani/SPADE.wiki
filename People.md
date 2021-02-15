@@ -1,6 +1,6 @@
 | | | |
 | ------------- |:-------------:|:-----:|
-| <img src="photos/Ahmad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/sranasir">Raza Ahmad</a> | International Fellow, SRI
+| <img src="photos/Ahmad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/sranasir">Raza Ahmad</a> | Research Engineer <br/> DePaul University <br/> (was International Fellow, SRI)
 | <img src="photos/Ali.jpg" width="140px"/>       | <a href="http://www.linkedin.com/pub/maisem-ali/14/9ba/25">Maisem Ali</a> | Software Engineer <br/> Google <br/> (was International Fellow, SRI)
 | <img src="photos/Baig.jpg" width="140px"/>      | <a href="https://www.linkedin.com/in/basimbaig">Basim Baig</a> | Engineering Manager <br/> Yelp <br/> (was International Fellow, SRI)
 | <img src="photos/Barre.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/mathieu-barré-206a61a1/">Mathieu Barre</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
