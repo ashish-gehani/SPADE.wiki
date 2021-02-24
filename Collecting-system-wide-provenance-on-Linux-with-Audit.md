@@ -1,7 +1,7 @@
 The Audit reporter collects provenance from across the operating system using the Linux kernel's audit event stream of system calls. (**Note**: Activity of the user that SPADE runs as is excluded.)
 
 This reporter is built automatically when **SPADE**'s top-level `make` command is issued. 
-(**Note**: To suppress build of optional kernel modules used by this reporter, use the command `make KERNEL_MODULES=false`. Also, kernel modules are only compatible with kernel versions `5.6` and lower.)
+(**Note**: The included kernel modules are optional. They cannot be used on 5.7 and later kernels. To suppress their build, use the command `make KERNEL_MODULES=false`.)
 
 ### Requirements
 
