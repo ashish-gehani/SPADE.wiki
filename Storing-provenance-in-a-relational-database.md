@@ -22,7 +22,12 @@ Shutting down storage H2... done
 
 ### PostgreSQL ###
 
-To use **SPADE** with [PostgreSQL](https://www.postgresql.org), the database must be installed, started, and configured. These steps can be effected by running `bin/installPostgres`. When this is done, a database `spadedb` is created by user `spade`.
+To use **SPADE** with [PostgreSQL](https://www.postgresql.org), the database must be installed, started, and configured. These steps can be effected by running:
+
+```
+bin/installPostgres
+```
+When this is done, a database `spadedb` is created by user `spade`.
 
 To store provenance in a PostgreSQL database `spade_pg`, modify the value for the key `database` in `cfg/spade.storage.PostgreSQL.config`. `bin/installPostgres` will create the database with this name. The database `spade_pg` can then be specified in the **SPADE** controller with:
 
@@ -63,10 +68,15 @@ Shutting down storage PostgreSQL... done
 
 ### Quickstep ###
 
-To use **SPADE** with [Quickstep](https://quickstep.cs.wisc.edu), the database server must be installed and running. This can be effected with `bin/installQuickstep`. After Quickstep is installed, the database can be started in the background with:
+To use **SPADE** with [Quickstep](https://quickstep.cs.wisc.edu), the database server must be installed and running. This can be effected with:
 
 ```
-./bin/startQuickstep /tmp/quickstep-database &
+bin/installQuickstep
+```
+After Quickstep is installed, the database can be started in the background with:
+
+```
+bin/startQuickstep /tmp/quickstep-database &
 ```
 
 The command above creates the directory `/tmp/quickstep-database` if it does not exist and starts the server on port `3000`, by default. If the directory `/tmp/quickstep-database` already exists, it must a directory that was previously created by Quickstep.
