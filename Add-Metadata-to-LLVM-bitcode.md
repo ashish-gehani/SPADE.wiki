@@ -18,8 +18,8 @@ sudo apt-get install -y llvm-11 clang-11
 ### Build From Source
 
 * Clone [**SPADE**](https://github.com/ashish-gehani/SPADE) repository
-* Execute the command: `bin/build-add-metadata.sh /usr/lib/llvm-11`. Make sure to update the argument `/usr/lib/llvm-11` to your LLVM installation
-* Upon successful build, the shared library for the path would be created in `lib/libAddMetadata.so`
+* Execute the command: `./bin/build-add-metadata.sh /usr/lib/llvm-11`. Make sure to update the argument `/usr/lib/llvm-11` to your LLVM installation
+* Upon successful build, the shared library for the pass would be created in `lib/libAddMetadata.so`
 
 ---
 
