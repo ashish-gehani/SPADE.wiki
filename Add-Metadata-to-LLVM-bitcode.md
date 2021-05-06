@@ -65,3 +65,11 @@ Following is a sample output of the pass:
 ```
 
 The output, above, indicates that the descriptor `source` was added to the second parameter of the function `read` at it's call-site which is identified by the value `10`.
+
+---
+
+### Extracting Metadata from LLVM Bitcode
+
+The function `parseCallSiteMetadata` in `src/spade/reporter/llvm/AddMetadata/AddMetadata.cpp` can be used extract the added metadata using LLVM API.
+
+---
