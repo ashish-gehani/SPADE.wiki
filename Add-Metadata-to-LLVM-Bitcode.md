@@ -28,9 +28,9 @@ sudo apt-get install -y llvm-11 clang-11 cmake
 
 The pass takes three arguments:
 
-* `-config`: Mandatory. The path to input configuration file (format described below)
-* `-output`: Optional. File location to write the output of the pass. If value is `stdout` then output written to standard out
-* `-debug`: Optional. Print debug information specifically after each metadata addition, parse and print the metadata
+* `-config`: (Mandatory) The path to input configuration file (format described below)
+* `-output`: (Optional)  File location to write the output of the pass to. If the value is `stdout` then output is written to standard out
+* `-debug` : (Optional)  Print debug information, specifically, after each metadata addition, parse and print the metadata
 
 Following is an example command:
 
@@ -42,7 +42,7 @@ The command above reads input configuration file from `input.config`, and writes
 
 ---
 
-### File formats
+### File Formats
 
 Following is a sample input configuration file specified using `-config`:
 
