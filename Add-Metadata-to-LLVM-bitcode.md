@@ -70,6 +70,6 @@ The output, above, indicates that the descriptor `source` was added to the secon
 
 ### Extracting Metadata from LLVM Bitcode
 
-The function `parseCallSiteMetadata` in `src/spade/reporter/llvm/AddMetadata/AddMetadata.cpp` can be used extract the added metadata using LLVM API.
+The function `parseCallSiteMetadata` in [`AddMetadata.cpp`](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/reporter/llvm/AddMetadata/AddMetadata.cpp) can be used extract the added metadata using LLVM API.
 
 ---
