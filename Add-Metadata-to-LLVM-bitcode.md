@@ -6,16 +6,17 @@ The steps below describe how to use an LLVM optimizer pass, named **AddMetadata*
 
 * [LLVM](https://releases.llvm.org/) - Recommended release `11.0.0`
 * [Clang](https://releases.llvm.org/download.html) - Recommended release `11.0.0`
+* [CMake](https://cmake.org/download/) - Recommended release `3.13.4` or higher
 
 On Ubuntu 20.04, the requirements can be installed with:
 
 ```
-sudo apt-get install -y llvm-11 clang-11
+sudo apt-get install -y llvm-11 clang-11 cmake
 ```
 
 ---
 
-### Build From Source
+### Build the AddMetadata Pass From Source
 
 * Clone [**SPADE**](https://github.com/ashish-gehani/SPADE) repository
 * Execute the command: `./bin/build-add-metadata.sh /usr/lib/llvm-11`. Make sure to update the argument `/usr/lib/llvm-11` to your LLVM installation
@@ -25,10 +26,11 @@ sudo apt-get install -y llvm-11 clang-11
 
 ### Using AddMetadata Pass
 
-The pass takes two arguments:
+The pass takes three arguments:
 
-* `-config`: Mandatory argument. The path to input configuration file (format described below)
-* `-output`: Optional argument. File location to write the output of the pass. If value is `stdout` then output written to standard out
+* `-config`: Mandatory. The path to input configuration file (format described below)
+* `-output`: Optional. File location to write the output of the pass. If value is `stdout` then output written to standard out
+* `-debug`: Optional. Print debug information specifically after each metadata addition, parse and print the metadata
 
 Following is an example command:
 
