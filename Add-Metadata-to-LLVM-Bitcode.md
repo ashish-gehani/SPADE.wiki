@@ -1,17 +1,43 @@
 The steps below describe how to use an LLVM optimizer pass, named **AddMetadata**, to add metadata at function call-sites to specified parameters of the called function.
 
+### Use case
+
+Following is a example `C` program snippet that reads portion of a file into process's memory:
+```
+read(file_fd, read_buffer, read_buffer_size);
+```
+The arguments of the `read` function call (above) can be supplemented with metadata by using the following **AddMetadata** configuration file:
+```
+read, 1, source
+read, 1, input
+read, 2, size
+read, 2, length
+```
+The configuration file, says to add the descriptors `source`, and `input` to the second argument (index 1) of the `read` function call. Also, to add the descriptors `size`, and `length` to the third argument (index 2) of the `read` function call.
+
+The **AddMetadata** pass iterates all instructions in the LLVM bitcode of the program above and adds the above-mentioned descriptors to the LLVM bitcode as [LLVM Metadata](https://llvm.org/docs/LangRef.html#metadata). For each function call-site, a metadata is attached to it with the name `call-site-metadata`. The value is an `MDNode` which contains an `MDTuple` instance. The first element in this tuple is a unique identifier for the call-site. Rest of the elements in the tuple are instances of `MDTuple`, one for each argument. The first element in the tuple for the argument is the index of the argument (as specified in the configuration file). The rest of the elements in the tuple for the argument are the descriptors (one or more) as specified in the configuration file.
+
+The output LLVM IR snippet of the above example looks as follows:
+```
+%14 = call i64 @read(i32 %12, i8* %13, i64 10), !call-site-metadata !2
+
+!2 = !{!"0", !3, !4}
+!3 = !{!"1", !"source", !"input"}
+!4 = !{!"2", !"size", !"length"}
+```
+
 ---
 
 ### Requirements
 
-* [LLVM](https://releases.llvm.org/) - Recommended release `11.0.0`
-* [Clang](https://releases.llvm.org/download.html) - Recommended release `11.0.0`
+* [LLVM](https://releases.llvm.org/) - Recommended release `10.0.0`
+* [Clang](https://releases.llvm.org/download.html) - Recommended release `10.0.0`
 * [CMake](https://cmake.org/download/) - Recommended release `3.13.4` or higher
 
 On Ubuntu 20.04, the requirements can be installed with:
 
 ```
-sudo apt-get install -y llvm-11 clang-11 cmake
+sudo apt-get install -y llvm-10 clang-10 cmake
 ```
 
 ---
@@ -19,7 +45,7 @@ sudo apt-get install -y llvm-11 clang-11 cmake
 ### Build the AddMetadata Pass From Source
 
 * Clone [**SPADE**](https://github.com/ashish-gehani/SPADE) repository
-* Execute the command: `./bin/build-add-metadata.sh /usr/lib/llvm-11`. Make sure to update the argument `/usr/lib/llvm-11` to your LLVM installation
+* Execute the command: `./bin/build-add-metadata.sh /usr/lib/llvm-10`. Make sure to update the argument `/usr/lib/llvm-10` to your LLVM installation
 * Upon successful build, the shared library for the pass would be created in `lib/libAddMetadata.so`
 
 ---
