@@ -2,7 +2,7 @@ The steps below describe how to use an LLVM optimizer pass, named **AddMetadata*
 
 ### Use case
 
-Following is a example `C` program snippet that reads portion of a file into process's memory:
+Following is an example `C` program snippet that reads portion of a file into process's memory:
 ```
 read(file_fd, read_buffer, read_buffer_size);
 ```
@@ -15,7 +15,7 @@ read, 2, length
 ```
 The configuration file, says to add the descriptors `source`, and `input` to the second argument (index 1) of the `read` function call. Also, to add the descriptors `size`, and `length` to the third argument (index 2) of the `read` function call.
 
-The **AddMetadata** pass iterates all instructions in the LLVM bitcode of the program above and adds the above-mentioned descriptors to the LLVM bitcode as [LLVM Metadata](https://llvm.org/docs/LangRef.html#metadata). For each function call-site, a metadata is attached to it with the name `call-site-metadata`. The value is an `MDNode` which contains an `MDTuple` instance. The first element in this tuple is a unique identifier for the call-site. Rest of the elements in the tuple are instances of `MDTuple`, one for each argument. The first element in the tuple for the argument is the index of the argument (as specified in the configuration file). The rest of the elements in the tuple for the argument are the descriptors (one or more) as specified in the configuration file.
+The **AddMetadata** pass iterates all instructions in the LLVM bitcode of the program (above) and adds the above-mentioned descriptors to the LLVM bitcode as LLVM [Metadata](https://llvm.org/docs/LangRef.html#metadata). For each function call-site, a metadata is attached to it with the name `call-site-metadata`. The value of the attached metadata is an `MDTuple` instance. The first element in this tuple is a unique identifier for the call-site. Rest of the elements in the tuple are instances of `MDTuple`, one for each argument (if metadata was added for the argument). The first element in the argument tuple is the index of the argument (as specified in the configuration file). The rest of the elements in the argument tuple are the descriptors (one or more) as specified in the configuration file.
 
 The output LLVM IR snippet of the above example looks as follows:
 ```
