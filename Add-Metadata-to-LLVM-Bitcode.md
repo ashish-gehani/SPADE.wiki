@@ -94,8 +94,28 @@ The output, above, indicates that the descriptor `source` was added to the secon
 
 ---
 
-### Extracting Metadata from LLVM Bitcode
+### Extracting Metadata from LLVM Bitcode in an LLVM Optimizer Pass
 
-The function `parseCallSiteMetadata` in [`AddMetadata.cpp`](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/reporter/llvm/AddMetadata/AddMetadata.cpp) can be used extract the added metadata using LLVM API.
+The following code snippet shows how to extract the added metadata using a callback mechanism:
+
+```
+// The callback function which would be called for each metadata description added for each parameter
+static void extraction_metadata_callback(Instruction *instruction, StringRef *functionName, APInt *callSiteNumber, APInt *parameterIndex, StringRef *description){
+  // Do your work here
+}
+
+// The main function for an LLVM optimizer pass
+bool MyOPTPass::runOnModule(Module &module){
+  // The required definition of the callback can be seen here
+  void (*metadata_callback_func)(Instruction *instruction, StringRef *functionName, APInt *callSiteNumber, APInt *parameterIndex, StringRef *description);
+  // Assigning your callback function
+  metadata_callback_func = &extraction_metadata_callback;
+  // The 'extractAllMetadata' function checks for existing metadata on each instruction. If found, then it calls the callback function.
+  extractAllMetadata(module, metadata_callback_func);
+  return false;
+}
+```
+
+The implementation of `extractAllMetadata` can be found in [`AddMetadata.cpp`](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/reporter/llvm/AddMetadata/AddMetadata.cpp).
 
 ---
