@@ -1,4 +1,4 @@
-**SPADE** includes a set of [[transformers](http://www.csl.sri.com/users/gehani/papers/TaPP-2016.Scaling.pdf)] to rewrite the responses of provenance queries. They are described below.
+**SPADE** includes a set of [transformers](http://www.csl.sri.com/users/gehani/papers/TaPP-2016.Scaling.pdf) to rewrite the responses of provenance queries. They are described below.
 
 ---
 
