@@ -2,28 +2,33 @@ The steps below describe how to use an LLVM optimizer pass, named **AddMetadata*
 
 ### Use case
 
-Following is an example `C` program snippet that reads portion of a file into process's memory:
+Following is a code snippet from the web server [nweb](https://github.com/SRI-CSL/OCCAM/blob/master/examples/linux/nweb/nweb.c) which shows the read of a request data from the client into the argument `buffer` of the `read` system call:
 ```
-read(file_fd, read_buffer, read_buffer_size);
-```
-The arguments of the `read` function call (above) can be supplemented with metadata by using the following **AddMetadata** configuration file:
-```
-read, 1, source
-read, 1, input
-read, 2, size
-read, 2, length
-```
-The configuration file, says to add the descriptors `source`, and `input` to the second argument (index 1) of the `read` function call. Also, to add the descriptors `size`, and `length` to the third argument (index 2) of the `read` function call.
+...
+void web(int fd, int hit)
+{
+	int j, file_fd, buflen, len;
+	long i, ret;
+	char * fstr;
+	static char buffer[BUFSIZE+1]; /* static so zero filled */
 
-The **AddMetadata** pass iterates all instructions in the LLVM bitcode of the program (above) and adds the above-mentioned descriptors to the LLVM bitcode as LLVM [Metadata](https://llvm.org/docs/LangRef.html#metadata). For each function call-site, a metadata is attached to it with the name `call-site-metadata`. The value of the attached metadata is an `MDTuple` instance. The first element in this tuple is a unique identifier for the call-site. Rest of the elements in the tuple are instances of `MDTuple`, one for each argument (if metadata was added for the argument). The first element in the argument tuple is the index of the argument (as specified in the configuration file). The rest of the elements in the argument tuple are the descriptors (one or more) as specified in the configuration file.
+	ret =read(fd,buffer,BUFSIZE); 	/* read Web request in one go */
+...
+```
+Metadata can be added to the argument `buffer` of the `read` function call (above) using the following **AddMetadata** configuration file:
+```
+read, 1, user_request
+```
+The configuration file, says to add the metadata `user_request` to the second argument of the `read` function call. 
+
+To add the metadata, the **AddMetadata** pass requires the LLVM bitcode of the `nweb` application. Then it iterates over all the instructions in the LLVM bitcode and adds the above-mentioned metadata to an instruction as LLVM [Metadata](https://llvm.org/docs/LangRef.html#metadata). For each function call, a metadata is attached to it with the name `call-site-metadata`. The value of the attached metadata is an `MDTuple` instance. The first element in this tuple is a unique identifier for the site of the function call. Rest of the elements in the tuple are instances of `MDTuple`, one for each argument (if metadata was added for the argument). The first element in the argument tuple is the index of the argument (as specified in the configuration file). The rest of the elements in the argument tuple are the metadatas (one or more) as specified in the configuration file.
 
 The output LLVM IR snippet of the above example looks as follows:
 ```
 %14 = call i64 @read(i32 %12, i8* %13, i64 10), !call-site-metadata !2
 
-!2 = !{!"0", !3, !4}
-!3 = !{!"1", !"source", !"input"}
-!4 = !{!"2", !"size", !"length"}
+!2 = !{!"0", !3}
+!3 = !{!"1", !"user_request"}
 ```
 
 ---
