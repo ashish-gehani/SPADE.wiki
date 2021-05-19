@@ -17,7 +17,7 @@ void web(int fd, int hit)
 ```
 Metadata can be added to the argument `buffer` of the `read` function call (above) using the following **AddMetadata** configuration file:
 ```
-read, 1, user_request
+read, 2, user_request
 ```
 The configuration file, says to add the metadata `user_request` to the second argument of the `read` function call. 
 
@@ -28,7 +28,7 @@ The output LLVM IR snippet of the above example looks as follows:
 %14 = call i64 @read(i32 %12, i8* %13, i64 10), !call-site-metadata !2
 
 !2 = !{!"0", !3}
-!3 = !{!"1", !"user_request"}
+!3 = !{!"2", !"user_request"}
 ```
 
 ---
@@ -80,19 +80,19 @@ Following is a sample input configuration file specified using `-config`:
 ```
 # Each line contains 3 comma-separated values
 # 1. The first value is the function name. The metadata will be added for all call-sites of this function
-# 2. The seconds value is the parameter index of the function to which the metadata would be added. Indices start from '0'
+# 2. The seconds value is the argument index of the function call to which the metadata would be added
 # 3. The third value is a descriptor of the metadata to identify the semantics of the metadata
 
 # Comments start with '#' and must be at the beginning of the line
 
 # Following tells the pass to add metadata with descriptor 'source' to all call-sites of the function 'read' for it's second parameter
-read, 1, source
+read, 2, source
 ```
 
 Following is a sample output of the pass:
 
 ```
-10, read, 1, source
+10, read, 2, source
 ```
 
 The output, above, indicates that the descriptor `source` was added to the second parameter of the function `read` at it's call-site which is identified by the value `10`.
