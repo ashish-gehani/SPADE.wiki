@@ -4,4 +4,4 @@ If you encounter a problem when using SPADE, check the files generated in the _l
 
 ### Slack
 
-If you are collaborating with us on the development of new functionality for SPADE, you can join the [Slack](spade-ci.slack.com) workspace to discuss technical concerns.
+If you are collaborating with us on the development of new functionality for SPADE, you can join the [Slack](https://spade-ci.slack.com) workspace to discuss technical concerns.
