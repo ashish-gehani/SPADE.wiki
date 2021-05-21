@@ -72,11 +72,13 @@ The following SPADE control client command shows how to configure the Audit repo
 ```
 
 The command, above, would result in provenance for the host as well as provenance which would contain:
-* Linux namespace inode identifiers. Responsible flags: `namespaces=true`, and `localEndpoints=true`
+* Linux namespace inode identifiers for `ipc`, `user`, `pid`, `network`, and `mount` namespaces. Responsible flags: `namespaces=true`, and `localEndpoints=true`
 * Linux namespace filesystem paths resolved with respect to host filesystem paths. Responsible flags: `cwd=true`, and `rootFS=true`
 * Mapping between Linux namespace network connections and host network connections. Responsible flag: `networkAddressTranslation=true`
 * IPC per Linux namespace. Responsible flag: `IPC=true`
 * Process id view of the Linux namespace as well as the host in Process vertices. Responsible flags: `namespaces=true`, and `localEndpoints=true`
+
+_**NOTE**_: `networkAddressTranslation=true` generates a large volume of provenance which can slow the machine running SPADE significantly.
 
 ### Playback
 
