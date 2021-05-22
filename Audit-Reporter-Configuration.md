@@ -14,7 +14,7 @@ The options in this table control whether specific elements are monitored and re
 |---|---|
 | | |
 |`agents`|Use separate _Agent_ vertices (and _WasControlledBy_ edges) to report agent-related annotations, such as `uid` and `gid` (instead of including the annotations in the corresponding _Process_ vertices.|
-|anonymousMmap|Create _Artifact_ vertices (and _Used_ / _WasGeneratedBy_ edges) for memory that has been anonymously mapped (with `mmap`).
+|`anonymousMmap`|Create _Artifact_ vertices (and _WasGeneratedBy_ edges) for memory that has been anonymously mapped (with `mmap`).
 |epochs|If `true`, then epochs of an Artifact vertex are reported. If `false`, then not reported.|Boolean|
 |fileIO|If `true`, then provenance is reported for filesystem I/O. If `false`, then not reported.|Boolean|
 |fsids|If `true`, then `setfsuid`, and `setfsgid` system calls' provenance is reported. If `false`, then not reported.|Boolean|
