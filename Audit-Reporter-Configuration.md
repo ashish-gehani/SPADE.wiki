@@ -1,23 +1,20 @@
 ## Overview
 
-This page documents the flags that are supported by the Audit reporter. All flags can either be specified in the configuration file `cfg/spade.reporter.Audit.config` or in the SPADE control client when the Audit reporter is added. The flags specified through SPADE control client override the default values for those flags in `cfg/spade.reporter.Audit.config`.
+**SPADE**'s Audit Reporter infers data provenance from system calls and related information in Linux Audit logs. The extent of call coverage and level of detail needed may vary based on what the provenance records will be used for. Consequently, the Audit Reporter supports a range of a configuration options.
 
-The available flags are broken down into two categories:
-* The first table, shows flags that control which provenance to report, e.g. reporting filesystem I/O or not.
-* The second table, shows flags that specify the provenance to capture, and consume, e.g. auditing all system calls versus some.
+All of the options can either be specified in the configuration file `cfg/spade.reporter.Audit.config` or in the SPADE control client when the Audit Reporter is added. The values specified in the configuration file are treated as defaults. Options specified through the SPADE control client override the defaults.
 
 ---
 
-## Controlling Provenance Reporting
+## Graph Content
 
-Following are the flags which can be used to turn on/off a subset of the reported provenance. The `Name` column specifies the flag name (case-sensitive) which is followed by `Description`, and finally the type of the `Value`. 
+The options in this table control whether specific elements are monitored and reported. Options listed in the `Name` column are case-sensitive. All options can be set to either `true` or `false`.
 
-|Name|Description|Value|
-|---|---|---|
-| | | |
-|agents|If `true`, then agents controlling a Process are represented as Agent vertices. If `false`, then agents controlling a Process are merged into the vertex of the Process.|Boolean|
-|anonymousMmap|If `true`, then provenance is reported for anonymous memory mapping created using `mmap` system call. If `false`, then not reported.|Boolean|
-|cwd|If `true`, then the state for current working directory of a process is maintained. If `false`, then the state is not maintained.|Boolean|
+|Name|Description|
+|---|---|
+| | |
+|`agents`|Use separate _Agent_ vertices (and _WasControlledBy_ edges) to report agent-related annotations, such as `uid` and `gid` (instead of including the annotations in the corresponding _Process_ vertices.|
+|anonymousMmap|Create _Artifact_ vertices (and _Used_ / _WasGeneratedBy_ edges) for memory that has been anonymously mapped (with `mmap`).
 |epochs|If `true`, then epochs of an Artifact vertex are reported. If `false`, then not reported.|Boolean|
 |fileIO|If `true`, then provenance is reported for filesystem I/O. If `false`, then not reported.|Boolean|
 |fsids|If `true`, then `setfsuid`, and `setfsgid` system calls' provenance is reported. If `false`, then not reported.|Boolean|
