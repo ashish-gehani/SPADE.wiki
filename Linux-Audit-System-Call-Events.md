@@ -15,8 +15,10 @@
 | | | |
 |accept() <br> accept4()|_Used_|`accept`|
 |preadv() <br> pread() <br> read() <br> readv()|_Used_|`read`|
+|mq_timedreceive()|_Used_|`mq_timedreceive`|
 |recvfrom() <br> recvmsg()|_Used_|`recv`|
 |init_module() <br> finit_module()|_Used_|`init_module` <br> `finit_module`|
+|msgrcv()|_Used_|`msgrcv`|
 | | | |
 |creat()|_WasGeneratedBy_|`create`|
 |chmod() <br> fchmod() <br> fchmodat()|_WasGeneratedBy_|`chmod`|
@@ -25,9 +27,14 @@
 |mprotect()|_WasGeneratedBy_|`mprotect`|
 |sendto() <br> sendmsg()|_WasGeneratedBy_|`send`|
 |unlink() <br> unlinkat()|_WasGeneratedBy_|`unlink`|
+|mq_unlink()|_WasGeneratedBy_|`mq_unlink`|
 |vmsplice()|_WasGeneratedBy_|`vmsplice`|
 |lseek()|_WasGeneratedBy_|`lseek`|
 |madvise()|_WasGeneratedBy_|`madvise`|
+|mq_timedsend()|_WasGeneratedBy_|`mq_timedsend`|
+|shmctl()|_WasGeneratedBy_|`shmctl`|
+|msgsnd()|_WasGeneratedBy_|`msgsnd`|
+|msgctl()|_WasGeneratedBy_|`msgctl`|
 | | | |
 |execve()|_Used_<br> <br>_WasTriggeredBy_|`load` <br> <br>`execve`|
 |close()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`close`|
@@ -36,6 +43,10 @@
 |splice()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`splice (read)` <br> <br> `splice (write)` <br> <br> `splice`|
 |mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap (read)` <br> <br> `mmap (write)` <br> <br> `mmap`|
 |open() <br> openat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`open` <br> <br> `open`/`create`|
+|mq_open()|_Used_<br> __or__ <br> _WasGeneratedBy_|`mq_open` <br> <br> `mq_open`/`create`|
+|shmget()|_Used_<br> __or__ <br> _WasGeneratedBy_|`shmget`|
+|shmat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`shmat`|
+|msgget()|_Used_<br> __or__ <br> _WasGeneratedBy_|`msgget`|
 |pwritev() <br> pwrite() <br> write() <br> writev()|_WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`write` <br> <br> `update`|
 |rename() <br> renameat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`rename (read)` <br> <br> `rename (write)` <br> <br> `rename`|
 | | | |
