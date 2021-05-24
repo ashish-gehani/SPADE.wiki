@@ -2,7 +2,7 @@ The steps below describe how to use an LLVM optimizer pass, named **AddMetadata*
 
 ### Use case
 
-Following is a code snippet from the web server [nweb](https://github.com/SRI-CSL/OCCAM/blob/master/examples/linux/nweb/nweb.c) which shows the read of a request data from the client into the argument `buffer` of the `read` system call:
+Following is a code snippet from the web server [nweb](https://github.com/SRI-CSL/OCCAM/blob/master/examples/linux/nweb/nweb.c) which shows the read of a request data (i.e. input to the web server) from the client into the argument `buffer` of the `read` system call:
 ```
 ...
 void web(int fd, int hit)
@@ -17,9 +17,9 @@ void web(int fd, int hit)
 ```
 Metadata can be added to the argument `buffer` of the `read` function call (above) using the following **AddMetadata** configuration file:
 ```
-read, 2, user_request
+read, 2, input
 ```
-The configuration file, says to add the metadata `user_request` to the second argument of the `read` function call. 
+The configuration file, says to add the metadata `input` to the second argument of the `read` function call. 
 
 To add the metadata, the **AddMetadata** pass requires the LLVM bitcode of the `nweb` application. Then it iterates over all the instructions in the LLVM bitcode and adds the above-mentioned metadata to an instruction as LLVM [Metadata](https://llvm.org/docs/LangRef.html#metadata). For each function call, a metadata is attached to it with the name `call-site-metadata`. The value of the attached metadata is an `MDTuple` instance. The first element in this tuple is a unique identifier for the site of the function call. Rest of the elements in the tuple are instances of `MDTuple`, one for each argument (if metadata was added for the argument). The first element in the argument tuple is the index of the argument (as specified in the configuration file). The rest of the elements in the argument tuple are the metadatas (one or more) as specified in the configuration file.
 
@@ -28,7 +28,7 @@ The output LLVM IR snippet of the above example looks as follows:
 %14 = call i64 @read(i32 %12, i8* %13, i64 10), !call-site-metadata !2
 
 !2 = !{!"0", !3}
-!3 = !{!"2", !"user_request"}
+!3 = !{!"2", !"input"}
 ```
 
 ---
@@ -85,17 +85,17 @@ Following is a sample input configuration file specified using `-config`:
 
 # Comments start with '#' and must be at the beginning of the line
 
-# Following tells the pass to add metadata with descriptor 'source' to all call-sites of the function 'read' for it's second parameter
-read, 2, source
+# Following tells the pass to add metadata with descriptor 'input' to all call-sites of the function 'read' for it's second parameter
+read, 2, input
 ```
 
 Following is a sample output of the pass:
 
 ```
-10, read, 2, source
+10, read, 2, input
 ```
 
-The output, above, indicates that the descriptor `source` was added to the second parameter of the function `read` at it's call-site which is identified by the value `10`.
+The output, above, indicates that the descriptor `input` was added to the second parameter of the function `read` at it's call-site which is identified by the value `10`.
 
 ---
 
