@@ -1,4 +1,4 @@
-To preserve privacy while sharing provenance metadata with other hosts in a network, **SPADE** provides two techniques: sanitization and encryption. The details for both are in the following sections.
+To preserve privacy while sharing provenance metadata with other hosts in a network, **SPADE** provides three techniques: sanitization, encryption, and differential privacy. The details for both are in the following sections.
 
 ## Sanitization
 
@@ -93,3 +93,30 @@ high
 name,euid,remote address[EncryptedIPAddress],path[EncryptedPath],time[EncryptedTime],operation
 
 ```
+
+## Differential Privacy
+Differential privacy is a mechanism of sharing details and patterns of a database without disclosing information about individual records in that database. Under differential privacy, we typically share aggregate information on a database with the addition of noise such that it is still provides useful information to the end user. [ε-differential privacy](https://link.springer.com/chapter/10.1007/11681878_14) provides a mathematical definition of the differential privacy mechanism with the privacy loss bounded by the parameter ε. An in-depth introduction and explanation to differential privacy can be found [here](https://www.youtube.com/watch?v=OfWj89oRD7g).
+
+The QuickGrail query surface in **SPADE** allows users to send 4 types of aggregate queries on the underlying database. These are _mean_, _standard deviation_, _histogram_, and _distribution_ queries. The histogram query shows the count of each unique value of an annotation. The distribution query is similar to the histogram. It divides the values of an annotation into a range of values and shows the count of unique values in each of them. **SPADE** enables the result of these aggregate queries to be made differentially private. We use the open source [differential-privacy](https://github.com/google/differential-privacy) library by Google to implement the differential privacy mechanism.
+
+To send an aggregate query from the **SPADE** query surface, send the `stat` command as follows:
+
+`stat <vertex | edge> <annotation name> <aggregate type> <graph variable> <additional arguments>` 
+
+The possible values for `aggregate type` are `mean`, `std`, `histogram`, and `distribution`. As an example, to send a query for finding the mean of the annotation `filesize` of all file vertices, send the following query:
+
+`stat vertex filesize mean $file_vertices`
+
+To count the number of processes owned by each user, run the following query:
+
+`stat vertex owner histogram $processes`
+
+The distribution aggregate function is useful for finding the count of values after dividing them into partitions of equal size. The user can specify the number of partitions in the query:
+
+`stat edge time distribution $operations 5`
+
+In this query, the `$operations` variable contains edges for all system operations. They are divided into 5 equals partitions based on their `time` of occurrence, and the count of edges in each partition is returned.
+
+Users can enable differential privacy in the **SPADE** configuration for the result of these aggregate queries.
+
+**details on how to set the configurations for this process go here**
