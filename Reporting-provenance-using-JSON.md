@@ -62,7 +62,7 @@ In the example below, the first JSON object represents an `Activity` vertex with
 The _JSON_ reporter takes a single argument, which is the location in the filesystem where the JSON file is located. Note that this must be done in the **SPADE** controller (after the **SPADE** server has been started):
 
 ```
--> add reporter JSON /tmp/provenance.json
+-> add reporter JSON input=/tmp/provenance.json
 Adding reporter JSON... done
 ```
 
