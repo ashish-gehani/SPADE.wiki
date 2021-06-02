@@ -1,56 +1,57 @@
 ## A. Overview
 
-SPADE provides a client to be able to query stored provenance graph for forensic analysis. The complete list of queries that SPADE supports are documented [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md). This page documents the usage of the query `getMatch`, and illustrates it's usage by extracting cross namespaces data flows in a [CamFlow](https://camflow.org/) provenance graph.
+SPADE's query client can be used to query stored provenance graph for forensic analysis. The complete list of queries that SPADE supports are documented [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md). This page documents the usage of the query `getMatch`, and illustrates it's usage by extracting cross namespace data flows in a [CamFlow](https://camflow.org/) provenance graph.
 
 ## B. GetMatch
 
 In provenance graph querying, a use case often arises where the user wants to find common vertices (or edges) in two vertex sets i.e. an intersection. SPADE supports the operator `&` to do an intersection, for example, `$common = $set1 & $set2`. The intersection operator works by comparing the hashes of all annotations of the graph elements in the given sets, and returns the graph elements with the matching hashes as the intersection set. While, this intersection operation is beneficial on its own, it does not provide a way to intersect based on only a subset of the annotations of graph elements. This is supported by the query `getMatch`.
 
-The `getMatch` query operates on a subject graph, an object graph, and variable number of names of annotation keys of graph elements. It works by comparing only the specified annotations on graph elements in the subject graph, and the object graph, and returns the graph elements with the matching specified annotations. An example query is given below:
+The `getMatch` query operates on a subject graph, an object graph, and a variable number of names of annotation keys of graph elements. It works by comparing only the specified annotations on graph elements in the subject graph, and the object graph. The result of `getMatch` contains the graph elements where the specified annotations matched while other annotations were ignored. An example query is given below:
 
 ```
 -> $matching_pids = $set1.getMatch($set2, 'pid')
 ```
 
-In the query above, the result `$matching_pids`, contains the vertices that were in `$set1`, and `$set2`, and had the same `pid` (process id) annotation. If a simple intersection query was used like `$matching_pids = $set1 & $set2`, then `$matching_pids` would have contained the vertices that were in `$set1`, and `$set2`, and had the same set of all annotations (not just `pid`).
+In the query above, the result `$matching_pids`, contains the vertices that were in `$set1`, and `$set2`, and had the same `pid` (process id) annotation value. If a simple intersection query was used like `$matching_pids = $set1 & $set2`, then `$matching_pids` would have contained the vertices that were in `$set1`, and `$set2`, and had the same set of _**all**_ annotations (not just `pid` annotation).
 
-## C. Example
+## C. CamFlow Example
 
-The following describes a subset of CamFlow provenance captured for a given scenario, the cross namespace data flow in that scenario, and the SPADE queries (including `getMatch`) to extract the data flow in that scenario.
+The following describes a subset of CamFlow provenance captured for a given scenario, the cross namespace data flow in that scenario, and the SPADE queries (using `getMatch`) to extract the data flow subgraph.
 
-### C.1. Scenario
+### I. Scenario
 
 CamFlow is used to collect provenance for system activity where:
 * A process (called `writer`) in IPC namespace `X` writes to a file
 * A process (called `reader`) in IPC namespace `Y` reads the same file that the `writer` process wrote to
 
-In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the CamFlow provenance graph below:<link>.
+In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the CamFlow provenance graph below:<p align='center'><img src='img/getMatch-camflow-graph-complete.svg'/></p>
 
-In the image above, the activity of the scenario that can be seen is:
+In the image above, the activity of the scenario shown is:
 
-a. The `writer` process (`pid:1917`), and it's IPC namespace (`ipcns:4026531839`). The `writer` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with annotation `object_type:process_memory`. <link>
-b. The `reader` process (`pid:1919`), and it's IPC namespace (`ipcns:4026532201`). The `reader` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with annotation `object_type:process_memory`. <link>
-c. The path `/tmp/testfile` that is written, and read in the scenario. This is represented by the vertex with annotation 'object_type:path'. 
-d. The write of the path `/tmp/testfile`. The write on a path is represented by an edge incident on the inode vertex with annotation `object_type:file` of the path. The edge itself has the annotation `relation_type:write`. <link> 
-e. The read of the path `/tmp/testfile` is represented the same way as the write except that the edge has the annotation `relation_type:read`. <link>
+1. The `writer` process (`pid:1917`), and it's IPC namespace (`ipcns:4026531839`). The `writer` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with the annotation `object_type:process_memory`
+2. The `reader` process (`pid:1919`), and it's IPC namespace (`ipcns:4026532201`). The `reader` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with the annotation `object_type:process_memory`
+3. The path `/tmp/testfile` that is written, and read in the scenario. This is represented by the vertex with the annotation 'object_type:path'
+4. The write of the path `/tmp/testfile`. The write on a path is represented by an edge incident on an inode vertex with the annotation `object_type:file` of the path. The edge itself has the annotation `relation_type:write`
+5. The read of the path `/tmp/testfile` is represented the same way as the write except that the edge has the annotation `relation_type:read`
 
-### C.2. Query Approach
+### II. Query Approach
 
-Given the provenance graph, the goal is to construct a series of queries that can be used extract to cross namespace data flow because of a write, and a read of a path. The approach taken can be broken down into the following steps:
-a. Find the inodes that were written to
-b. Find the tasks (processes) that wrote to the inodes
-c. Find the process memory vertices (contains namespace identifiers) of the tasks in (b)
-d. Find the inodes that were read from
-e. Find the common inodes between (a), and (d)
-f. Find the tasks that read from the common inodes in (e)
-g. Find the process memory vertices (contains namespace identifiers) of the tasks in (f)
-h. Find the process memory vertices which match on namespace identifiers between (c), and (g)
-i. Find the process memory vertices that were either in (c), or (g), but not both
-j. Construct a graph using only the vertices found above to get a subgraph which represents a cross namespace data flow because of inodes
+Given the provenance graph, the goal is to construct a series of queries that can be used extract to cross namespace data flow because of a write, and the read of the same path. The approach taken can be broken down into the following steps:
 
-### C.3. Queries
+1. Find the inodes that were written to
+2. Find the tasks (processes) that wrote to the inodes
+3. Find the process memory vertices (contain namespace identifiers) of the tasks in (1)
+4. Find the inodes that were read from
+5. Find the common inodes between (1), and (4)
+6. Find the tasks that read from the common inodes in (5)
+7. Find the process memory vertices (contain namespace identifiers) of the tasks in (6)
+8. Find the process memory vertices which match on namespace identifiers between (3), and (7)
+9. Find the process memory vertices that were either in (3), or (7), but not in both
+10. Construct a graph using only the vertices, and edges found above to get a subgraph which represents a cross namespace data flow because of inodes
 
-Following are the queries for the approach mentioned in `C.2`. Queries are preceded by comments (lines starting with `#`) to describe the following query. Also, the queries below can be copied to a file, and executed in the SPADE query client by using the command `load <path to file with queries>`.
+### III. Queries
+
+Following are the queries for the approach mentioned in `II`. Queries are preceded by comments (lines starting with `#`) to describe the  query that follows. Also, the queries below can be copied to a file, and executed in the SPADE query client by using the command `load <path to file with queries>`.
 
 ```
 # Group all types of relevant vertices into respective variables for convenience.
@@ -130,4 +131,4 @@ erase $writing_tasks_to_memorys $read_edges $read_files $common_files_to_paths
 erase $reading_tasks_to_common_files $reading_tasks_to_memorys $common_memorys
 ```
 
-The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `C.1` (shown below). <link>
+The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `I` (shown below).<p align='center'><img src='img/getMatch-camflow-graph-result.svg'/></p>
