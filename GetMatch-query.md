@@ -24,7 +24,9 @@ CamFlow is used to collect provenance for system activity where:
 * A process (called `writer`) in IPC namespace `X` writes to a file
 * A process (called `reader`) in IPC namespace `Y` reads the same file that the `writer` process wrote to
 
-In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces, therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the CamFlow provenance graph below:<p align='center'><img src='img/getMatch-camflow-graph-complete.svg'/></p>
+In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces, therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the ![CamFlow provenance graph](img/getMatch-camflow-graph-complete.svg)
+
+<!-- <p align='center'><img src='img/getMatch-camflow-graph-complete.svg'/></p> -->
 
 In the image above, the activity of the scenario shown is:
 
