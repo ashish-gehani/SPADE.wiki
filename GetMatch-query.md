@@ -1,18 +1,20 @@
 ## A. Overview
 
-SPADE's query client can be used to query stored provenance graph for forensic analysis. The complete list of queries that SPADE supports are documented [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md). This page documents the usage of the query `getMatch`, and illustrates it's usage by extracting cross namespace data flows in a [CamFlow](https://camflow.org/) provenance graph.
+SPADE's query client can be used to retrieve stored provenance for subsequent analysis. The complete list of queries that the QuickGrail query surface supports are documented [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md).
+
+This page documents usage of the query `getMatch`. It illustrates this by identifying cross-namespace data flows in a [CamFlow](https://camflow.org/) provenance graph.
 
 ## B. GetMatch
 
-In provenance graph querying, a use case often arises where the user wants to find common vertices (or edges) in two graphs i.e. an intersection. SPADE query client supports the operator `&` to get an intersection, for example, `$common = $set1 & $set2`. The intersection operator works by comparing all annotations of the graph elements in the given sets, and returns the graph elements where the complete set of annotations matched. While, this intersection operation is beneficial on its own, it does not provide a way to intersect based on only a subset of the annotations of graph elements. This is supported by the query `getMatch`.
+When querying provenance graphs, an analyst may be interested in finding common vertices (or edges) in two different graphs -- that is, their intersection. SPADE query support provides the operator `&` for this. For example, `$common = $set1 & $set2` will extract elements present in both `$set1` and `$set2` and store them in `$common`. The intersection operator works by comparing all annotations of graph (vertex or edge) elements in the given sets. It only returns graph elements for which **all** the annotations match. Though this is useful in some situations, in others even a **partial** match of annotations suffices. The `getMatch` query provides support for this.
 
-The `getMatch` query operates on a subject graph, an object graph, and a variable number of names of annotation keys of graph elements. It works by comparing only the specified annotations on graph elements in the subject graph, and the object graph. The result of `getMatch` contains the graph elements where the specified annotations matched while ignoring unspecified annotations. An example query is given below:
+The `getMatch` query operates on a subject graph (`$set1` in the example below), an object graph (`$set2` below), and a list of annotation keys. It works by comparing only the specified annotations of graph elements in the subject and object graphs. The result of `getMatch` contains the elements where the specified annotations matched while ignoring other annotations. Consider the sample query below:
 
 ```
 -> $matching_pids = $set1.getMatch($set2, 'pid')
 ```
 
-In the query above, the result `$matching_pids`, contains the vertices that were in `$set1`, and `$set2`, and had the same `pid` (process id) annotation value. If a simple intersection query was used like `$matching_pids = $set1 & $set2`, then `$matching_pids` would have contained the vertices that were in `$set1`, and `$set2`, and had the same set of _**all**_ annotations (not just `pid` annotation).
+Each vertex in `$set1` will only be added to `$matching_pids` if there is a vertex in `$set2` that has the same value for the `pid` annotation key. Similarly, the only vertices in `$set2` that will appear in `$matching_pids` are those with a value for the `pid` annotation key that is also present in some vertex in `$set1`.
 
 ## C. CamFlow Example
 
