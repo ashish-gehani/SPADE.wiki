@@ -4,9 +4,9 @@ SPADE's query client can be used to query stored provenance graph for forensic a
 
 ## B. GetMatch
 
-In provenance graph querying, a use case often arises where the user wants to find common vertices (or edges) in two vertex sets i.e. an intersection. SPADE supports the operator `&` to do an intersection, for example, `$common = $set1 & $set2`. The intersection operator works by comparing the hashes of all annotations of the graph elements in the given sets, and returns the graph elements with the matching hashes as the intersection set. While, this intersection operation is beneficial on its own, it does not provide a way to intersect based on only a subset of the annotations of graph elements. This is supported by the query `getMatch`.
+In provenance graph querying, a use case often arises where the user wants to find common vertices (or edges) in two graphs i.e. an intersection. SPADE query client supports the operator `&` to get an intersection, for example, `$common = $set1 & $set2`. The intersection operator works by comparing all annotations of the graph elements in the given sets, and returns the graph elements where the complete set of annotations matched. While, this intersection operation is beneficial on its own, it does not provide a way to intersect based on only a subset of the annotations of graph elements. This is supported by the query `getMatch`.
 
-The `getMatch` query operates on a subject graph, an object graph, and a variable number of names of annotation keys of graph elements. It works by comparing only the specified annotations on graph elements in the subject graph, and the object graph. The result of `getMatch` contains the graph elements where the specified annotations matched while other annotations were ignored. An example query is given below:
+The `getMatch` query operates on a subject graph, an object graph, and a variable number of names of annotation keys of graph elements. It works by comparing only the specified annotations on graph elements in the subject graph, and the object graph. The result of `getMatch` contains the graph elements where the specified annotations matched while ignoring unspecified annotations. An example query is given below:
 
 ```
 -> $matching_pids = $set1.getMatch($set2, 'pid')
@@ -24,7 +24,7 @@ CamFlow is used to collect provenance for system activity where:
 * A process (called `writer`) in IPC namespace `X` writes to a file
 * A process (called `reader`) in IPC namespace `Y` reads the same file that the `writer` process wrote to
 
-In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the CamFlow provenance graph below:<p align='center'><img src='img/getMatch-camflow-graph-complete.svg'/></p>
+In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces, therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the CamFlow provenance graph below:<p align='center'><img src='img/getMatch-camflow-graph-complete.svg'/></p>
 
 In the image above, the activity of the scenario shown is:
 
@@ -42,13 +42,13 @@ Given the provenance graph, the goal is to construct a series of queries that ca
 
 1. Find the inodes that were written to
 2. Find the tasks (processes) that wrote to the inodes
-3. Find the process memory vertices (contain namespace identifiers) of the tasks in (1)
+3. Find the process memory vertices (contain namespace identifiers) of the tasks in (2)
 4. Find the inodes that were read from
 5. Find the common inodes between (1), and (4)
 6. Find the tasks that read from the common inodes in (5)
 7. Find the process memory vertices (contain namespace identifiers) of the tasks in (6)
 8. Find the process memory vertices which match on namespace identifiers between (3), and (7)
-9. Find the process memory vertices that were either in (3), or (7), but not in both
+9. Find the process memory vertices that were either in (3), or (7), but not in both. This is the set of process memory vertices where the namespaces identifiers did not match
 10. Construct a graph using only the vertices, and edges found above to get a subgraph which represents a cross namespace data flow because of inodes
 
 ### III. Queries
