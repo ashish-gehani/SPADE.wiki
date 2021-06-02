@@ -36,7 +36,7 @@ The **SPADE** storage that is to be queried can be specified using the command:
 set storage <storage class name>
 ```
 
-Alternatively, a default can set in `cfg/spade.client.CommandLine.config`.
+Alternatively, a default storage can be set in `cfg/spade.client.CommandLine.config`.
 
 Currently, three types of storage can be queried: [Quickstep](https://quickstep.cs.wisc.edu), [PostgreSQL](https://www.postgresql.org), or [Neo4j](https://neo4j.com/neo4j-graph-database/).
 
@@ -59,7 +59,7 @@ Querying can then commence using the commands described [here](https://github.co
 
 Use `exit` to leave the query client.
 
-Upon starting, the query client tries to execute the commands in `cfg/spade.client.CommandLine.config`. Upon exit, it saves the  query history at that point to the same file. This allows query state (such as the current storage and environment variables) to be automatically restored in subsequent sessions.
+Upon starting, the query client tries to execute the commands in `cfg/spade.client.CommandLine.config`. Upon exit, it saves the query history at that point to the same file. This allows query state (such as the current storage and environment variables) to be automatically restored in subsequent sessions.
 
 ---
 
@@ -238,7 +238,7 @@ A graph can also be exported in [Graphviz](http://www.graphviz.org/) DOT format.
 -> %test_constraint = "name" == 'galileo'
 -> $test_vertices = $base.getVertex(%test_constraint)
 -> export > /tmp/galileo.dot
--> visualize force $test_vertices
+-> dump all $test_vertices
 Output exported to file /tmp/galileo.dot
 ```
 
