@@ -18,7 +18,7 @@ In the query above, the result `$matching_pids`, contains the vertices that were
 
 The following describes a subset of CamFlow provenance captured for a given scenario, the cross namespace data flow in that scenario, and the SPADE queries (using `getMatch`) to extract the data flow subgraph.
 
-### D. Scenario
+### I. Scenario
 
 CamFlow is used to collect provenance for system activity where:
 * A process (called `writer`) in IPC namespace `X` writes to a file
@@ -34,7 +34,7 @@ In the image above, the activity of the scenario shown is:
 4. The write of the path `/tmp/testfile`. The write on a path is represented by an edge incident on an inode vertex with the annotation `object_type:file` of the path. The edge itself has the annotation `relation_type:write`
 5. The read of the path `/tmp/testfile` is represented the same way as the write except that the edge has the annotation `relation_type:read`
 
-### E. Query Approach
+### II. Query Approach
 
 Given the provenance graph, the goal is to construct a series of queries that can be used extract to cross namespace data flow because of a write, and the read of the same path. The approach taken can be broken down into the following steps:
 
@@ -49,9 +49,9 @@ Given the provenance graph, the goal is to construct a series of queries that ca
 9. Find the process memory vertices that were either in (3), or (7), but not in both
 10. Construct a graph using only the vertices, and edges found above to get a subgraph which represents a cross namespace data flow because of inodes
 
-### F. Queries
+### III. Queries
 
-Following are the queries for the approach mentioned in `E`. Queries are preceded by comments (lines starting with `#`) to describe the  query that follows. Also, the queries below can be copied to a file, and executed in the SPADE query client by using the command `load <path to file with queries>`.
+Following are the queries for the approach mentioned in `II`. Queries are preceded by comments (lines starting with `#`) to describe the  query that follows. Also, the queries below can be copied to a file, and executed in the SPADE query client by using the command `load <path to file with queries>`.
 
 ```
 # Group all types of relevant vertices into respective variables for convenience.
@@ -131,4 +131,4 @@ erase $writing_tasks_to_memorys $read_edges $read_files $common_files_to_paths
 erase $reading_tasks_to_common_files $reading_tasks_to_memorys $common_memorys
 ```
 
-The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `C.1` (shown below).<p align='center'><img src='img/getMatch-camflow-graph-result.svg'/></p>
+The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `I` (shown below).<p align='center'><img src='img/getMatch-camflow-graph-result.svg'/></p>
