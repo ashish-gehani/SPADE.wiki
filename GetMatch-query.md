@@ -34,6 +34,8 @@ In the image above, the activity of the scenario shown is:
 4. The write of the path `/tmp/testfile`. The write on a path is represented by an edge incident on an inode vertex with the annotation `object_type:file` of the path. The edge itself has the annotation `relation_type:write`
 5. The read of the path `/tmp/testfile` is represented the same way as the write except that the edge has the annotation `relation_type:read`
 
+The CamFlow provenance log for the scenario above can be found [here](traces/Fedora/CamFlow/GetMatch/audit.log).
+
 ### II. Query Approach
 
 Given the provenance graph, the goal is to construct a series of queries that can be used extract to cross namespace data flow because of a write, and the read of the same path. The approach taken can be broken down into the following steps:
@@ -51,7 +53,7 @@ Given the provenance graph, the goal is to construct a series of queries that ca
 
 ### III. Queries
 
-Following are the queries for the approach mentioned in `II`. Queries are preceded by comments (lines starting with `#`) to describe the  query that follows. Also, the queries below can be copied to a file, and executed in the SPADE query client by using the command `load <path to file with queries>`.
+Following are the queries for the approach mentioned in `C.II`. Queries are preceded by comments (lines starting with `#`) to describe the  query that follows. Also, the queries below can be copied to a file, and executed in the SPADE query client by using the command `load <path to file with queries>`.
 
 ```
 # Group all types of relevant vertices into respective variables for convenience.
@@ -131,4 +133,4 @@ erase $writing_tasks_to_memorys $read_edges $read_files $common_files_to_paths
 erase $reading_tasks_to_common_files $reading_tasks_to_memorys $common_memorys
 ```
 
-The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `I` (shown below).<p align='center'><img src='img/getMatch-camflow-graph-result.svg'/></p>
+The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `C.I` (shown below).<p align='center'><img src='img/getMatch-camflow-graph-result.svg'/></p>
