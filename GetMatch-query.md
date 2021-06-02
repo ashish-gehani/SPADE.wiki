@@ -1,10 +1,10 @@
-## A. Overview
+## Overview
 
 SPADE's query client can be used to retrieve stored provenance for subsequent analysis. The complete list of queries that the QuickGrail query surface supports are documented [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md).
 
 This page documents usage of the query `getMatch`. It illustrates this by identifying cross-namespace data flows in a [CamFlow](https://camflow.org/) provenance graph.
 
-## B. GetMatch
+## GetMatch
 
 When querying provenance graphs, an analyst may be interested in finding common vertices (or edges) in two different graphs -- that is, their intersection. SPADE query support provides the operator `&` for this. For example, `$common = $set1 & $set2` will extract elements present in both `$set1` and `$set2` and store them in `$common`. The intersection operator works by comparing all annotations of graph (vertex or edge) elements in the given sets. It only returns graph elements for which **all** the annotations match. Though this is useful in some situations, in others even a **partial** match of annotations suffices. The `getMatch` query provides support for this.
 
@@ -16,17 +16,21 @@ The `getMatch` query operates on a subject graph (`$set1` in the example below),
 
 Each vertex in `$set1` will only be added to `$matching_pids` if there is a vertex in `$set2` that has the same value for the `pid` annotation key. Similarly, the only vertices in `$set2` that will appear in `$matching_pids` are those with a value for the `pid` annotation key that is also present in some vertex in `$set1`.
 
-## C. CamFlow Example
+## CamFlow Cross-IPC Namespace Example
 
-The following describes a subset of CamFlow provenance captured for a given scenario, the cross namespace data flow in that scenario, and the SPADE queries (using `getMatch`) to extract the data flow subgraph.
+Below is described a scenario where data flows from one process to another when they are in two different IPC namespaces. After that, the use of `getMatch` is described to illustrate how such cross-namespace flows can be identified.
 
-### I. Scenario
+### Scenario
 
 CamFlow is used to collect provenance for system activity where:
 * A process (called `writer`) in IPC namespace `X` writes to a file
 * A process (called `reader`) in IPC namespace `Y` reads the same file that the `writer` process wrote to
 
-In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces, therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the CamFlow provenance graph below:<p align='center'><img src='img/getMatch-camflow-graph-complete.svg'/></p>
+### Provenance
+
+In the above scenario, there is a data flow to the `reader` process from the `writer` process. Since the two processes exist in different IPC namespaces, cross-namespace provenance has arisen. It can be seen in this ![CamFlow graph](img/getMatch-camflow-graph-complete.svg).
+
+<!-- <p align='center'><img src='img/getMatch-camflow-graph-complete.svg'/></p> -->
 
 In the image above, the activity of the scenario shown is:
 
