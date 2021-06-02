@@ -58,7 +58,7 @@ Using the **SPADE** query client (invoked with `spade query`), the graph of the 
 ```
 -> $c1_lineage_limit_10 = $base.getLineage($base.getVertex("pid" == '10'), 100, 'ancestors').limit(10)
 -> export > /tmp/ancestors.dot
--> visualize force $c1_lineage_limit_10
+-> dump all $c1_lineage_limit_10
 Output exported to file /tmp/ancestors.dot
 ```
 
@@ -75,7 +75,7 @@ Similarly, the graph in which the same vertex is part of the provenance can be r
 ```
 -> $c1_lineage_limit_10_desc = $base.getLineage($base.getVertex("pid" == '10'), 100, 'descendants').limit(10)
 -> export > /tmp/descendants.dot
--> visualize force $c1_lineage_limit_10_desc
+-> dump all $c1_lineage_limit_10_desc
 Output exported to file /tmp/descendants.dot
 ```
 
