@@ -24,28 +24,42 @@ CamFlow is used to collect provenance for system activity where:
 * A process (called `writer`) in IPC namespace `X` writes to a file
 * A process (called `reader`) in IPC namespace `Y` reads the same file that the `writer` process wrote to
 
-In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the CamFlow provenance graph below:<link>.
+In this scenario, there is a data flow between the `reader` process, and the `writer` process because the same file was written, and then read by the two processes. Since the two processes exist in different IPC namespaces therefore the data flow is considered to be cross namespace data flow. This scenario is shown in the CamFlow provenance graph below:<p align='center'><img src='img/getMatch-camflow-graph-complete.svg'/></p>
 
 In the image above, the activity of the scenario that can be seen is:
 
-a. The `writer` process (`pid:1917`), and it's IPC namespace (`ipcns:4026531839`). The `writer` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with annotation `object_type:process_memory`. <link>
-b. The `reader` process (`pid:1919`), and it's IPC namespace (`ipcns:4026532201`). The `reader` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with annotation `object_type:process_memory`. <link>
-c. The path `/tmp/testfile` that is written, and read in the scenario. This is represented by the vertex with annotation 'object_type:path'. 
-d. The write of the path `/tmp/testfile`. The write on a path is represented by an edge incident on the inode vertex with annotation `object_type:file` of the path. The edge itself has the annotation `relation_type:write`. <link> 
-e. The read of the path `/tmp/testfile` is represented the same way as the write except that the edge has the annotation `relation_type:read`. <link>
+a. The `writer` process (`pid:1917`), and it's IPC namespace (`ipcns:4026531839`). The `writer` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with annotation `object_type:process_memory`
+
+b. The `reader` process (`pid:1919`), and it's IPC namespace (`ipcns:4026532201`). The `reader` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with annotation `object_type:process_memory`
+
+c. The path `/tmp/testfile` that is written, and read in the scenario. This is represented by the vertex with annotation 'object_type:path'
+ 
+d. The write of the path `/tmp/testfile`. The write on a path is represented by an edge incident on the inode vertex with annotation `object_type:file` of the path. The edge itself has the annotation `relation_type:write`
+
+e. The read of the path `/tmp/testfile` is represented the same way as the write except that the edge has the annotation `relation_type:read`
 
 ### C.2. Query Approach
 
 Given the provenance graph, the goal is to construct a series of queries that can be used extract to cross namespace data flow because of a write, and a read of a path. The approach taken can be broken down into the following steps:
+
 a. Find the inodes that were written to
+
 b. Find the tasks (processes) that wrote to the inodes
+
 c. Find the process memory vertices (contains namespace identifiers) of the tasks in (b)
+
 d. Find the inodes that were read from
+
 e. Find the common inodes between (a), and (d)
+
 f. Find the tasks that read from the common inodes in (e)
+
 g. Find the process memory vertices (contains namespace identifiers) of the tasks in (f)
+
 h. Find the process memory vertices which match on namespace identifiers between (c), and (g)
+
 i. Find the process memory vertices that were either in (c), or (g), but not both
+
 j. Construct a graph using only the vertices found above to get a subgraph which represents a cross namespace data flow because of inodes
 
 ### C.3. Queries
@@ -130,4 +144,4 @@ erase $writing_tasks_to_memorys $read_edges $read_files $common_files_to_paths
 erase $reading_tasks_to_common_files $reading_tasks_to_memorys $common_memorys
 ```
 
-The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `C.1` (shown below). <link>
+The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `C.1` (shown below).<p align='center'><img src='img/getMatch-camflow-graph-result.svg'/></p>
