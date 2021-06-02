@@ -93,6 +93,7 @@ high
 name,euid,remote address[EncryptedIPAddress],path[EncryptedPath],time[EncryptedTime],operation
 
 ```
+<!--
 
 ## Differential Privacy
 Differential privacy is a mechanism of sharing details and patterns of a database without disclosing information about individual records in that database. Under differential privacy, we typically share aggregate information on a database with the addition of noise such that it is still provides useful information to the end user. [ε-differential privacy](https://link.springer.com/chapter/10.1007/11681878_14) provides a mathematical definition of the differential privacy mechanism with the privacy loss bounded by the parameter ε. An in-depth introduction and explanation to differential privacy can be found [here](https://www.youtube.com/watch?v=OfWj89oRD7g).
@@ -120,3 +121,5 @@ In this query, the `$operations` variable contains edges for all system operatio
 Users can enable differential privacy in the **SPADE** configuration for the result of these aggregate queries.
 
 **details on how to set the configurations for this process go here**
+
+-->
