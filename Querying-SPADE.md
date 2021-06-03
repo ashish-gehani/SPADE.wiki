@@ -244,5 +244,17 @@ Output exported to file /tmp/galileo.dot
 
 ---
 
+### Loading queries ###
+
+For convenience, SPADE query client supports loading queries from a file. This can be done using the command:
+
+```
+-> load /tmp/SPADE-queries
+```
+
+Each line in the file `/tmp/SPADE-queries` is treated as a complete SPADE query. Upon error in the execution of a query in the file, the remaining queries are discarded with an error message. Comments can be added by starting a line with `#`.
+
+---
+
   * [[An illustration of the use of the query command.|Example illustrating provenance querying]]
   * [Reference description of complete query surface](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md)
