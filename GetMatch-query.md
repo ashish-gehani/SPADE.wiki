@@ -4,39 +4,45 @@ SPADE's query client can be used to retrieve stored provenance for subsequent an
 
 This page documents usage of the query `getMatch`. It illustrates this by identifying cross-namespace data flows in a [CamFlow](https://camflow.org/) provenance graph.
 
-## GetMatch
+## Partial Matching
 
-When querying provenance graphs, an analyst may be interested in finding common vertices (or edges) in two different graphs -- that is, their intersection. SPADE query support provides the operator `&` for this. For example, `$common = $set1 & $set2` will extract elements present in both `$set1` and `$set2` and store them in `$common`. The intersection operator works by comparing all annotations of graph (vertex or edge) elements in the given sets. It only returns graph elements for which **all** the annotations match. Though this is useful in some situations, in others even a **partial** match of annotations suffices. The `getMatch` query provides support for this.
+When querying provenance graphs, an analyst may be interested in finding common vertices (or edges) in two different graphs -- that is, their intersection. SPADE query support provides the operator `&` for this. For example, `$common = $set1 & $set2` will extract elements present in both `$set1` and `$set2` and store them in `$common`. The intersection operator works by comparing all annotations of graph (vertex or edge) elements in the given sets. It only returns graph elements for which **all** the annotations match.
 
-The `getMatch` query operates on a subject graph (`$set1` in the example below), an object graph (`$set2` below), and a list of annotation keys. It works by comparing only the specified annotations of graph elements in the subject and object graphs. The result of `getMatch` contains the elements where the specified annotations matched while ignoring other annotations. Consider the sample query below:
+In some contexts, even a **partial** match of annotations suffices. The `getMatch` query provides support for this. More specifically, `getMatch` operates on a subject graph (`$set1` in the example below), an object graph (`$set2` below), and a list of annotation keys ('pid' below). It works by comparing only the specified annotations of graph elements in the subject and object graphs. The result of `getMatch` contains the elements for which the specified annotation keys had matching values in both graphs. Annotations with keys that were not specified are ignored.
+
+An example query:
 
 ```
 -> $matching_pids = $set1.getMatch($set2, 'pid')
 ```
 
-Each vertex in `$set1` will only be added to `$matching_pids` if there is a vertex in `$set2` that has the same value for the `pid` annotation key. Similarly, the only vertices in `$set2` that will appear in `$matching_pids` are those with a value for the `pid` annotation key that is also present in some vertex in `$set1`.
+Above, each vertex in `$set1` will only be added to `$matching_pids` if there is a vertex in `$set2` that has the same value for the `pid` annotation key. Similarly, the only vertices in `$set2` that will appear in `$matching_pids` are those with a value for the `pid` annotation key that is also present in some vertex in `$set1`.
 
 ## CamFlow Cross-IPC Namespace Example
 
-Below is described a scenario where data flows from one process to another when they are in two different IPC namespaces. After that, the use of `getMatch` is described to illustrate how such cross-namespace flows can be identified.
+A scenario is described below where data flows from one process to another while the two are in different IPC namespaces. After that, the use of `getMatch` is described to illustrate how the resulting cross-namespace provenance can be identified.
 
 ### Scenario
 
 CamFlow is used to collect provenance for system activity where:
-* A process (called `writer`) in IPC namespace `X` writes to a file
-* A process (called `reader`) in IPC namespace `Y` reads the same file that the `writer` process wrote to
+* A process (called `writer`) in IPC namespace `X` writes to a file.
+* A process (called `reader`) in IPC namespace `Y` reads the same file that the `writer` process wrote to.
 
-### Provenance
+### Provenance Elements
 
 In the above scenario, there is a data flow to the `reader` process from the `writer` process. Since the two processes exist in different IPC namespaces, cross-namespace provenance arises. It can be seen in this CamFlow graph: [![getMatch](img/getMatch-camflow-graph-complete.svg)](img/getMatch-camflow-graph-complete.svg)
 
-In the image above, the activity of the scenario shown is:
+The figure above depicts the following vertices and edges:
 
-1. The `writer` process (`pid:1917`), and it's IPC namespace (`ipcns:4026531839`). The `writer` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with the annotation `object_type:process_memory`
-2. The `reader` process (`pid:1919`), and it's IPC namespace (`ipcns:4026532201`). The `reader` process is represented by a vertex with the annotation `object_type:task`, and it's IPC namespace can be found in a vertex (connected to the process vertex) with the annotation `object_type:process_memory`
-3. The path `/tmp/testfile` that is written, and read in the scenario. This is represented by the vertex with the annotation 'object_type:path'
-4. The write of the path `/tmp/testfile`. The write on a path is represented by an edge incident on an inode vertex with the annotation `object_type:file` of the path. The edge itself has the annotation `relation_type:write`
-5. The read of the path `/tmp/testfile` is represented the same way as the write except that the edge has the annotation `relation_type:read`
+1. **`writer` process (`pid:1917`) and its IPC namespace (`ipcns:4026531839`)**: The `writer` process is represented by a vertex with the annotation `object_type:task`. Its IPC namespace is in the vertex with annotation `object_type:process_memory` (and is connected to the process vertex).
+
+1. **`reader` process (`pid:1919`) and its IPC namespace (`ipcns:4026532201`)**: The `reader` process is represented by a vertex with the annotation `object_type:task`. Its IPC namespace is in the vertex with annotation `object_type:process_memory` (and is connected to the process vertex).
+
+1. **file at path `/tmp/testfile`**: This is written to and read from. It is represented by the vertex with the annotation `object_type:path`.
+
+1. **write to path `/tmp/testfile`**: The write is represented by an edge incident on an _inode_ vertex with the annotation `object_type:file`. The edge itself has the annotation `relation_type:write`.
+
+1. **read of path `/tmp/testfile`**: It is represented similarly to the write, except that the edge has the annotation `relation_type:read`.
 
 The CamFlow provenance log for the scenario above can be found [here](traces/Fedora/CamFlow/GetMatch/audit.log).
 
