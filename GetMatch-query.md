@@ -48,7 +48,7 @@ The CamFlow provenance log for the scenario above can be found [here](traces/Fed
 
 ### Query Approach
 
-Given the complete provenance graph, the goal is to construct a series of queries that can be used extract to all cross-namespace provenance that arises because of writes to and reads from the same path. This can be broken down into the following steps:
+Given the complete provenance graph, the goal is to construct a series of queries that can be used extract all cross-namespace provenance that arises because of writes to and reads from the same path. This can be broken down into the following steps:
 
 1. Find the inodes that were written to.
 2. Find the tasks (processes) that wrote to the inodes.
@@ -65,7 +65,7 @@ Given the complete provenance graph, the goal is to construct a series of querie
 
 Specific queries are listed below. These can be used to effect the approach described above.
 
-Queries are preceded by comments (on lines starting with `#`) that describe them.
+Queries are preceded by comments (on lines starting with `#`) that describe them, along with the step number to which they belong in the query approach mentioned above.
 
 **Note:** The queries below can be copied to a file. They can then be executed in the SPADE query client using the command: `load <path to file with queries>`
 
@@ -83,46 +83,85 @@ $files = $base.getVertex(object_type = 'file')
 $paths = $base.getVertex(object_type = 'path')
 
 # Find the subgraph representing writes of files.
+###
+# 1
+###
 # Get all edges that represent a write
 $write_edges = $base.getEdge(relation_type = 'write')
 # Get all the written files.
 # Note: the '&' operation with $files is a convenient way of getting only files from $write_edges.getEdgeSource().
 $written_files = $write_edges.getEdgeSource() & $files
 # Get all the paths for the files found.
-# Note: If the empty set is returned, it means the file was written to more than 10 times. Progressively increase the value '10' till the result is not empty.
+###
+# Note: If empty set is returned in $written_files_to_paths, it means the file was written to more than 10 times and the number 10 
+# has to be increased incrementally until the set is not empty.
+# This is because path vertex is connected to the first version of the file vertex. If the path is written to then another version
+# of the file vertex is created which is connected to the last version of the file vertex. So, if a path was written to N times
+# then its file vertex would have N+1 versions (all connected to the previous versions except the first), and only the first version 
+# of the file would be connected to the path vertex.
+###
 $written_files_to_paths = $base.getPath($written_files, $files, 10, $paths, 1)
 
+###
+# 2
+###
 # Get the tasks that wrote to a file.
 $writing_tasks = $write_edges.getEdgeDestination() & $tasks
 # Get the process memory vertices (that contain the namespace identifiers) for all the writing tasks.
 $writing_tasks_to_memorys = $base.getPath($writing_tasks, $memorys, 1)
+
+###
+# 3
+###
 # Get only the process memory vertices.
 $writing_memorys = $writing_tasks_to_memorys.getEdgeDestination() & $memorys
 
+###
+# 4
+###
 # Get the read edges to find files that were read.
 $read_edges = $base.getEdge(relation_type = 'read')
 $read_files = $read_edges.getEdgeDestination() & $files
 
+###
+# 5
+###
 # Find common files -- i.e. ones that were written to and read from. If this is empty, there was no data flow through files.
 $common_files = $written_files & $read_files
 # Find the paths for the files that were common (above).
 $common_files_to_paths = $base.getPath($common_files, $files, 10, $paths, 1)
 $common_paths = $common_files_to_paths & $paths
 
+###
+# 6
+###
 # Find the subset of tasks and their process memory vertices from the set of tasks that read the common files.
 $reading_tasks_to_common_files = $base.getPath($tasks, $common_files, 1)
 $reading_tasks = $reading_tasks_to_common_files & $tasks
 $reading_tasks_to_memorys = $base.getPath($reading_tasks, $memorys, 1)
+
+###
+# 7
+###
 $reading_memorys = $reading_tasks_to_memorys.getEdgeDestination() & $memorys
 
+###
+# 8
+###
 # Find a match between the memory vertices of the reading and writing tasks. This should be limited to finding ones that have the same values for container-related annotation keys. More specifically, these are the namespace identifiers: 'cgroupns', 'ipcns', 'mntns', 'netns', 'pidns', 'utsns'.
 $common_memorys = $reading_memorys.getMatch($writing_memorys, 'cgroupns', 'ipcns', 'mntns', 'netns', 'pidns', 'utsns')
 
+###
+# 9
+###
 # Divide the result from getMatch into two groups. The first group is the result -- i.e. the common ones. The second group is the group with namespaces that didn't match.
 $group1_memorys = $common_memorys
 # If the following query returns an empty set, that means there were no process memory vertices with differing namespaces.
 $group2_memorys = $reading_memorys + $writing_memorys - $common_memorys
 
+###
+# 10
+###
 # Cross-namespace provenance subgraph construction.
 # Get the tasks of the process memorys in both groups.
 $group1_tasks = $base.getPath($tasks, $group1_memorys, 1) & $tasks
