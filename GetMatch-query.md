@@ -30,7 +30,7 @@ CamFlow is used to collect provenance for system activity where:
 
 ### Provenance Elements
 
-In the above scenario, there is a data flow to the `reader` process from the `writer` process. Since the two processes exist in different IPC namespaces, cross-namespace provenance arises. It can be seen in this CamFlow graph: [![getMatch](img/getMatch-camflow-graph-complete.svg)](img/getMatch-camflow-graph-complete.svg)
+In the above scenario, there is a data flow to the `reader` process from the `writer` process. Since the two processes exist in different IPC namespaces, cross-namespace provenance arises. It can be seen in this CamFlow graph: [![getMatch-complete](img/getMatch-camflow-graph-complete.svg)](img/getMatch-camflow-graph-complete.svg)
 
 The figure above depicts the following vertices and edges:
 
@@ -46,24 +46,28 @@ The figure above depicts the following vertices and edges:
 
 The CamFlow provenance log for the scenario above can be found [here](traces/Fedora/CamFlow/GetMatch/audit.log).
 
-### II. Query Approach
+### Query Approach
 
-Given the provenance graph, the goal is to construct a series of queries that can be used extract to cross namespace data flow because of a write, and the read of the same path. The approach taken can be broken down into the following steps:
+Given the complete provenance graph, the goal is to construct a series of queries that can be used extract to all cross-namespace provenance that arises because of writes to and reads from the same path. This can be broken down into the following steps:
 
-1. Find the inodes that were written to
-2. Find the tasks (processes) that wrote to the inodes
-3. Find the process memory vertices (contain namespace identifiers) of the tasks in (2)
-4. Find the inodes that were read from
-5. Find the common inodes between (1), and (4)
-6. Find the tasks that read from the common inodes in (5)
-7. Find the process memory vertices (contain namespace identifiers) of the tasks in (6)
-8. Find the process memory vertices which match on namespace identifiers between (3), and (7)
-9. Find the process memory vertices that were either in (3), or (7), but not in both. This is the set of process memory vertices where the namespaces identifiers did not match
-10. Construct a graph using only the vertices, and edges found above to get a subgraph which represents a cross namespace data flow because of inodes
+1. Find the inodes that were written to.
+2. Find the tasks (processes) that wrote to the inodes.
+3. Find the process memory vertices (that contain namespace identifiers) of the tasks found in (2).
+4. Find the inodes that were read from.
+5. Find the common inodes between those found in (1) and (4).
+6. Find the tasks that read from the common inodes, found in (5).
+7. Find the process memory vertices (that contain namespace identifiers) of the tasks found in (6).
+8. Find the process memory vertices that match on namespace identifiers, considering the sets found in (3) and (7).
+9. Find the process memory vertices that were either in sets found in (3) or (7) but not in both. Note that this is the set of process memory vertices where the namespaces identifiers did not match.
+10. Construct a graph using only the vertices and edges found above. This will yield a subgraph with cross-namespace provenance.
 
-### III. Queries
+### Sample Queries
 
-Following are the queries for the approach mentioned in `C.II`. Queries are preceded by comments (lines starting with `#`) to describe the  query that follows. Also, the queries below can be copied to a file, and executed in the SPADE query client by using the command `load <path to file with queries>`.
+Specific queries are listed below. These can be used to effect the approach described above.
+
+Queries are preceded by comments (on lines starting with `#`) that describe them.
+
+**Note:** The queries below can be copied to a file. They can then be executed in the SPADE query client using the command: `load <path to file with queries>`
 
 ```
 # Group all types of relevant vertices into respective variables for convenience.
@@ -78,69 +82,70 @@ $files = $base.getVertex(object_type = 'file')
 # Group all path vertices which contain the path of an inode in the filesystem. Files are connected to paths.
 $paths = $base.getVertex(object_type = 'path')
 
-# Finding the subgraph representing the writing of a file
+# Find the subgraph representing writes of files.
 # Get all edges that represent a write
 $write_edges = $base.getEdge(relation_type = 'write')
 # Get all the written files.
 # Note: the '&' operation with $files is a convenient way of getting only files from $write_edges.getEdgeSource().
 $written_files = $write_edges.getEdgeSource() & $files
-# Get all the paths for the found files.
-# Note: If empty result is returned then it means the file was written to more than 10 times. Progressively increase that value '10' until the result is not empty.
+# Get all the paths for the files found.
+# Note: If the empty set is returned, it means the file was written to more than 10 times. Progressively increase the value '10' till the result is not empty.
 $written_files_to_paths = $base.getPath($written_files, $files, 10, $paths, 1)
 
-# Get the tasks that wrote to the file
+# Get the tasks that wrote to a file.
 $writing_tasks = $write_edges.getEdgeDestination() & $tasks
-# Get the process memory vertices (these contain the namespace identifiers) for all the writing tasks
+# Get the process memory vertices (that contain the namespace identifiers) for all the writing tasks.
 $writing_tasks_to_memorys = $base.getPath($writing_tasks, $memorys, 1)
-# Get only the process memory vertices
+# Get only the process memory vertices.
 $writing_memorys = $writing_tasks_to_memorys.getEdgeDestination() & $memorys
 
-# Get the read edges to find files which were read
+# Get the read edges to find files that were read.
 $read_edges = $base.getEdge(relation_type = 'read')
 $read_files = $read_edges.getEdgeDestination() & $files
 
-# Find common files i.e. which were written to and read from. If this is empty then there was no data flow through files
+# Find common files -- i.e. ones that were written to and read from. If this is empty, there was no data flow through files.
 $common_files = $written_files & $read_files
-# Find the paths for the files that were common (above)
+# Find the paths for the files that were common (above).
 $common_files_to_paths = $base.getPath($common_files, $files, 10, $paths, 1)
 $common_paths = $common_files_to_paths & $paths
 
-# Find the tasks and their process memory vertices of the tasks that read the common files
+# Find the subset of tasks and their process memory vertices from the set of tasks that read the common files.
 $reading_tasks_to_common_files = $base.getPath($tasks, $common_files, 1)
 $reading_tasks = $reading_tasks_to_common_files & $tasks
 $reading_tasks_to_memorys = $base.getPath($reading_tasks, $memorys, 1)
 $reading_memorys = $reading_tasks_to_memorys.getEdgeDestination() & $memorys
 
-# Now do a match between the memory vertices of the reading tasks, and that of the writing tasks to find the ones with the same values for namespace identifiers: 'cgroupns', 'ipcns', 'mntns', 'netns', 'pidns', 'utsns'
+# Find a match between the memory vertices of the reading and writing tasks. This should be limited to finding ones that have the same values for container-related annotation keys. More specifically, these are the namespace identifiers: 'cgroupns', 'ipcns', 'mntns', 'netns', 'pidns', 'utsns'.
 $common_memorys = $reading_memorys.getMatch($writing_memorys, 'cgroupns', 'ipcns', 'mntns', 'netns', 'pidns', 'utsns')
 
-# Divide the result from getMatch into two groups. The first group is the result i.e. the common ones. The second group is the group with namespaces that didn't match.
+# Divide the result from getMatch into two groups. The first group is the result -- i.e. the common ones. The second group is the group with namespaces that didn't match.
 $group1_memorys = $common_memorys
-# If the following query returns empty result then that means there was no process memory vertices with different namespaces
+# If the following query returns an empty set, that means there were no process memory vertices with differing namespaces.
 $group2_memorys = $reading_memorys + $writing_memorys - $common_memorys
 
-# Cross namespace data flow subgraph construction
-# Get the tasks of the process memorys in both groups
+# Cross-namespace provenance subgraph construction.
+# Get the tasks of the process memorys in both groups.
 $group1_tasks = $base.getPath($tasks, $group1_memorys, 1) & $tasks
 $group2_tasks = $base.getPath($tasks, $group2_memorys, 1) & $tasks
-# Use the files that were read from and written to as the starting point of the contruction
+# Use the files that were read from and written to as the starting point of the contruction.
 $subgraph = $common_files
-# Find the paths of the files involved
+# Find the paths of the files involved.
 $subgraph = $subgraph + $base.getPath($common_files, $files, 10, $common_paths, 1)
-# Find the edges from tasks to files in both groups
+# Find the edges from tasks to files in both groups.
 $subgraph = $subgraph + $base.getPath($group1_tasks, $common_files, 1)
 $subgraph = $subgraph + $base.getPath($group2_tasks, $common_files, 1)
-# Find the edges from files to tasks in both groups
+# Find the edges from files to tasks in both groups.
 $subgraph = $subgraph + $base.getPath($common_files, $group1_tasks, 1)
 $subgraph = $subgraph + $base.getPath($common_files, $group2_tasks, 1)
-# Find the edges from tasks to memory vertices in both groups
+# Find the edges from tasks to memory vertices in both groups.
 $subgraph = $subgraph + $base.getPath($group1_tasks, $group1_memorys, 1)
 $subgraph = $subgraph + $base.getPath($group2_tasks, $group2_memorys, 1)
 
-# Discard intermediate graph variable
+# Discard intermediate graph variables.
 erase $memorys $tasks $files $paths $write_edges $written_files $written_files_to_paths
 erase $writing_tasks_to_memorys $read_edges $read_files $common_files_to_paths
 erase $reading_tasks_to_common_files $reading_tasks_to_memorys $common_memorys
 ```
 
-The graph variable `$subgraph` would contain the result graph for the scenario mentioned in `C.I` (shown below).<p align='center'><img src='img/getMatch-camflow-graph-result.svg'/></p>
+The variable `$subgraph` contains the resulting graph for the scenario described above. It is depicted below:
+[![getMatch-result](img/getMatch-camflow-graph-result.svg)](img/getMatch-camflow-graph-result.svg)
