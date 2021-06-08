@@ -28,7 +28,6 @@
 |sendto() <br> sendmsg()|_WasGeneratedBy_|`send`|
 |unlink() <br> unlinkat()|_WasGeneratedBy_|`unlink`|
 |mq_unlink()|_WasGeneratedBy_|`mq_unlink`|
-|vmsplice()|_WasGeneratedBy_|`vmsplice`|
 |lseek()|_WasGeneratedBy_|`lseek`|
 |madvise()|_WasGeneratedBy_|`madvise`|
 |mq_timedsend()|_WasGeneratedBy_|`mq_timedsend`|
@@ -41,6 +40,7 @@
 |link() <br> linkat() <br> symlink() <br> symlinkat()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`link (read)` <br> <br> `link (write)` <br> <br> `link`|
 |tee()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`tee (read)` <br> <br> `tee (write)` <br> <br> `tee`|
 |splice()|_Used_ <br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`splice (read)` <br> <br> `splice (write)` <br> <br> `splice`|
+|vmsplice()|_Used_ <br> __or__ <br> _WasGeneratedBy_|`vmsplice (read)` <br> <br> `vmsplice (write)`|
 |mmap()|_Used_<br> __and__ <br> _WasGeneratedBy_ <br> __and__ <br> _WasDerivedFrom_|`mmap (read)` <br> <br> `mmap (write)` <br> <br> `mmap`|
 |open() <br> openat()|_Used_<br> __or__ <br> _WasGeneratedBy_|`open` <br> <br> `open`/`create`|
 |mq_open()|_Used_<br> __or__ <br> _WasGeneratedBy_|`mq_open` <br> <br> `mq_open`/`create`|
