@@ -34,9 +34,9 @@ In the above scenario, there is a data flow to the `reader` process from the `wr
 
 The figure above depicts the following vertices and edges:
 
-1. **`writer` process (`pid:1917`) and its IPC namespace (`ipcns:4026531839`)**: The `writer` process is represented by a vertex with the annotation `object_type:task`. Its IPC namespace is in the vertex with annotation `object_type:process_memory` (and is connected to the process vertex).
+1. **`writer` process (`pid:2223`) and its IPC namespace (`ipcns:4026531839`)**: The `writer` process is represented by a vertex with the annotation `object_type:task`. Its IPC namespace is in the vertex with annotation `object_type:process_memory` (and is connected to the process vertex).
 
-1. **`reader` process (`pid:1919`) and its IPC namespace (`ipcns:4026532201`)**: The `reader` process is represented by a vertex with the annotation `object_type:task`. Its IPC namespace is in the vertex with annotation `object_type:process_memory` (and is connected to the process vertex).
+1. **`reader` process (`pid:2226`) and its IPC namespace (`ipcns:4026532201`)**: The `reader` process is represented by a vertex with the annotation `object_type:task`. Its IPC namespace is in the vertex with annotation `object_type:process_memory` (and is connected to the process vertex).
 
 1. **file at path `/tmp/testfile`**: This is written to and read from. It is represented by the vertex with the annotation `object_type:path`.
 
@@ -122,11 +122,11 @@ $common_paths = $common_files_to_paths & $paths
 # Find the subset of tasks and their process memory vertices from the set of tasks that read the common files.
 $reading_tasks_to_common_files = $base.getPath($tasks, $common_files, 1)
 $reading_tasks = $reading_tasks_to_common_files & $tasks
-$reading_tasks_to_memorys = $base.getPath($reading_tasks, $memorys, 1)
+$memorys_to_reading_tasks = $base.getPath($memorys, $reading_tasks, 1)
 
 # 7.
 #
-$reading_memorys = $reading_tasks_to_memorys.getEdgeDestination() & $memorys
+$reading_memorys = $memorys_to_reading_tasks.getEdgeSource() & $memorys
 
 # 8.
 #
@@ -142,9 +142,11 @@ $group2_memorys = $reading_memorys + $writing_memorys - $common_memorys
 
 # 10. Cross-namespace provenance subgraph construction.
 #
-# Get the tasks of the process memorys in both groups.
+# Get the tasks of the process memorys in both groups (in both directions).
 $group1_tasks = $base.getPath($tasks, $group1_memorys, 1) & $tasks
 $group2_tasks = $base.getPath($tasks, $group2_memorys, 1) & $tasks
+$group1_tasks = $base.getPath($group1_memorys, $tasks, 1) & $tasks
+$group2_tasks = $base.getPath($group2_memorys, $tasks, 1) & $tasks
 # Use the files that were read from and written to as the starting point of the contruction.
 $subgraph = $common_files
 # Find the paths of the files involved.
@@ -155,14 +157,16 @@ $subgraph = $subgraph + $base.getPath($group2_tasks, $common_files, 1)
 # Find the edges from files to tasks in both groups.
 $subgraph = $subgraph + $base.getPath($common_files, $group1_tasks, 1)
 $subgraph = $subgraph + $base.getPath($common_files, $group2_tasks, 1)
-# Find the edges from tasks to memory vertices in both groups.
+# Find the edges from tasks to memory vertices in both groups (in both directions).
 $subgraph = $subgraph + $base.getPath($group1_tasks, $group1_memorys, 1)
 $subgraph = $subgraph + $base.getPath($group2_tasks, $group2_memorys, 1)
+$subgraph = $subgraph + $base.getPath($group1_memorys, $group1_tasks, 1)
+$subgraph = $subgraph + $base.getPath($group2_memorys, $group2_tasks, 1)
 
 # Discard intermediate graph variables.
 erase $memorys $tasks $files $paths $write_edges $written_files $written_files_to_paths
 erase $writing_tasks_to_memorys $read_edges $read_files $common_files_to_paths
-erase $reading_tasks_to_common_files $reading_tasks_to_memorys $common_memorys
+erase $reading_tasks_to_common_files $memorys_to_reading_tasks $common_memorys
 ```
 
 The variable `$subgraph` contains the resulting graph for the scenario described above. It is depicted below:
