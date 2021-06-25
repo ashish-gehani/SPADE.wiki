@@ -4,7 +4,7 @@ After fulfilling the necessary requirements for your system, the following steps
 ---
 
 
-### Linux and Mac OS X ###
+### Linux and macOS ###
 
 First, use the following command to download **SPADE**. Ensure that you use the revision number specified in the command as the latest version of the source code may not be stable:
 
