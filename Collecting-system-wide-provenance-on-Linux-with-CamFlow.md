@@ -24,8 +24,8 @@ duplicate = true
 Restart the CamFlow services:
 
 ```
-sudo systemctl enable camconfd.service
-sudo systemctl enable camflowd.service
+sudo systemctl restart camconfd.service
+sudo systemctl restart camflowd.service
 ```
 
 (CamFlow configuration details are [[here|http://camflow.org/#configuration]].)
