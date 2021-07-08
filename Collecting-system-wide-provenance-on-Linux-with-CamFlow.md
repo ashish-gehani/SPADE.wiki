@@ -21,11 +21,18 @@ To ensure vertex endpoints are specified before each edge, edit `/etc/camflow.in
 duplicate = true
 ```
 
+<!--
 Restart the CamFlow services:
 
 ```
 sudo systemctl restart camconfd.service
 sudo systemctl restart camflowd.service
+```
+-->
+Reboot the machine for configuration changes to be applied:
+
+```
+sudo reboot
 ```
 
 (CamFlow configuration details are [[here|http://camflow.org/#configuration]].)
