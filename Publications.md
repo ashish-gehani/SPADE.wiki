@@ -2,7 +2,7 @@
 
   * Ashish Gehani, Raza Ahmad, and Hassaan Irshad, **Practical Provenance Privacy Protection**, _13th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2021.Privacy.pdf)]
 
-  * Ashish Gehani, Raza Ahmad, Hassaan Irshad, Jianqiao Zhu, and Jignesh Patel, **Digging Into "Big Provenance" With SPADE**, _ACM Queue, Vol. 19(3)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/Queue-2021.QuickGrail.pdf)]
+  * Ashish Gehani, Raza Ahmad, Hassaan Irshad, Jianqiao Zhu, and Jignesh Patel, **Digging Into "Big Provenance" (With SPADE)**, _ACM Queue, Vol. 19(3)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/Queue-2021.QuickGrail.pdf)]
 
   * Xutong Chen, Hassaan Irshad, Yan Chen, Ashish Gehani, and Vinod Yegneswaran, **Clarion: Sound and Clear Provenance Tracking for Microservice Deployments**, _30th USENIX Security Symposium_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/US-2021.Clarion.pdf)]
 
