@@ -1,3 +1,11 @@
+  * Hassaan Irshad, Gabriela Ciocarlie, Ashish Gehani, Vinod Yegneswaran, Kyu Lee, Jignesh Patel, Somesh Jha, Yonghwi Kwon, Dongyan Xu, and Xiangyu Zhang, **TRACE: Enterprise-Wide Provenance Tracking For Real-Time APT Detection**, _IEEE Transactions on Information Forensics and Security (TIFS)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/TIFS-2021.TRACE.pdf)]
+
+  * Ashish Gehani, Raza Ahmad, and Hassaan Irshad, **Practical Provenance Privacy Protection**, _13th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2021.Privacy.pdf)]
+
+  * Ashish Gehani, Raza Ahmad, Hassaan Irshad, Jianqiao Zhu, and Jignesh Patel, **Digging Into "Big Provenance" With SPADE**, _ACM Queue, Vol. 19(3)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/Queue-2021.QuickGrail.pdf)]
+
+  * Xutong Chen, Hassaan Irshad, Yan Chen, Ashish Gehani, and Vinod Yegneswaran, **Clarion: Sound and Clear Provenance Tracking for Microservice Deployments**, _30th USENIX Security Symposium_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/US-2021.Clarion.pdf)]
+
   * Raza Ahmad, Eunjin Jung, Carolina de Senne Garcia, Hassaan Irshad, and Ashish Gehani, **Discrepancy Detection in Whole Network Provenance**, _12th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2020. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2020.Discrepancy.pdf)]
 
   * Mathieu Barre, Ashish Gehani, and Vinod Yegneswaran, **Mining Data Provenance to Detect Advanced Persistent Threats**, _11th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2019. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2019.APT_Classifier.pdf)]
