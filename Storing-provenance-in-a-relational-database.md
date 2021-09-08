@@ -71,12 +71,12 @@ Shutting down storage PostgreSQL... done
 To use **SPADE** with [Quickstep](https://quickstep.cs.wisc.edu), the database server must be installed and running. This can be effected with:
 
 ```
-bin/installQuickstep
+bin/manage-quickstep.sh install
 ```
 After Quickstep is installed, the database can be started in the background with:
 
 ```
-bin/startQuickstep /tmp/quickstep-database &
+bin/manage-quickstep.sh start --path /tmp/quickstep-database
 ```
 
 The command above creates the directory `/tmp/quickstep-database` if it does not exist and starts the server on port `3000`, by default. If the directory `/tmp/quickstep-database` already exists, it must a directory that was previously created by Quickstep.
