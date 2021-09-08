@@ -52,4 +52,4 @@
 | | | |
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair() <br> pivot_root() <br> chroot() <br> chdir() <br> fchdir()|None|(Interpretation has indirect effect)|
 
-*[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) signals are translated into unit events.
+*[UBSI](http://www.csl.sri.com/users/gehani/papers/TIFS-2021.TRACE.pdf) signals are translated into unit events.
