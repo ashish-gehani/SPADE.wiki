@@ -101,4 +101,5 @@ The table below outlines the key-value annotations that decorate the OPM element
 
 **NOTE**: Though some `operation` values match system call names, the semantics differ. In particular, the interpretation is provenance-oriented. Multiple system calls may map to a single operation value (such as _chmod()_ and _fchmod()_ both reported as `chmod`). Some system calls have an indirect effect (such as _dup()_ resulting in a new file descriptor resolving to the old path during _read()_ and _write()_ calls). The mapping of system calls to OPM edges is outlined [[here|Linux Audit System Call Events]].
 
-<sup>1</sup> Unit-based selective instrumentation [(UBSI)](https://github.com/kyuhlee/UBSI) extends [BEEP](https://kyuhlee.github.io/publications/ndss13.pdf)'s offline forensic analysis to an online streaming setting.
+<sup>1</sup> Unit-based selective instrumentation (UBSI). For more information, see:
+* Hassaan Irshad, Gabriela Ciocarlie, Ashish Gehani, Vinod Yegneswaran, Kyu Lee, Jignesh Patel, Somesh Jha, Yonghwi Kwon, Dongyan Xu, Xiangyu Zhang, **TRACE: Enterprise-Wide Provenance Tracking For Real-Time APT Detection**, _IEEE Transactions on Information Forensics and Security (TIFS)_, 2021. [[PDF]](http://www.csl.sri.com/users/gehani/papers/TIFS-2021.TRACE.pdf)
