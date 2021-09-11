@@ -41,21 +41,18 @@ Adding storage PostgreSQL... done
 Note that the username and password are not provided when adding the storage in the **SPADE** controller. They are automatically loaded from the configuration file `cfg/spade.storage.PostgreSQL.config`. This is the default version of the file:
 
 ```
-databaseDriver=org.postgresql.Driver
-databaseURLPrefix = jdbc:postgresql://localhost:5432/
-database = spadedb
-databaseUsername = spade
-databasePassword = 12345
-reportingEnabled = false
-bulkUpload = true
-setPrimaryKey = false
-buildSecondaryIndexes = false
-globalTxSize = 1000
+driver=org.postgresql.Driver
+protocol=jdbc:postgresql
+host=localhost
+port=5432
+database=spadedb
+username=spade
+password=12345
+buffer=1000
+reset=false
+secondaryIndexes=false
+fetch=100
 ```
-
-_bulkUpload_ is used to accelerate insertion into the database, but requires PostgresSQL to run on the same host as **SPADE** and the PostgresSQL user specified above to have SQL COPY permission. If either of those are not true, `bulkUpload = false` should be used.
-
-If `bulkUpload = false` is used, _globalTxSize_ insertions are batched together into a single transaction. Using `globalTxSize = 1` ensures that each provenance element is visible to queries as soon as it enters the storage (but imposes higher overhead from the increased number of transactions).
 
 The following command will cause **SPADE** to stop sending provenance records to the PostgreSQL database:
 
