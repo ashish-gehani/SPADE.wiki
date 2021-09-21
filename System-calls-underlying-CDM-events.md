@@ -35,7 +35,7 @@
 |kill()*|EVENT_UNIT <br> or <br> EVENT_SIGNAL|
 |bind() <br> dup() <br> dup2() <br> dup3() <br> mknod() <br> mknodat() <br> pipe() <br> pipe2() <br> socket() <br> fcntl() <br> socketpair()|None**|
 
-*[BEEP](http://cobweb.cs.uga.edu/~kyuhlee/publications/ndss13.pdf) signals are translated into unit events.
+*[UBSI](http://www.csl.sri.com/users/gehani/papers/TIFS-2021.TRACE.pdf) signals are translated into unit events.
 
 **Interpretation has indirect effect.
 
