@@ -43,6 +43,16 @@ An example cross-namespace event (truncated and formatted for simplicity):
   "artifact": {
     "path": "/etc/passwd"
   },
+  artifacts:[
+    {
+      "path": "/etc/passwd",
+      "inode": "880"
+    },
+    {
+      "path": "/etc/passwd",
+      "inode": "881"
+    }
+  ],
   "reader": {
     "pid": "7575",
     "ppid": "7574",
@@ -55,7 +65,8 @@ An example cross-namespace event (truncated and formatted for simplicity):
   },
   "writers": [
     {
-      "mount namespace": "100000002"
+      "mount namespace": "100000002",
+      "pid": "25"
     }
   ]
 }
