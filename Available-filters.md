@@ -43,7 +43,7 @@ An example cross-namespace event (truncated and formatted for simplicity):
   "artifact": {
     "path": "/etc/passwd"
   },
-  artifacts:[
+  "artifacts":[
     {
       "path": "/etc/passwd",
       "inode": "880"
