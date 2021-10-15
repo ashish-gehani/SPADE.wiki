@@ -22,7 +22,7 @@ sudo apt-get install -y auditd bison clang cmake curl flex fuse git ifupdown lib
 
 **Fedora**
 
-For Fedora 31, use the following commands to install the JDK:
+For Fedora 34, use the following commands to install the JDK:
 
 ```
 sudo dnf install -y java-11-openjdk-devel.x86_64
@@ -30,7 +30,7 @@ sudo dnf install -y java-11-openjdk-devel.x86_64
 
 Other dependencies can be installed as following:
 ```
-sudo dnf install -y audit bison clang cmake curl flex fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof unzip uthash-devel wget
+sudo dnf install -y audit audispd-plugins bison clang cmake curl flex fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof unzip uthash-devel wget
 ```
 ---
 
