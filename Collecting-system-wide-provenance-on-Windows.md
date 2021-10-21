@@ -5,11 +5,11 @@ To collect provenance on Windows using the ProcMon reporter, the following steps
 * Start Process Monitor. The tool will automatically begin capturing system-wide events.
 * Perform the tasks for which you want to collect provenance.
 * Stop Process Monitor.
-* Save Process Monitor's log file to disk. This saves the recorded system-wide activity to a single file. The log must be saved in CSV format.
-* In the **SPADE** controller, start the ProcMon reporter with the path to the saved file as an argument, which is `c:\ProcMon.csv` in the example below:
+* Save Process Monitor's log file to disk. This saves the recorded system-wide activity to a single file. The log must be saved in XML format without the stack traces option.
+* In the **SPADE** controller, start the ProcMon reporter with the path to the saved file as an argument, which is `./ProcMon.XML` in the example below:
 
 ```
--> add reporter ProcMon c:\ProcMon.csv
+-> add reporter ProcMon input=./ProcMon.XML
 Adding reporter ProcMon... done
 ```
 
@@ -24,6 +24,7 @@ The Process Monitor log should contain the following columns which can be select
 * Architecture
 * Event Class
 * Operation
+* Date & Time
 * Time of Day
 * Category
 * Path
@@ -32,6 +33,7 @@ The Process Monitor log should contain the following columns which can be select
 * Duration
 * User Name
 * Process ID
+* Thread ID
 * Parent PID
 
 The ProcMon reporter will ingest the log file and send provenance information corresponding to the recorded activity to the **SPADE** kernel.
