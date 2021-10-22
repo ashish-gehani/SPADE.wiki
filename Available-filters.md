@@ -127,3 +127,21 @@ This filter tracks the ancestors of a file and creates a new version each time a
 ### GraphFinesse
 
 This filter tracks the entire lineage graph of a file and creates a new version if a new edge would have created a cycle.
+
+---
+
+### WindowsFeatures
+
+This filter computes features on provenance collected using the [ProcMon](https://github.com/ashish-gehani/SPADE/wiki/Collecting-system-wide-provenance-on-Windows) reporter. The features are computed according to the approach described in the paper: [Mining Data Provenance to Detect Advanced Persistent Threats](http://www.csl.sri.com/users/gehani/papers/TaPP-2019.APT_Classifier.pdf). This filter can be used as follows:
+```
+-> add filter WindowsFeatures position=1 malicious=cmd.exe,Explorer.EXE inceptionTime=10000000 taintedParentWeight=5.0
+Adding filter WindowsFeatures... done
+```
+The command, above, specifies the three following arguments:
+* `malicious`: A comma-separated list of process names to mark as malicious
+* `inceptionTime`: Time window in a process's lifetime to consider as it's inception window
+* `taintedParentWeight`: The weight to use for parent processes to compute the value of taint on child processes
+
+Additionally, the filter (on removal) writes the computed features for processes, and artifacts to `tmp/windows.process.features.csv`, and `tmp/windows.filepath.features.csv`, respectively.
+
+All of the above arguments (except `position`) can also be specified in the configuration file `cfg/spade.filter.WindowsFeatures.config`.
