@@ -22,7 +22,7 @@ Shutting down storage H2... done
 
 ### PostgreSQL ###
 
-To use **SPADE** with [PostgreSQL](https://www.postgresql.org), the database must be installed, started, and configured. These steps can be effected by running:
+To use **SPADE** with [PostgreSQL 13](https://www.postgresql.org), the database must be installed, started, and configured. These steps can be effected by running:
 
 ```
 bin/installPostgres
