@@ -38,10 +38,10 @@
 |junit-4.12.jar|[JUnit](http://junit.org)|[EPL 2.0](https://github.com/junit-team/junit5/blob/master/LICENSE.md)|
 |kafkaclients-CDM20.jar|[Apache Kafka](http://kafka.apache.org/)|[Apache License 2.0](http://kafka.apache.org/)|
 |leveldbjni-all-1.8.jar|[LevelDB](https://github.com/google/leveldb/releases)|[BSD 3-Clause "New" or "Revised" License](https://github.com/google/leveldb/blob/master/LICENSE)|
-|libany_proto-speed.jar|[Google Protocol Buffers](https://github.com/protocolbuffers/protobuf)|[LICENSE](https://github.com/protocolbuffers/protobuf/blob/master/LICENSE)|
+|libany_proto-speed.jar|[Google Protocol Buffers](https://github.com/protocolbuffers/protobuf)|[BSD 3-Clause "New" or "Revised" License](https://github.com/protocolbuffers/protobuf/blob/master/LICENSE)|
 |libdifferentialprivacy.jar|[Google Differential Privacy](https://github.com/google/differential-privacy)|[Apache License 2.0](http://opencsv.sourceforge.net/licenses.html)|
-|libprotobuf_java.jar|[Google Protocol Buffers](https://github.com/protocolbuffers/protobuf)|[LICENSE](https://github.com/protocolbuffers/protobuf/blob/master/LICENSE)|
-|libsummary-proto-speed.jar|[Google Protocol Buffers](https://github.com/protocolbuffers/protobuf)|[LICENSE](https://github.com/protocolbuffers/protobuf/blob/master/LICENSE)|
+|libprotobuf_java.jar|[Google Protocol Buffers](https://github.com/protocolbuffers/protobuf)|[BSD 3-Clause "New" or "Revised" License](https://github.com/protocolbuffers/protobuf/blob/master/LICENSE)|
+|libsummary-proto-speed.jar|[Google Protocol Buffers](https://github.com/protocolbuffers/protobuf)|[BSD 3-Clause "New" or "Revised" License](https://github.com/protocolbuffers/protobuf/blob/master/LICENSE)|
 |mysql-connector-java-5.1.38-bin.jar|[MySQL Connector/J](https://downloads.mysql.com/archives/c-j/)|[GPLv2](https://github.com/mysql/mysql-connector-j/blob/release/8.0/LICENSE)|
 |neo4j-community-4.1.1|[Neo4j](https://neo4j.com/)|[GPLv3](https://neo4j.com/licensing/)|
 |OoaBFilter_commit_31792eb.jar|[Opposite of a BloomFilter](https://github.com/jmhodges/opposite_of_a_bloom_filter/tree/31792eb58e55d67e7f8d7373f1b055a990241cb5)|[MIT License](https://github.com/jmhodges/opposite_of_a_bloom_filter/blob/master/LICENSE)|
