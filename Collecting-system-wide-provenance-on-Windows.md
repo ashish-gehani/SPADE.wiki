@@ -37,3 +37,9 @@ The Process Monitor log should contain the following columns which can be select
 * Parent PID
 
 The ProcMon reporter will ingest the log file and send provenance information corresponding to the recorded activity to the **SPADE** kernel.
+
+---
+
+## Automate provenance collection ##
+
+The above-mentioned ProcessMonitor configuration and usage can be automated by following the steps mentioned [here](https://github.com/ashish-gehani/SPADE/wiki/Automate-provenance-collection-on-Windows).
