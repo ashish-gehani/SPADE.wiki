@@ -13,11 +13,11 @@ This page describes how to use [ProcessMonitor](https://docs.microsoft.com/en-us
 * On host machine, use SSH client to connect to Windows VM: ‘ssh <windows_user_name>@localhost -p 2222’
 * Navigate to the location where ProcessMonitor was extracted
 * Start ProcessMonitor to capture events: `.\Procmon64.exe /BackingFile .\audit.pml /NoFilter /AcceptEula /LoadConfig .\spade.reporter.ProcMon.pmc /Quiet`
-  * ‘/BackingFile’: Only PML format is supported for the log to be saved – It will be converted to XML later.
-  * ‘/NoFilter’: Do not use any saved/default filters
-  * ‘/AcceptEula’: Prevent a pop-up to appear if ProcessMonitor is never used before
-  * ‘/LoadConfig’: Path to the configuration file that specifies the columns required by SPADE
-  * ‘/Quiet’: Prevent filter confirmation pop-up
+  * `/BackingFile`: Only PML format is supported for the log to be saved – It will be converted to XML later.
+  * `/NoFilter`: Do not use any saved/default filters
+  * `/AcceptEula`: Prevent a pop-up to appear if ProcessMonitor is never used before
+  * `/LoadConfig`: Path to the configuration file that specifies the columns required by SPADE
+  * `/Quiet`: Prevent filter confirmation pop-up
 * Perform Windows 10 activity
 * Stop ProcessMonitor: `.\Procmon64.exe /Terminate`. If ProcessMonitor is terminated some other way (like `taskkill` command) then the ProcessMonitor output `audit.pml` file will become corrupted
   * To ensure, that ProcessMonitor has indeed stopped, the PowerShell command `Get-Process Procmon64` can be used to confirm it
