@@ -40,6 +40,6 @@ The ProcMon reporter will ingest the log file and send provenance information co
 
 ---
 
-## Automate provenance collection ##
+### Automating the Process Monitor log collection ###
 
-The above-mentioned ProcessMonitor configuration and usage can be automated by following the steps mentioned [here](https://github.com/ashish-gehani/SPADE/wiki/Automate-provenance-collection-on-Windows).
+The description above involves interactive use. To script the log collection, Process Monitor can be run at the command line. Specific steps are described [here](https://github.com/ashish-gehani/SPADE/wiki/Automated-Process-Monitor-log-collection).
