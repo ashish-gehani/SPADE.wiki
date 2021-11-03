@@ -5,7 +5,7 @@ This page describes how to use [ProcessMonitor](https://docs.microsoft.com/en-us
 * Create and normally start a Windows 10 VM using VirtualBox
 * Open PowerShell with Administrator privileges, and enable `OpenSSH server` by following the steps [here](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse#install-openssh-using-powershell)
 * Download [ProcessMonitor](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon), and extract it in a convenient location
-* Download ProcessMonitor configuration file from here (https://github.com/ashish-gehani/SPADE/raw/master/cfg/spade.reporter.ProcMon.pmc), and store it in the same location as ProcessMonitor
+* Download ProcessMonitor configuration file from [here](https://github.com/ashish-gehani/SPADE/raw/master/cfg/spade.reporter.ProcMon.pmc), and store it in the same location as ProcessMonitor
 * Stop Windows 10 VirtualBox VM
 * In VirtualBox, update Widnows 10 VM networking settings to enable port forwarding from host `0.0.0.0:2222` to guest `<guest_ip>:22`
   * Guest IP can be found using the Windows 10 command `ipconfig`
