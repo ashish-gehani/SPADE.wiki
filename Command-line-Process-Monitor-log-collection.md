@@ -2,7 +2,7 @@
 
 This page describes how to use Process Monitor from the command line. It can be used in a headless Windows 10 VirtualBox virtual machine (VM).
 
-### If needed, configure the VM
+### If needed, configure a Windows VM
 
 * Create and start a [Windows 10](https://www.microsoft.com/en-us/software-download/windows10ISO) VM using [VirtualBox](https://www.virtualbox.org/).
 * Open PowerShell with Administrator privileges and enable `OpenSSH server'. To do so, follow the steps [here](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse#install-openssh-using-powershell).
