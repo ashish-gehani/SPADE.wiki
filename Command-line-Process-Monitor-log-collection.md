@@ -1,11 +1,11 @@
-## Headless Windows 10 virtual machine Process Monitor log collection
+## Command line Windows 10 virtual machine Process Monitor log collection
 
-This page describes how to use [Process Monitor](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon) from the command line in a headless [Windows 10](https://www.microsoft.com/en-us/software-download/windows10ISO) [VirtualBox](https://www.virtualbox.org/) virtual machine (VM).
+This page describes how to use Process Monitor from the command line. It can be used in a headless Windows 10 VirtualBox virtual machine (VM).
 
-### Setup the VM
+### If needed, configure the VM
 
-* Create and start a Windows VM using VirtualBox.
-* Open PowerShell with Administrator privileges and enable `OpenSSH server`. To do so, follow the steps [here](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse#install-openssh-using-powershell).
+* Create and start a [Windows 10](https://www.microsoft.com/en-us/software-download/windows10ISO) VM using [VirtualBox](https://www.virtualbox.org/).
+* Open PowerShell with Administrator privileges and enable `OpenSSH server'. To do so, follow the steps [here](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse#install-openssh-using-powershell).
 * Download and extract [Process Monitor](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon).
 * Download the Process Monitor configuration from [here](https://github.com/ashish-gehani/SPADE/raw/master/cfg/spade.reporter.ProcMon.pmc). Store the file in the same directory as Process Monitor.
 * Stop the Windows VirtualBox VM.
@@ -16,7 +16,7 @@ This page describes how to use [Process Monitor](https://docs.microsoft.com/en-u
 * On the host machine, use an `ssh` client to connect to the Windows VM:
   * `ssh <windows_user_name>@localhost -p 2222`
 
-### Run Process Monitor from the command line
+### Run Process Monitor at the command line
 * In the Windows VM, change the directory to the one where Process Monitor was extracted.
 * Start Process Monitor to capture events:<BR>
  `.\Procmon64.exe /BackingFile .\audit.pml /NoFilter /AcceptEula /LoadConfig .\spade.reporter.ProcMon.pmc /Quiet`
@@ -32,6 +32,6 @@ This page describes how to use [Process Monitor](https://docs.microsoft.com/en-u
 
 ### Convert PML to XML
 
-* The output file ‘audit.pml’ can be converted to ‘XML’ using the command:
+* The output file `audit.pml` can be converted to XML using the command:
   * `.\Procmon64.exe /OpenLog .\audit.pml /LoadConfig .\spade.reporter.ProcMon.pmc /SaveAs .\audit.xml`
   * This instance of Process Monitor does not need to be terminated explicitly. It will end when the conversion completes.
