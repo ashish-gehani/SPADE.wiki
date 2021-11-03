@@ -17,7 +17,7 @@ This page describes how to use Process Monitor from the command line. It can be 
   * `ssh <windows_user_name>@localhost -p 2222`
 
 ### Run Process Monitor at the command line
-* In the Windows VM, change the directory to the one where Process Monitor was extracted.
+* In a Windows shell, navigate to the directory where Process Monitor was extracted.
 * Start Process Monitor to capture events:<BR>
  `.\Procmon64.exe /BackingFile .\audit.pml /NoFilter /AcceptEula /LoadConfig .\spade.reporter.ProcMon.pmc /Quiet`
   * `/BackingFile`: Only PML format is supported for the log to be saved. It will be converted to XML later.
