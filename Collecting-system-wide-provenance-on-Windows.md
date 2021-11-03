@@ -40,6 +40,6 @@ The ProcMon reporter will ingest the log file and send provenance information co
 
 ---
 
-### Scripting the Process Monitor log collection
+### Command line Process Monitor log collection
 
-The description above involves interactive use. To script the log collection, Process Monitor can be run at the command line. Specific steps are described [here](https://github.com/ashish-gehani/SPADE/wiki/Headless-Process-Monitor-log-collection).
+The description above involves interactive use. To script the log collection, Process Monitor can be run at the command line. Specific steps are described [here](https://github.com/ashish-gehani/SPADE/wiki/Command-line-Process-Monitor-log-collection).
