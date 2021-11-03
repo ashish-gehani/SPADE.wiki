@@ -7,7 +7,6 @@ This page describes how to use Process Monitor from the command line. It can be 
 * Create and start a [Windows 10](https://www.microsoft.com/en-us/software-download/windows10ISO) VM using [VirtualBox](https://www.virtualbox.org/).
 * Open PowerShell with Administrator privileges and enable `OpenSSH server'. To do so, follow the steps [here](https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse#install-openssh-using-powershell).
 * Download and extract [Process Monitor](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon).
-* Download the Process Monitor configuration from [here](https://github.com/ashish-gehani/SPADE/raw/master/cfg/spade.reporter.ProcMon.pmc). Store the file in the same directory as Process Monitor.
 * Stop the Windows VirtualBox VM.
 * In VirtualBox, update the Windows VM networking settings to enable port forwarding from host `0.0.0.0:2222` to guest `<guest_ip>:22`.
   * `guest_ip` can be found with the Windows command `ipconfig`.
@@ -18,6 +17,7 @@ This page describes how to use Process Monitor from the command line. It can be 
 
 ### Run Process Monitor at the command line
 * In a Windows shell, navigate to the directory where Process Monitor was extracted.
+* Download the SPADE Process Monitor configuration from [here](https://github.com/ashish-gehani/SPADE/raw/master/cfg/spade.reporter.ProcMon.pmc).
 * Start Process Monitor to capture events:<BR>
  `.\Procmon64.exe /BackingFile .\audit.pml /NoFilter /AcceptEula /LoadConfig .\spade.reporter.ProcMon.pmc /Quiet`
   * `/BackingFile`: Only PML format is supported for the log to be saved. It will be converted to XML later.
