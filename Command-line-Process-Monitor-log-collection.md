@@ -1,5 +1,3 @@
-## Command line Process Monitor log collection
-
 This page describes how to use Process Monitor from the command line. It can be used in a headless Windows 10 VirtualBox virtual machine (VM).
 
 ### If needed, configure a Windows VM
