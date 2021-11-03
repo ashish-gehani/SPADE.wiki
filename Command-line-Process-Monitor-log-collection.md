@@ -23,7 +23,7 @@ This page describes how to use Process Monitor from the command line. It can be 
   * `/BackingFile`: Only PML format is supported for the log to be saved. It will be converted to XML later.
   * `/NoFilter`: Do not use any saved/default filters.
   * `/AcceptEula`: Prevent a pop-up from appearing if Process Monitor has never been used before.
-  * `/LoadConfig`: Path to the configuration file that specifies the columns required by SPADE.
+  * `/LoadConfig`: Path to the configuration file that specifies the items required.
   * `/Quiet`: Suppress the filter confirmation pop-up.
 * Perform the activity that is to be recorded.
 * Stop Process Monitor: `.\Procmon64.exe /Terminate`.
