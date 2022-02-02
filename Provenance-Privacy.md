@@ -102,7 +102,7 @@ The QuickGrail query surface in **SPADE** allows users to send 4 types of aggreg
 
 To send an aggregate query from the **SPADE** query surface, send the `stat` command as follows:
 
-`stat <vertex | edge> <annotation name> <aggregate type> <graph variable> <additional arguments>` 
+`stat <vertex | edge> <annotation name> <aggregate type> [<additional arguments>] <graph variable>` 
 
 The possible values for `<aggregate type>` are `mean`, `std`, `histogram`, and `distribution`. As an example, to send a query for finding the mean of the annotation `filesize` of all file vertices stored in the variable `$file_vertices`, send the following:
 
@@ -114,11 +114,11 @@ To count the number of processes owned by each user stored in variable `$process
 
 The distribution aggregate function is useful for finding the count of values after dividing them into partitions of equal size. Users can specify the number of partitions in the query:
 
-`stat edge time distribution $operations 5`
+`stat edge time distribution 5 $operations`
 
 In this query, the `$operations` variable contains edges for all system operations. They are divided into 5 equal partitions based on their `time` of occurrence, and the count of edges in each partition is returned.
 
-Users can enable differential privacy in the **SPADE** configuration for the result of these aggregate queries. To enable differential privacy, set the `epsilon` value to your desired level of privacy in **spade.core.AbstractAnalyzer.config**. To disable differential privacy, set `epsilon` to `-1`.
+Users can enable differential privacy in the **SPADE** configuration for the result of these aggregate queries. To enable differential privacy, set the `epsilon` value to your desired level of privacy in **cfg/spade.core.AbstractAnalyzer.config**. To disable differential privacy, set `epsilon` to `-1`.
 
 For more depth on differential privacy and its implementation, please refer to the following resources:
 * [A Survey of Results in Differential Privacy](https://link.springer.com/chapter/10.1007/978-3-540-79228-4_1)
