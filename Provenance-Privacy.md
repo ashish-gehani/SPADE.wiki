@@ -2,7 +2,7 @@ To preserve privacy while sharing provenance metadata with other hosts in a netw
 
 ## Sanitization
 
-Privacy preservation through sanitization performs irreversible transformation on the response Graphs. Under sanitization, a graph annotation or its part is removed from the graph leaving no trace. Annotations of vertices and edges could be sanitized depending upon the sanitization level and scheme defined for each of those levels and annotations. It is available through the Sanitization transformer. 
+Privacy preservation through sanitization performs an irreversible transformation on the response Graphs. Under sanitization, a graph annotation or its part is removed from the graph leaving no trace. Annotations of vertices and edges could be sanitized depending upon the sanitization level and scheme defined for each of those levels and annotations. It is available through the Sanitization transformer. 
 There are 3 defined levels of sanitization: low, medium and high. For a given level of sanitization, provenance is individually sanitized for that level. For example, if the level defined is high, provenance is sanitized for the high level only.
 
 To use the transformer, execute the following on the control client:
@@ -93,33 +93,37 @@ high
 name,euid,remote address[EncryptedIPAddress],path[EncryptedPath],time[EncryptedTime],operation
 
 ```
-<!--
+
 
 ## Differential Privacy
-Differential privacy is a mechanism of sharing details and patterns of a database without disclosing information about individual records in that database. Under differential privacy, we typically share aggregate information on a database with the addition of noise such that it is still provides useful information to the end user. [ε-differential privacy](https://link.springer.com/chapter/10.1007/11681878_14) provides a mathematical definition of the differential privacy mechanism with the privacy loss bounded by the parameter ε. An in-depth introduction and explanation to differential privacy can be found [here](https://www.youtube.com/watch?v=OfWj89oRD7g).
+Differential privacy is a mechanism of sharing details and patterns of a database without disclosing information about individual records in that database. Under differential privacy, we typically share aggregate information on a database with the addition of noise such that it still provides useful information to the end-user. [ε-differential privacy](https://link.springer.com/chapter/10.1007/11681878_14) provides a mathematical definition of the differential privacy mechanism with the privacy loss bounded by the parameter ε.
 
-The QuickGrail query surface in **SPADE** allows users to send 4 types of aggregate queries on the underlying database. These are _mean_, _standard deviation_, _histogram_, and _distribution_ queries. The histogram query shows the count of each unique value of an annotation. The distribution query is similar to the histogram. It divides the values of an annotation into a range of values and shows the count of unique values in each of them. **SPADE** enables the result of these aggregate queries to be made differentially private. We use the open source [differential-privacy](https://github.com/google/differential-privacy) library by Google to implement the differential privacy mechanism.
+The QuickGrail query surface in **SPADE** allows users to send 4 types of aggregate queries. These are _mean_, _standard deviation_, _histogram_, and _distribution_ queries. The histogram query shows the count of each unique value of an annotation. The distribution query is similar to the histogram. It divides the values of an annotation into a range of values and shows the count of unique values in each of them. **SPADE** enables the result of these aggregate queries to be made differentially private. We use the open-source [differential-privacy](https://github.com/google/differential-privacy) library by Google for implementation.
 
 To send an aggregate query from the **SPADE** query surface, send the `stat` command as follows:
 
 `stat <vertex | edge> <annotation name> <aggregate type> <graph variable> <additional arguments>` 
 
-The possible values for `aggregate type` are `mean`, `std`, `histogram`, and `distribution`. As an example, to send a query for finding the mean of the annotation `filesize` of all file vertices, send the following query:
+The possible values for `<aggregate type>` are `mean`, `std`, `histogram`, and `distribution`. As an example, to send a query for finding the mean of the annotation `filesize` of all file vertices stored in the variable `$file_vertices`, send the following:
 
 `stat vertex filesize mean $file_vertices`
 
-To count the number of processes owned by each user, run the following query:
+To count the number of processes owned by each user stored in variable `$processes`, run the following query:
 
 `stat vertex owner histogram $processes`
 
-The distribution aggregate function is useful for finding the count of values after dividing them into partitions of equal size. The user can specify the number of partitions in the query:
+The distribution aggregate function is useful for finding the count of values after dividing them into partitions of equal size. Users can specify the number of partitions in the query:
 
 `stat edge time distribution $operations 5`
 
-In this query, the `$operations` variable contains edges for all system operations. They are divided into 5 equals partitions based on their `time` of occurrence, and the count of edges in each partition is returned.
+In this query, the `$operations` variable contains edges for all system operations. They are divided into 5 equal partitions based on their `time` of occurrence, and the count of edges in each partition is returned.
 
-Users can enable differential privacy in the **SPADE** configuration for the result of these aggregate queries.
+Users can enable differential privacy in the **SPADE** configuration for the result of these aggregate queries. To enable differential privacy, set the `epsilon` value to your desired level of privacy in **spade.core.AbstractAnalyzer.config**. To disable differential privacy, set `epsilon` to `-1`.
 
-**details on how to set the configurations for this process go here**
-
--->
+For more depth on differential privacy and its implementation, please refer to the following resources:
+* [A Survey of Results in Differential Privacy](https://link.springer.com/chapter/10.1007/978-3-540-79228-4_1)
+* [Google's Differential Privacy Implementation](https://github.com/google/differential-privacy)
+* [Differential Privacy in Cumulative Density Functions](https://privacytools.seas.harvard.edu/files/dpcdf_user_manual_aug_2016.pdf)
+* [Frank McSherry's Primer on Differential Privacy](https://github.com/frankmcsherry/blog/blob/master/posts/2016-02-06.md)
+* [Cynthia Dwork's Tutorial on Differential Privacy](https://www.youtube.com/watch?v=OfWj89oRD7g) 
+* [Short Tutorial on Differential Privacy](https://www.borealisai.com/en/blog/tutorial-12-differential-privacy-i-introduction/)
