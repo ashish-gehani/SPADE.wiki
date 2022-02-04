@@ -96,7 +96,8 @@ name,euid,remote address[EncryptedIPAddress],path[EncryptedPath],time[EncryptedT
 
 
 ## Differential Privacy
-Differential privacy is a mechanism of sharing details and patterns of a database without disclosing information about individual records in that database. Under differential privacy, we typically share aggregate information on a database with the addition of noise such that it still provides useful information to the end-user. [ε-differential privacy](https://link.springer.com/chapter/10.1007/11681878_14) provides a mathematical definition of the differential privacy mechanism with the privacy loss bounded by the parameter ε.
+
+Differential privacy is a mechanism for sharing abstracted query responses from a database without disclosing information about individual records. With differential privacy, aggregate database information is returned with the addition of statistical noise. The aim is to provide useful but privacy-preserving information to the querier. Foundational work on [ε-differential privacy](https://link.springer.com/chapter/10.1007/11681878_14) provides a mathematical definition of the mechanism.
 
 The QuickGrail query surface in **SPADE** allows users to send 4 types of aggregate queries. These are _mean_, _standard deviation_, _histogram_, and _distribution_ queries. The histogram query shows the count of each unique value of an annotation. The distribution query is similar to the histogram. It divides the values of an annotation into a range of values and shows the count of unique values in each of them. **SPADE** enables the result of these aggregate queries to be made differentially private. We use the open-source [differential-privacy](https://github.com/google/differential-privacy) library by Google for implementation.
 
