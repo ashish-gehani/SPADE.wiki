@@ -126,7 +126,7 @@ This filter tracks the ancestors of a file and creates a new version each time a
 
 ### GraphFinesse
 
-This filter tracks the entire lineage graph of a file and creates a new version if a new edge would have created a cycle.
+This filter tracks the entire lineage graph of a file and creates a new version if a new edge would have created a cycle. By default, an annotation named `GFVersion` is added to all vertices. The value of the annotation `GFVersion` is the version assigned by the `GraphFinesse` filter.
 
 ---
 
