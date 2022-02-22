@@ -99,31 +99,33 @@ name,euid,remote address[EncryptedIPAddress],path[EncryptedPath],time[EncryptedT
 
 Differential privacy is a mechanism for sharing abstracted query responses from a database without disclosing information about individual records. With differential privacy, aggregate database information is returned with the addition of statistical noise. The aim is to provide useful but privacy-preserving information to the querier. Foundational work on [ε-differential privacy](https://link.springer.com/chapter/10.1007/11681878_14) provides a mathematical definition of the mechanism.
 
-The QuickGrail query surface in **SPADE** allows users to send 4 types of aggregate queries. These are _mean_, _standard deviation_, _histogram_, and _distribution_ queries. The histogram query shows the count of each unique value of an annotation. The distribution query is similar to the histogram. It divides the values of an annotation into a range of values and shows the count of unique values in each of them. **SPADE** enables the result of these aggregate queries to be made differentially private. We use the open-source [differential-privacy](https://github.com/google/differential-privacy) library by Google for implementation.
+The QuickGrail query surface in **SPADE** allows users to send four types of aggregate queries. These are: (i) _mean_, (ii) _standard deviation_, (iii) _histogram_, and (iv) _distribution_ queries. The **histogram** query shows the count of each unique value of a specified annotation key. The **distribution* query is similar but instead automatically determines the _range_ of values associated with the specified key, creates a specified _number of sub-ranges_ (partitions), and reports the counts in each _sub-range_ (partition).
 
-To send an aggregate query from the **SPADE** query surface, send the `stat` command as follows:
+**SPADE** enables the result of the above aggregate queries to be made _differentially private_. The implementation uses Google's open-source [differential-privacy](https://github.com/google/differential-privacy) library.
+
+To send an aggregate query in **SPADE**'s query client, use the `stat` command as follows:
 
 `stat <vertex | edge> <annotation name> <aggregate type> [<additional arguments>] <graph variable>` 
 
-The possible values for `<aggregate type>` are `mean`, `std`, `histogram`, and `distribution`. As an example, to send a query for finding the mean of the annotation `filesize` of all file vertices stored in the variable `$file_vertices`, send the following:
+The possible values for `<aggregate type>` are `mean`, `std`, `histogram`, and `distribution`. For example, the mean file size may be of interest. Given a graph variable `$files`, assume each file vertex in it has a `filesize` annotation. This query can then be used:
 
-`stat vertex filesize mean $file_vertices`
+`stat vertex filesize mean $files`
 
-To count the number of processes owned by each user stored in variable `$processes`, run the following query:
+As another example, the number of processes owned by each user may be of interest. Given a variable $processes, this query can be used:
 
 `stat vertex owner histogram $processes`
 
-The distribution aggregate function is useful for finding the count of values after dividing them into partitions of equal size. Users can specify the number of partitions in the query:
+A distribution is an abstraction of a histogram where the values are grouped together into a specified number of partitions. Assume the `time` annotation on edges reports how long an operation took. Given an `$operations` variable, a distribution with 5 partitions can be computed with:
 
 `stat edge time distribution 5 $operations`
 
-In this query, the `$operations` variable contains edges for all system operations. They are divided into 5 equal partitions based on their `time` of occurrence, and the count of edges in each partition is returned.
+Each partition contains the same number of unique `time` annotation keys. The count for the partition is the number of edges with one of those keys.
 
-Users can enable differential privacy in the **SPADE** configuration for the result of these aggregate queries. To enable differential privacy, set the `epsilon` value to your desired level of privacy in **cfg/spade.core.AbstractAnalyzer.config**. To disable differential privacy, set `epsilon` to `-1`.
+Differential privacy for aggregate queries can be enabled in **SPADE**'s configuration as follows. To enable differential privacy, set the `epsilon` value to the desired level of privacy in **cfg/spade.core.AbstractAnalyzer.config**. To disable differential privacy, set `epsilon` to `-1`.
 
-For more depth on differential privacy and its implementation, please refer to the following resources:
+For background on differential privacy and its implementation, see:
 * [A Survey of Results in Differential Privacy](https://link.springer.com/chapter/10.1007/978-3-540-79228-4_1)
-* [Google's Differential Privacy Implementation](https://github.com/google/differential-privacy)
+* [Google's Differential Privacy code](https://github.com/google/differential-privacy)
 * [Differential Privacy in Cumulative Density Functions](https://privacytools.seas.harvard.edu/files/dpcdf_user_manual_aug_2016.pdf)
 * [Frank McSherry's Primer on Differential Privacy](https://github.com/frankmcsherry/blog/blob/master/posts/2016-02-06.md)
 * [Cynthia Dwork's Tutorial on Differential Privacy](https://www.youtube.com/watch?v=OfWj89oRD7g) 
