@@ -145,3 +145,9 @@ The command, above, specifies the three following arguments:
 Additionally, the filter (on removal) writes the computed features for processes, and artifacts to `tmp/windows.process.features.csv`, and `tmp/windows.filepath.features.csv`, respectively.
 
 All of the above arguments (except `position`) can also be specified in the configuration file `cfg/spade.filter.WindowsFeatures.config`.
+
+---
+
+### ConvertTime
+
+This filter converts the date-time present in a vertex or an edge annotation value to a specified format. The converted date-time is added as a new annotation which can be specified in the configuration file `cfg/spade.filter.ConvertTime.config`. Please see `cfg/spade.filter.ConvertTime.config` for more details.
