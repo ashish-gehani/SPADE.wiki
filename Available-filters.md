@@ -120,13 +120,13 @@ The above-mentioned command tells the filter to merge reads, and writes for arti
 
 ### CycleAvoidance
 
-This filter tracks the ancestors of a file and creates a new version each time a new ancestor is encountered.
+This filter tracks the ancestors of a file and creates a new version each time a new ancestor is encountered. Please see `cfg/spade.filter.CycleAvoidance.config` for configuration options.
 
 ---
 
 ### GraphFinesse
 
-This filter tracks the entire lineage graph of a file and creates a new version if a new edge would have created a cycle. By default, an annotation named `GFVersion` is added to all vertices. The value of the annotation `GFVersion` is the version assigned by the `GraphFinesse` filter.
+This filter tracks the entire lineage graph of a file and creates a new version if a new edge would have created a cycle. By default, an annotation named `GFVersion` is added to all vertices. The value of the annotation `GFVersion` is the version assigned by the `GraphFinesse` filter. Please see `cfg/spade.filter.GraphFinesse.config` for configuration options.
 
 ---
 
@@ -151,3 +151,9 @@ All of the above arguments (except `position`) can also be specified in the conf
 ### ConvertTime
 
 This filter converts the date-time present in a vertex or an edge annotation value to a specified format. The converted date-time is added as a new annotation which can be specified in the configuration file `cfg/spade.filter.ConvertTime.config`. Please see `cfg/spade.filter.ConvertTime.config` for more details.
+
+---
+
+### VersionOnWrite
+
+This filter versions a vertex each time it is encountered as a child vertex in an edge. Please see `cfg/spade.filter.VersionOnWrite.config` for configuration options.
