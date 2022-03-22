@@ -22,6 +22,12 @@ This filter is used to exclude files (based on their name) from being committed 
 
 ---
 
+### ConvertTime
+
+This filter converts the date-time present in a vertex or an edge annotation value to a specified format. The converted date-time is added as a new annotation which can be specified in the configuration file `cfg/spade.filter.ConvertTime.config`. Please see `cfg/spade.filter.ConvertTime.config` for more details.
+
+---
+
 ### CrossNamespaces
 
 This filter tracks the `ipc`, `mount`, `net`, `pid`, and `user` namespaces of every thread that performs a write to the filesystem. When any thread performs a read, its tuple of namespaces is compared to that of each thread that has performed a write to the same path in the past. If the tuples differ, this is logged. Log entries indicate the presence of cross-container or host-container flows.
@@ -76,9 +82,9 @@ Above, file `/etc/passwd` was written by process in `mount namespace` `100000002
 
 ---
 
-### OPM2Prov
+### CycleAvoidance
 
-This filter translates OPM vertex and edge elements into corresponding W3C PROV ones.
+This filter tracks the ancestors of a file and creates a new version each time a new ancestor is encountered. Please see `cfg/spade.filter.CycleAvoidance.config` for configuration options.
 
 ---
 
@@ -103,6 +109,12 @@ The Fusion filter will check to see if the incoming vertices satisfy the merging
 
 ---
 
+### GraphFinesse
+
+This filter tracks the entire lineage graph of a file and creates a new version if a new edge would have created a cycle. By default, an annotation named `GFVersion` is added to all vertices. The value of the annotation `GFVersion` is the version assigned by the `GraphFinesse` filter. Please see `cfg/spade.filter.GraphFinesse.config` for configuration options.
+
+---
+
 ### IORuns
 
 Reads and writes in an operating system often occurs as _runs_ of one or the other type. For example, a single function that reads in a file may result in multiple read system calls. This can result in a high volume of provenance metadata, especially when reading or writing large files. The IORuns filter can be used to fuse consecutive edges of the same type of I/O operation (i.e., either read or write) into a single edge.
@@ -118,15 +130,15 @@ The above-mentioned command tells the filter to merge reads, and writes for arti
 
 ---
 
-### CycleAvoidance
+### OPM2Prov
 
-This filter tracks the ancestors of a file and creates a new version each time a new ancestor is encountered. Please see `cfg/spade.filter.CycleAvoidance.config` for configuration options.
+This filter translates OPM vertex and edge elements into corresponding W3C PROV ones.
 
 ---
 
-### GraphFinesse
+### VersionOnWrite
 
-This filter tracks the entire lineage graph of a file and creates a new version if a new edge would have created a cycle. By default, an annotation named `GFVersion` is added to all vertices. The value of the annotation `GFVersion` is the version assigned by the `GraphFinesse` filter. Please see `cfg/spade.filter.GraphFinesse.config` for configuration options.
+This filter versions a vertex each time it is encountered as a child vertex in an edge. Please see `cfg/spade.filter.VersionOnWrite.config` for configuration options.
 
 ---
 
@@ -145,15 +157,3 @@ The command, above, specifies the three following arguments:
 Additionally, the filter (on removal) writes the computed features for processes, and artifacts to `tmp/windows.process.features.csv`, and `tmp/windows.filepath.features.csv`, respectively.
 
 All of the above arguments (except `position`) can also be specified in the configuration file `cfg/spade.filter.WindowsFeatures.config`.
-
----
-
-### ConvertTime
-
-This filter converts the date-time present in a vertex or an edge annotation value to a specified format. The converted date-time is added as a new annotation which can be specified in the configuration file `cfg/spade.filter.ConvertTime.config`. Please see `cfg/spade.filter.ConvertTime.config` for more details.
-
----
-
-### VersionOnWrite
-
-This filter versions a vertex each time it is encountered as a child vertex in an edge. Please see `cfg/spade.filter.VersionOnWrite.config` for configuration options.
