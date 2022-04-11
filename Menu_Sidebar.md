@@ -35,6 +35,10 @@
   * Transforming query responses
     * [[Using transformers|Using transformers]]
     * [[Available transformers|Available transformers]]
+  * Protecting query responses
+    * [[Using sanitization|Provenance-Privacy#sanitization]]
+    * [[Using attribute-based encryption|Provenance-Privacy#encryption]]
+    * [[Using differential privacy|Provenance-Privacy#differential-privacy]]
 * Miscellaneous
   * [[External Dependencies|Dependencies]]
   * [[ProvBench Traces|ProvBench Traces]]
