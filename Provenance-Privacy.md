@@ -1,15 +1,14 @@
-To preserve privacy while sharing provenance metadata with other hosts in a network, **SPADE** provides three techniques: sanitization, encryption, and differential privacy. The details for both are in the following sections.
+We assume a decentralized setting, where each host collects and stores provenance metadata that describes its activity. Responses to remote provenance queries may contain privacy-sensitive information. **SPADE** provides three types of primitives to aid in preserving privacy: sanitization, encryption, and differential privacy.
 
 ## Sanitization
 
-Privacy preservation through sanitization performs an irreversible transformation on the response Graphs. Under sanitization, a graph annotation or its part is removed from the graph leaving no trace. Annotations of vertices and edges could be sanitized depending upon the sanitization level and scheme defined for each of those levels and annotations. It is available through the Sanitization transformer. 
-There are 3 defined levels of sanitization: low, medium and high. For a given level of sanitization, provenance is individually sanitized for that level. For example, if the level defined is high, provenance is sanitized for the high level only.
+Privacy preservation through sanitization performs an _irreversible_ transformation of query response graphs. Annotations on vertices and edges can be elided based on the sanitization level specified and the annotation-specific schemes configured. 
 
-To use the transformer, execute the following on the control client:
+The `Sanitization` transformer uses three levels of levels of sanitization: `low`, `medium`, and `high`. To use the transformer, use the following command in **SPADE**'s control client:
 
 `add transformer Sanitization sanitizationLevel={low,medium,high}`
 
-`sanitizationLevel` defines the level of sanitization to perform before sharing the provenance graphs during this session. The various settings of the sanitization process could be defined in the config file `spade.transformer.Sanitization.config` whose structure is as follows:
+The `sanitizationLevel` defines the extent of sanitization performed. The configuration file `spade.transformer.Sanitization.config` defines the annotation-specific operations. Here is a sample file:
 
 ```
 low
@@ -22,66 +21,20 @@ high
 name,euid,remote address[sanitizeIpAddress],path[sanitizePath],time[sanitizeTime],operation
 
 ```
-One line in the file contains the `sanitizationLevel`, followed by a comma-separated list of annotations to sanitize for that level. Each annotation could be followed by the names of custom code handlers for sanitization in square brackets like this: `<annotation_name>[sanitizationHandler]`. In the absence of these code handlers, the annotation would be sanitized with the default strategy.
-The various strategies for sanitizing composite annotations are illustrated at the end of the encryption section below.
+A line in the file contains the `sanitizationLevel`. Subsequent lines can contain comma-separated lists of annotations. Each annotation can optionally be followed by the name of a function (in the `Sanitization` transformer) in square brackets: `<annotation_name>[sanitizationHandler]`. If present, this function is used to provide custom handling of the associated value.
 
+Illustrative strategies for sanitizing composite annotations are described [[below|Provenance-Privacy#Strategies]].
 
 ## Encryption
 
-Privacy preservation through encryption performs reversible transformations on the response Graphs. Data is encrypted using Attribute-based encryption (ABE) policy. In this policy, attributes serve as the credentials of a host and a policy is defined over the encrypted data. We consider an attribute as the level of encryption or decryption to perform on the data. In a provenance graph, each annotation of a vertex or edge is encrypted according to the strategy defined for each level in the transformer.
+Privacy preservation through encryption performs _reversible_ transformations of the response graphs. Data is encrypted using  [[ciphertext-policy attribute-based encryption (CP-ABE)|https://www.cs.utexas.edu/~bwaters/publications/papers/cp-abe.pdf]]. We assume an administrator has issued each host a set of credentials, corresponding to their attributes. An encryption policy is framed as a Boolean expression over these attributes. Hosts with attributes that satisfy the expression are able to decrypt elements encrypted with the policy.
 
-There are 3 defined levels of encryption: low, medium and high. Each of these levels has an associated private key for encryption/decryption, as well as a common public key. The public key and the appropriate private keys have be to shared out-of-band with the other host in order for them to successfully decrypt the data shared with them. For a given level of encryption, provenance is individually encrypted/decrypted for that level.
+Each host is assumed to have received a subset of `low`, `medium`, and `high` attributes. The `ABE` transformer encrypts the value associated with each annotation using a CP-ABE policy. The `spade.transformer.ABE.config` configuration specifies the mapping between a policy and the annotations handled by it. When a host receives a response with elements that have been encrypted, the **SPADE** instance will transparently perform decryption (assuming it has sufficient attributes).
 
-Attribute-based encryption is available through the ABE transformer. **SPADE** use **OpenABE** implementation available under AGPL 3.0 license. **OpenABE** could be downloaded and installed for your system from [OpenABE GitHub Repository](https://github.com/zeutro/openabe). After installing **OpenABE**, complete the following steps:
+In the sample configuration file below, 'keysDirectory' contains the master public key for encryption and the credentials (i.e. secret keys) used for decryption. (This is described further [[below|Provenance-Privacy#OpenABE]].) Subsequent lines can contain comma-separated lists of annotations. Each annotation can optionally be followed by the name of a function (in the `ABE` transformer) in square brackets: `<annotation_name>[encryptionHandler]`. If present, this function is used to provide custom handling of the associated value.
 
-1. Setup **OpenABE** and generate master key pair for the `Ciphertext-Policy(CP) ABE` algorithm.
-
-2. Generate the private keys for each given set of attributes. A set of attributes corresponds to the level of encryption in our scheme.
-
-3. Share the master public key and the private key(s) with the party you want to communicate.
-
-The details for each step can be found in the first 6 pages of [OpenABE CLI Documentation](https://github.com/zeutro/openabe/blob/master/docs/libopenabe-v1.0.0-cli-doc.pdf).
-
-To use the transformer, execute the following on the control client:
-
-`add transformer ABE`
-
-
-### Strategies
-
-Following are the various strategies for encrypting composite annotations. The same strategies are used for sanitization using Sanitization transformer defined above.
-
-**remote address (xxx.xxx.xxx.xxx)**
-
-`low`, the second octet is encrypted.
-
-`medium`, the third octet is encrypted.
-
-`high`, the fourth octet is encrypted.
-
-**path (w/x/y/z/...)**
-
-`low`, path after first level is encrypted.
-
-`medium`, path after the second level is encrypted.
-
-`high`, path after the third level is encrypted.
-
-**time  (yyyy-MM-dd HH:mm:ss.SSS)**
-
-`low`, day is encrypted.
-
-`medium`, hour is encrypted.
-
-`high`, minute, second and millisecond are encrypted.
-
-
-The various settings of the encryption process could be defined in the config file `spade.transformer.ABE.config`. In the sample config file below, 'keysDirectory' contains the master public key for encryption and the secret keys used in decryption. After that, one line in the file contains the encryption level, followed by a comma-separated list of annotations to encrypt/decrypt. Each annotation could be followed by the name of the custom class for handling the encryption and decryption of that annotation in square brackets, like this:
-`<annotation_name>[CustomClassName]`.
-The custom class implements the functions containing the strategy for encryption and decryption of the annotation. In the absence of a custom class, the annotation would be encrypted/decrypted with the default strategy.
 ```
 keysDirectory=cfg/keys/attributes
-
 
 low
 cwd,fsgid,fsuid,sgid,suid,remote cwd,fsgid,fsuid,sgid,suid,remote address[EncryptedIPAddress],path[EncryptedPath],time[EncryptedTime]
@@ -93,6 +46,51 @@ high
 name,euid,remote address[EncryptedIPAddress],path[EncryptedPath],time[EncryptedTime],operation
 
 ```
+
+### OpenABE
+
+**SPADE** uses [OpenABE](https://github.com/zeutro/openabe). The toolkit must be downloaded and installed before the following steps can be completed.
+
+1. The administrator should setup generate the OpenABE master key pair for the `Ciphertext-Policy ABE` algorithm.
+
+2. The administrator should generate a set of credentials for each host's set of attributes. (The attributes correspond to the level of encryption in the above described scheme.)
+
+3. The administrator should send the master public key and the host's credentials to it.
+
+Detailed steps are available in the [OpenABE documentation](https://github.com/zeutro/openabe/blob/master/docs/libopenabe-v1.0.0-cli-doc.pdf).
+
+To use the transformer to encrypt a host's query responses, run this in the **SPADE** control client on the host:
+
+`add transformer ABE`
+
+
+## Strategies
+
+Below are sample strategies for sanitizing / encrypting composite annotations.
+
+**remote address (xxx.xxx.xxx.xxx)**
+
+`low`, the second octet is sanitized / encrypted.
+
+`medium`, the third octet is sanitized / encrypted.
+
+`high`, the fourth octet is sanitized / encrypted.
+
+**path (w/x/y/z/...)**
+
+`low`, path after first level is sanitized / encrypted.
+
+`medium`, path after the second level is sanitized / encrypted.
+
+`high`, path after the third level is sanitized / encrypted.
+
+**time  (yyyy-MM-dd HH:mm:ss.SSS)**
+
+`low`, day is sanitized / encrypted.
+
+`medium`, hour is sanitized / encrypted.
+
+`high`, minute, second and millisecond are sanitized / encrypted.
 
 
 ## Differential Privacy
