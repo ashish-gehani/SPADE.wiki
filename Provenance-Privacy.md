@@ -97,6 +97,8 @@ Below are sample strategies for sanitizing / encrypting composite annotations.
 
 Differential privacy is a mechanism for sharing abstracted query responses from a database without disclosing information about individual records. With differential privacy, aggregate database information is returned with the addition of statistical noise. The aim is to provide useful but privacy-preserving information to the querier. Foundational work on [ε-differential privacy](https://link.springer.com/chapter/10.1007/11681878_14) provides a mathematical definition of the mechanism.
 
+### Aggregate queries
+
 The QuickGrail query surface in **SPADE** allows users to send four types of aggregate queries. These are: (i) _mean_, (ii) _standard deviation_, (iii) _histogram_, and (iv) _distribution_ queries. The **histogram** query shows the count of each unique value of a specified annotation key. The **distribution* query is similar but instead automatically determines the _range_ of values associated with the specified key, creates a specified _number of sub-ranges_ (partitions), and reports the counts in each _sub-range_ (partition).
 
 **SPADE** enables the result of the above aggregate queries to be made _differentially private_. The implementation uses Google's open-source [differential-privacy](https://github.com/google/differential-privacy) library.
@@ -117,13 +119,16 @@ A distribution is an abstraction of a histogram where the values are grouped tog
 
 `stat edge time distribution 5 $operations`
 
-Each partition contains the same number of unique `time` annotation keys. The count for the partition is the number of edges with one of those keys.
+Each partition in this example contains a different quintile of `time` annotation keys. Specifically, the interval from the minimum to the maximum value of the `time` annotation key is split into 5 equal partitions. The count for a partition is the number of edges with a `time` annotation key that has a value in the corresponding sub-interval.
+
+### Adding response noise
 
 Differential privacy for aggregate queries can be enabled in **SPADE**'s configuration as follows. To enable differential privacy, set the `epsilon` value to the desired level of privacy in **cfg/spade.core.AbstractAnalyzer.config**. To disable differential privacy, set `epsilon` to `-1`.
 
-For background on differential privacy and its implementation, see:
+### Background
+
+For more information on differential privacy and its implementation, see:
 * [A Survey of Results in Differential Privacy](https://link.springer.com/chapter/10.1007/978-3-540-79228-4_1)
-* [Google's Differential Privacy code](https://github.com/google/differential-privacy)
 * [Differential Privacy in Cumulative Density Functions](https://privacytools.seas.harvard.edu/files/dpcdf_user_manual_aug_2016.pdf)
 * [Frank McSherry's Primer on Differential Privacy](https://github.com/frankmcsherry/blog/blob/master/posts/2016-02-06.md)
 * [Cynthia Dwork's Tutorial on Differential Privacy](https://www.youtube.com/watch?v=OfWj89oRD7g) 
