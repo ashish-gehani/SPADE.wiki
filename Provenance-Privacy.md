@@ -99,9 +99,7 @@ Differential privacy is a mechanism for sharing abstracted query responses from 
 
 ### Aggregate queries
 
-The QuickGrail query surface in **SPADE** allows users to send four types of aggregate queries. These are: (i) _mean_, (ii) _standard deviation_, (iii) _histogram_, and (iv) _distribution_ queries. The **histogram** query shows the count of each unique value of a specified annotation key. The **distribution* query is similar but instead automatically determines the _range_ of values associated with the specified key, creates a specified _number of sub-ranges_ (partitions), and reports the counts in each _sub-range_ (partition).
-
-**SPADE** enables the result of the above aggregate queries to be made _differentially private_. The implementation uses Google's open-source [differential-privacy](https://github.com/google/differential-privacy) library.
+The QuickGrail query surface in **SPADE** allows users to send four types of aggregate queries. These are: (i) _mean_, (ii) _standard deviation_, (iii) _histogram_, and (iv) _distribution_ queries. The **histogram** query shows the count of each unique value of a specified annotation key. The **distribution** query is similar but instead automatically determines the _range_ of values associated with the specified key, creates a specified _number of sub-ranges_ (partitions), and reports the counts in each _sub-range_ (partition).
 
 To send an aggregate query in **SPADE**'s query client, use the `stat` command as follows:
 
@@ -119,9 +117,11 @@ A distribution is an abstraction of a histogram where the values are grouped tog
 
 `stat edge time distribution 5 $operations`
 
-Each partition in this example contains a different quintile of `time` annotation keys. Specifically, the interval from the minimum to the maximum value of the `time` annotation key is split into 5 equal partitions. The count for a partition is the number of edges with a `time` annotation key that has a value in the corresponding sub-interval.
+Each partition in this example contains a different quintile of `time` annotation keys. Specifically, the range from the minimum to the maximum value of the `time` annotation key is split into 5 equal sub-ranges. The count for a partition is the number of edges with a `time` annotation key that has a value in the corresponding sub-range.
 
 ### Adding response noise
+
+**SPADE** enables the result of the above aggregate queries to be made _differentially private_. The implementation uses Google's open-source [differential-privacy](https://github.com/google/differential-privacy) library.
 
 Differential privacy for aggregate queries can be enabled in **SPADE**'s configuration as follows. To enable differential privacy, set the `epsilon` value to the desired level of privacy in **cfg/spade.core.AbstractAnalyzer.config**. To disable differential privacy, set `epsilon` to `-1`.
 
