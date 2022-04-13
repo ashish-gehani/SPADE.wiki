@@ -121,7 +121,7 @@ Each partition in this example contains a different quintile of `time` annotatio
 
 ### Adding response noise
 
-**SPADE** enables the result of the above aggregate queries to be made _differentially private_. The implementation uses Google's open-source [differential-privacy](https://github.com/google/differential-privacy) library.
+**SPADE** enables the result of the above aggregate queries to be made _differentially private_. The implementation uses Google's open-source [differential-privacy](https://github.com/google/differential-privacy library).
 
 Differential privacy for aggregate queries can be enabled in **SPADE**'s configuration as follows. To enable differential privacy, set the `epsilon` value to the desired level of privacy in **cfg/spade.core.AbstractAnalyzer.config**. To disable differential privacy, set `epsilon` to `-1`.
 
