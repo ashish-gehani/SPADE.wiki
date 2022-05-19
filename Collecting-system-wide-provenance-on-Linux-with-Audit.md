@@ -63,6 +63,26 @@ Adding reporter Audit... done
 
 ---
 
+### Configuring Linux Namespaces reporting
+
+[Linux Namespaces](https://man7.org/linux/man-pages/man7/namespaces.7.html) reporting can be enabled for the following namespaces: `IPC`, `MOUNT`, `NETWORK`, `PID`, and `USER`. By default, Linux Namespaces provenance is not reported. To report all the supported Linux namespaces provenance the following command can be used:
+
+```
+-> add reporter Audit localEndpoints=true namespaces=true IPC=true networkAddressTranslation=true
+Adding reporter Audit... done
+```
+
+The command above specifies the following:
+1. The Linux kernel modules must be used (`localEndpoints=true`)
+2. Report Linux Namespaces provenance (`namespaces=true`)
+3. Report [Linux IPC](https://man7.org/linux/man-pages/man2/ipc.2.html) provenance (`IPC=true`)
+4. Report both Host view, and the Linux Namespace view of network connections (`networkAddressTranslation=true`). This can generate significant overhead because all network packets are inspected.
+
+
+**_NOTE:_** **SPADE** must be built with the command `make KERNEL_MODULES=true` on a supported kernel (5.6 and below) to use this functionality.
+
+---
+
 ### Saving the audit records
 
 For debugging purposes, the Linux Audit records that have been processed can be stored in a file using the `outputLog` argument. For example, the records can be stored in the file `/tmp/audit.log` by using this command to start the reporter in the **SPADE** controller:
