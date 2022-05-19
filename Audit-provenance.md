@@ -39,14 +39,14 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from UBSI<sup>1</sup>|string (as enumerated)|required|
 | | | | | |
 |_Artifact_| | | | |
-| |`subtype`|can be one of: <br> `memory` - for memory addresses <br> `file`, `link`, `directory`, `block device`, `character device` - for filesystem entities <br> `named pipe`, `unnamed pipe`, `unix socket`, `unix socket pair`, and `network socket pair` - for inter-process flow <br> `network socket` - for network flows <br> `unknown` - underlying artifact can be of subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, `network socket pair`, or `unix socket pair`|string (as enumerated)|required|
+| |`subtype`|can be one of: <br> `memory` - for memory addresses <br> `file`, `link`, `directory`, `block device`, `character device` - for filesystem entities <br> `named pipe`, `unnamed pipe`, `unix socket`, `unix socket pair`, and `network socket pair` - for inter-process flow <br> `network socket` - for network flows <br> `unknown` <br> `system v message queue` <br> `system v shared memory` <br> `posix message queue` - underlying artifact can be of subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, `network socket pair`, `unix socket pair`, `system v message queue`, `system v shared memory`, or `posix message queue`|string (as enumerated)|required|
 | |`memory address`|only for subtype `memory`, location in memory|integer (in hexadecimal)|optional|
 | |`size`|only for subtype `memory`, length of allocated memory|hexadecimal integer|optional|
 | |`tgid`|only for subtype `memory`, `unnamed pipe`, `unknown`, `unix socket pair`, or `network socket pair`, group identifier of threads that share memory or file descriptors|integer|optional|
 | |`time`|only for subtype `memory`, `unnamed pipe`, 'unknown', `unix socket pair`, or `network socket pair`, start or seen time of group identifier of threads that share memory or file descriptors|floating point|optional|
-| |`path`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, or `unix socket`, location in the local filesystem|string|optional|
-| |`root path`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, or `unix socket`, root filesystem location|string|optional|
-| |`inode`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, or `unix socket`, inode in the local filesystem|string|optional|
+| |`path`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, `unix socket`, or `posix message queue`, location in the local filesystem|string|optional|
+| |`root path`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, `unix socket`, or `posix message queue`, root filesystem location|string|optional|
+| |`inode`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, `unix socket`, or `posix message queue`, inode in the local filesystem|string|optional|
 | |`permissions`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, or `unix socket`, filesystem access mode|integer (in octal)|optional|
 | |`version`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `memory`, `unix socket`, or `unknown`, how many times it has been written|integer|optional|
 | |`epoch`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, or `unknown`, how many times an artifact has been created at specified path|integer|optional|
@@ -60,7 +60,11 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`remote address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
 | |`remote port`|only for subtype `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
 | |`protocol`|can be one of: `udp` or `tcp`, only for subtype `network socket`, connection protocol used|string (as enumerated)|optional|
-| |`net namespace`|operating system `NETWORK` namespace identifier of connection initiator process|integer|optional|
+| |`net namespace`|only for subtype `network socket`, operating system `NETWORK` namespace identifier of connection initiator process|integer|optional|
+| |`ipc namespace`|only for subtypes `system v message queue`, and `system v shared memory`, operating system `IPC` namespace identifier|integer|optional|
+| |`id`|only for subtypes `system v message queue`, and `system v shared memory`, System V resource identifier|integer|optional|
+| |`owner uid`|only for subtypes `system v message queue`, and `system v shared memory`, user identifier for owner of System V resource |integer|optional|
+| |`owner gid`|only for subtypes `system v message queue`, and `system v shared memory`, group identifier for owner of System V resource |integer|optional|
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `netfilter` - if information came from a Linux kernel Audit network filter record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from UBSI<sup>1</sup>|string (as enumerated)|required|
 | | | | | |
 |_WasControlledBy_| | | | |
