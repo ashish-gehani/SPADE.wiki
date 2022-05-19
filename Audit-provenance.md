@@ -21,6 +21,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 |_Process_| | | | |
 | |`name`|command used to invoke program|string|optional|
 | |`pid`|operating system process identifier|integer|required|
+| |`ns pid`|operating system process identifier in it's `PID` namespace|integer|optional|
 | |`ppid`|parent's process identifier|integer|required|
 | |`cwd`|only for process from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
 | |`command line`|only for process from operation `execve`, program name and arguments provided|string|optional|
@@ -29,6 +30,12 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`unit`|only if UBSI<sup>1</sup> used, unique identifier of unit (with `0` denoting the non-unit part of the process)|long<br>integer|optional|
 | |`count`|only if UBSI<sup>1</sup> used and `unit`&ne;`0`, number of times entire `unit` loop ran previously|long<br>integer|optional|
 | |`iteration`|only if UBSI<sup>1</sup> used and `unit`&ne;`0`, number of times `unit` loop has iterated|long<br>integer|optional|
+| |`mount namespace`|operating system `MOUNT` namespace identifier|integer|optional|
+| |`user namespace`|operating system `USER` namespace identifier|integer|optional|
+| |`net namespace`|operating system `NETWORK` namespace identifier|integer|optional|
+| |`pid namespace`|operating system `PID` namespace identifier|integer|optional|
+| |`children pid namespace`|operating system children `PID` namespace identifier|integer|optional|
+| |`ipc namespace`|operating system `IPC` namespace identifier|integer|optional|
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from UBSI<sup>1</sup>|string (as enumerated)|required|
 | | | | | |
 |_Artifact_| | | | |
@@ -38,6 +45,8 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`tgid`|only for subtype `memory`, `unnamed pipe`, `unknown`, `unix socket pair`, or `network socket pair`, group identifier of threads that share memory or file descriptors|integer|optional|
 | |`time`|only for subtype `memory`, `unnamed pipe`, 'unknown', `unix socket pair`, or `network socket pair`, start or seen time of group identifier of threads that share memory or file descriptors|floating point|optional|
 | |`path`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, or `unix socket`, location in the local filesystem|string|optional|
+| |`root path`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, or `unix socket`, root filesystem location|string|optional|
+| |`inode`|only for subtype `file`, `named pipe`, `link`, `directory`, `block device`, `character device`, or `unix socket`, inode in the local filesystem|string|optional|
 | |`permissions`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, or `unix socket`, filesystem access mode|integer (in octal)|optional|
 | |`version`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `memory`, `unix socket`, or `unknown`, how many times it has been written|integer|optional|
 | |`epoch`|only for subtype `file`, `link`, `directory`, `block device`, `character device`, `named pipe`, `unnamed pipe`, `unix socket`, `network socket`, or `unknown`, how many times an artifact has been created at specified path|integer|optional|
@@ -51,6 +60,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`remote address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
 | |`remote port`|only for subtype `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
 | |`protocol`|can be one of: `udp` or `tcp`, only for subtype `network socket`, connection protocol used|string (as enumerated)|optional|
+| |`net namespace`|operating system `NETWORK` namespace identifier of connection initiator process|integer|optional|
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `netfilter` - if information came from a Linux kernel Audit network filter record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from UBSI<sup>1</sup>|string (as enumerated)|required|
 | | | | | |
 |_WasControlledBy_| | | | |
