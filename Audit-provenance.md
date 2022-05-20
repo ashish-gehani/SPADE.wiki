@@ -21,7 +21,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 |_Process_| | | | |
 | |`name`|command used to invoke program|string|optional|
 | |`pid`|operating system process identifier|integer|required|
-| |`ns pid`|operating system process identifier in it's `PID` namespace|integer|optional|
+| |`ns pid`|operating system process identifier in `pid namespace`|integer|optional|
 | |`ppid`|parent's process identifier|integer|required|
 | |`cwd`|only for process from operation `execve`, current working directory of user (in the shell when they ran the program)|string|optional|
 | |`command line`|only for process from operation `execve`, program name and arguments provided|string|optional|
@@ -30,12 +30,12 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`unit`|only if UBSI<sup>1</sup> used, unique identifier of unit (with `0` denoting the non-unit part of the process)|long<br>integer|optional|
 | |`count`|only if UBSI<sup>1</sup> used and `unit`&ne;`0`, number of times entire `unit` loop ran previously|long<br>integer|optional|
 | |`iteration`|only if UBSI<sup>1</sup> used and `unit`&ne;`0`, number of times `unit` loop has iterated|long<br>integer|optional|
-| |`mount namespace`|operating system `MOUNT` namespace identifier|integer|optional|
-| |`user namespace`|operating system `USER` namespace identifier|integer|optional|
-| |`net namespace`|operating system `NETWORK` namespace identifier|integer|optional|
-| |`pid namespace`|operating system `PID` namespace identifier|integer|optional|
-| |`children pid namespace`|operating system children `PID` namespace identifier|integer|optional|
-| |`ipc namespace`|operating system `IPC` namespace identifier|integer|optional|
+| |`mount namespace`|filesystem mount point namespace|integer|optional|
+| |`user namespace`|user/group identifier namespace|integer|optional|
+| |`net namespace`|network namespace|integer|optional|
+| |`pid namespace`|process identifier namespace|integer|optional|
+| |`children pid namespace`|process identifier namespace of children|integer|optional|
+| |`ipc namespace`|inter-process message queue namespace|integer|optional|
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from UBSI<sup>1</sup>|string (as enumerated)|required|
 | | | | | |
 |_Artifact_| | | | |
@@ -60,8 +60,8 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`remote address`|only for subtype `network socket`, host at which connection terminates|dotted octet|optional|
 | |`remote port`|only for subtype `network socket`, connection port used at terminating host|unsigned<br>short<br>integer|optional|
 | |`protocol`|can be one of: `udp` or `tcp`, only for subtype `network socket`, connection protocol used|string (as enumerated)|optional|
-| |`net namespace`|only for subtype `network socket`, operating system `NETWORK` namespace identifier of connection initiator process|integer|optional|
-| |`ipc namespace`|only for subtypes `system v message queue`, and `system v shared memory`, operating system `IPC` namespace identifier|integer|optional|
+| |`net namespace`|only for subtype `network socket`, `net namespace` of process initiating connection|integer|optional|
+| |`ipc namespace`|only for subtypes `system v message queue`, and `system v shared memory`, `ipc namespace` of operating process|integer|optional|
 | |`id`|only for subtypes `system v message queue`, and `system v shared memory`, System V resource identifier|integer|optional|
 | |`owner uid`|only for subtypes `system v message queue`, and `system v shared memory`, user identifier for owner of System V resource |integer|optional|
 | |`owner gid`|only for subtypes `system v message queue`, and `system v shared memory`, group identifier for owner of System V resource |integer|optional|
@@ -74,7 +74,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem|string (as enumerated)|required|
 | | | | | |
 |_WasTriggeredBy_| | | | |
-| |`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `unknown` - underlying operation can be of type `fork`, `clone`, or `execve` <br> `update` - implicit process ownership change <br> `setuid` or `setgid` - explicit process ownership change <br> `unit` - creation of a UBSI<sup>1</sup> unit (by a program loop) <br> `unit dependency` - dependent unit read memory written by another unit <br> `ptrace` - trace another process <br> `kill` - send signal to another process <br> `setns` - set process namespace <br> `unshare` - dissociate process namespace|string (as enumerated)|optional|
+| |`operation`|can be one of: <br> `fork` - another independent process was created <br> `clone` - another process created with shared state <br> `execve` - child process replaced parent <br> `unknown` - underlying operation can be of type `fork`, `clone`, or `execve` <br> `update` - implicit process ownership change <br> `setuid` or `setgid` - explicit process ownership change <br> `unit` - creation of a UBSI<sup>1</sup> unit (by a program loop) <br> `unit dependency` - dependent unit read memory written by another unit <br> `ptrace` - trace another process <br> `kill` - send signal to another process <br> `setns` - join existing namespace <br> `unshare` - move to new namespace|string (as enumerated)|optional|
 | |`flags`|only for operation `clone`, clone flags|string|optional|
 | |`request`|only for operation `ptrace`, can be one of: <br> `PTRACE_POKETEXT` or `PTRACE_POKEDATA` or `PTRACE_POKEUSER` or `PTRACE_SETREGS` or `PTRACE_SETFPREGS` or `PTRACE_SETREGSET` or `PTRACE_SETSIGINFO` or `PTRACE_SETSIGMASK` or `PTRACE_SET_THREAD_AREA` or `PTRACE_SETOPTIONS` - data of tracee modified <br>  __or__ <br> `PTRACE_CONT` or `PTRACE_SYSCALL` or `PTRACE_SINGLESTEP` or `PTRACE_SYSEMU` or `PTRACE_SYSEMU_SINGLESTEP` or `PTRACE_LISTEN` or `PTRACE_KILL` or `PTRACE_INTERRUPT` or `PTRACE_ATTACH` or `PTRACE_DETACH` - execution of tracee modified|string|optional|
 | |`signal`|only for operation `kill`, signal sent|integer|optional|
