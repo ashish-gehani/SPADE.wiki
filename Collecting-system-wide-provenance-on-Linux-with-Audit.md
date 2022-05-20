@@ -63,23 +63,18 @@ Adding reporter Audit... done
 
 ---
 
-### Configuring Linux Namespaces reporting
+### Configuring namespace reporting
 
-[Linux Namespaces](https://man7.org/linux/man-pages/man7/namespaces.7.html) reporting can be enabled for the following namespaces: `IPC`, `MOUNT`, `NETWORK`, `PID`, and `USER`. By default, Linux Namespaces provenance is not reported. To report all the supported Linux namespaces provenance the following command can be used:
+Linux containers are a user-space construct. They are created by virtualizing selected kernel resources using [namespaces](https://man7.org/linux/man-pages/man7/namespaces.7.html). The included kernel module can report the specific namespaces of each process. To enable this functionality, **SPADE** must be built with `make KERNEL_MODULES=true`. (_Note_: It is unsupported on systems with kernel 5.7 or later.) Providing the `localEndpoints=true` argument will activate the kernel module (and reporting of local IP address / port information that is not present in Audit records).
+
+By default, namespaces are not tracked. Providing the `namespaces=true` argument activates reporting of values for the user and group identifier (`User`), process identifier (`PID`), filesystem mount point (`Mount`), and network address (`Network`) namespaces. Providing the `IPC=true` argument activates reporting of inter-process message queue (`IPC`) namespace. By providing the `networkAddressTranslation=true` argument, both the host-level and intra-network-namespace address and port values will be reported.
+
+The above arguments should be provided when starting the Audit reporter in the **SPADE** controller:
 
 ```
 -> add reporter Audit localEndpoints=true namespaces=true IPC=true networkAddressTranslation=true
 Adding reporter Audit... done
 ```
-
-The command above specifies the following:
-1. The Linux kernel modules must be used (`localEndpoints=true`)
-2. Report Linux Namespaces provenance (`namespaces=true`)
-3. Report [Linux IPC](https://man7.org/linux/man-pages/man2/ipc.2.html) provenance (`IPC=true`)
-4. Report both Host view, and the Linux Namespace view of network connections (`networkAddressTranslation=true`). This can generate significant overhead because all network packets are inspected.
-
-
-**_NOTE:_** **SPADE** must be built with the command `make KERNEL_MODULES=true` on a supported kernel (5.6 and below) to use this functionality.
 
 ---
 
