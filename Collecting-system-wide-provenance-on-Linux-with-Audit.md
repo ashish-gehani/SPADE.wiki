@@ -67,7 +67,7 @@ Adding reporter Audit... done
 
 Linux containers are a user-space construct. They are created by virtualizing selected kernel resources using [namespaces](https://man7.org/linux/man-pages/man7/namespaces.7.html). The included kernel module can report the specific namespaces of each process. To enable this functionality, **SPADE** must be built with `make KERNEL_MODULES=true`. (_Note_: It is unsupported on systems with kernel 5.7 or later.) Providing the `localEndpoints=true` argument will activate the kernel module (and reporting of local IP address / port information that is not present in Audit records).
 
-By default, namespaces are not tracked. Providing the `namespaces=true` argument activates reporting of values for the user and group identifier (`User`), process identifier (`PID`), filesystem mount point (`Mount`), and network address (`Network`) namespaces. Providing the `IPC=true` argument activates reporting of inter-process message queue (`IPC`) namespace. By providing the `networkAddressTranslation=true` argument, both the host-level and intra-network-namespace address and port values will be reported.
+By default, namespaces are not tracked. Providing the `namespaces=true` argument activates reporting of values for the user and group identifier (`User`), process identifier (`PID`), filesystem mount point (`Mount`), and network information (`Network`) namespaces. Providing the `IPC=true` argument activates reporting of inter-process message queue (`IPC`) namespace. By providing the `networkAddressTranslation=true` argument, both the host-level and intra-network-namespace address and port values will be reported.
 
 The above arguments should be provided when starting the Audit reporter in the **SPADE** controller:
 
