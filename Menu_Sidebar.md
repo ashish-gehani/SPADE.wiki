@@ -7,6 +7,7 @@
   * [[Storing provenance in a relational database|Storing provenance in a relational database]]
   * [[Creating Graphviz output|Creating Graphviz output]]
   * [[Creating Prov output|Creating Prov output]]
+  * [[Creating JSON output|Creating JSON output]]
 * [[Collecting provenance|Collecting provenance]]
   * Across the operating system
     * [[On Linux (with Audit)|Collecting system-wide provenance on Linux with Audit]]
