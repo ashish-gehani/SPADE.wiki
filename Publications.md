@@ -1,3 +1,5 @@
+  * Mashal Abbas, Shahpar Khan, Abdul Monum, Fareed Zaffar, Rashid Tahir, David Eyers, Hassaan Irshad, Ashish Gehani, Vinod Yegneswaran, and Thomas Pasquier, **PACED: Provenance-based Automated Container Escape Detection**, _10th IEEE International Conference on Cloud Engineering (IC2E)_, 2022. [[PDF](http://www.csl.sri.com/users/gehani/papers/IC2E-2022.PACED.pdf)]
+
   * Hassaan Irshad, Gabriela Ciocarlie, Ashish Gehani, Vinod Yegneswaran, Kyu Lee, Jignesh Patel, Somesh Jha, Yonghwi Kwon, Dongyan Xu, and Xiangyu Zhang, **TRACE: Enterprise-Wide Provenance Tracking For Real-Time APT Detection**, _IEEE Transactions on Information Forensics and Security (TIFS)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/TIFS-2021.TRACE.pdf)]
 
   * Ashish Gehani, Raza Ahmad, and Hassaan Irshad, **Practical Provenance Privacy Protection**, _13th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2021.Privacy.pdf)]
