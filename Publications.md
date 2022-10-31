@@ -10,6 +10,8 @@
 
   * Raza Ahmad, Eunjin Jung, Carolina de Senne Garcia, Hassaan Irshad, and Ashish Gehani, **Discrepancy Detection in Whole Network Provenance**, _12th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2020. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2020.Discrepancy.pdf)]
 
+  * Sheung Chi Chan, James Cheney, Pramod Bhatotia, Thomas Pasquier, Ashish Gehani, Hassaan Irshad, Lucian Carata, and Margo Seltzer, **ProvMark: A Provenance Expressiveness Benchmarking System**, _20th ACM/IFIP International Middleware Conference_, 2019. [[PDF]](http://www.csl.sri.com/users/gehani/papers/MW-2019.ProvMark.pdf)
+
   * Mathieu Barre, Ashish Gehani, and Vinod Yegneswaran, **Mining Data Provenance to Detect Advanced Persistent Threats**, _11th USENIX Workshop on the Theory and Practice of Provenance (TaPP)_, 2019. [[PDF](http://www.csl.sri.com/users/gehani/papers/TaPP-2019.APT_Classifier.pdf)]
 
   * Raza Ahmad, Melanie Bru, and Ashish Gehani, **Streaming Provenance Compression**, _Provenance and Annotation of Data and Processes, Lecture Notes in Computer Science_, Vol. 11017, Springer, 2018. [[PDF](http://www.csl.sri.com/users/gehani/papers/PW-2018.Compression.pdf)]
