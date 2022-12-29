@@ -5,7 +5,7 @@ Data is continuously transformed by computation. Understanding the origins of a 
 
 # Cross-Platform #
 
-**SPADE** provides a cross-platform distributed data provenance collection, filtration, storage, and querying service. It includes support for collecting provenance from the Linux, Mac OS X, and Windows operating systems. **SPADE** uses the auditing functionality of each operating system, which remains stable across various releases, to transparently record the provenance of all data. Installation can be performed with a pre-built package or from source code. <br /><img src='wiki/img/frontpage_platforms.png'><br />
+**SPADE** provides a cross-platform distributed data provenance collection, filtration, storage, and querying service. It includes support for collecting provenance from the Linux, macOS, and Windows operating systems. **SPADE** uses the auditing functionality of each operating system, which remains stable across various releases, to transparently record the provenance of all data. Installation can be performed with a pre-built package or from source code. <br /><img src='wiki/img/frontpage_platforms.png'><br />
 
 # Easy to Deploy #
 
