@@ -1,6 +1,6 @@
 ### Data Model
 
-The Audit reporter transforms records into an [Open Provenance Model (OPM)](http://openprovenance.org) representation.
+The Audit reporter transforms records into an [Open Provenance Model (OPM)](http://openprovenance.org/opm/) representation.
 
 The table below outlines the key-value annotations that decorate the OPM elements generated.
 
