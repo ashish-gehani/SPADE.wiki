@@ -1,5 +1,3 @@
-Provenance-based Anomaly Detection using Deep Learning
-
 * SIGL - [US '21](https://www.usenix.org/conference/usenixsecurity21/presentation/han-xueyuan)
 * ATLAS - [US '21](https://www.usenix.org/conference/usenixsecurity21/presentation/alsaheel) [GitHub](https://github.com/purseclab/ATLAS)
 * Watson - [NDSS '21](https://www.ndss-symposium.org/ndss-paper/watson-abstracting-behaviors-from-audit-logs-via-aggregation-of-contextual-semantics/)
