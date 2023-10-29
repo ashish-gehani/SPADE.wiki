@@ -7,4 +7,4 @@
 * AirTag - [US '23](https://www.usenix.org/conference/usenixsecurity23/presentation/ding-hailun-airtag) [GitHub](https://github.com/dhl123/Airtag-2023)
 * EdgeTorrent - [RAID '23](https://dl.acm.org/doi/pdf/10.1145/3607199.3607201)
 * Kairos - [S&P '24](https://www.computer.org/csdl/proceedings-article/sp/2024/313000a005/1RjE9KhD4DC)
-* MAGIC - [US '24](https://arxiv.org/pdf/2310.09831.pdf) [GitHub](https://github.com/fdudsde/magic)
+* MAGIC - US '24 / [arXiv](https://arxiv.org/pdf/2310.09831.pdf) [GitHub](https://github.com/fdudsde/magic)
