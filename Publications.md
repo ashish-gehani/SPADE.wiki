@@ -1,3 +1,7 @@
+  * Shozab Hussain, Musa Waseem, Turyal Neeshat, Rja Batool, Omer Ahmed, Fareed Zaffar, Ashish Gehani, Andy Poggio, and Maneesh Yadav, **Towards Reproducible Ransomware Analysis**, _16th Workshop on Cyber Security Experimentation and Test (CSET)_, 2023. [[PDF](http://www.csl.sri.com/users/gehani/papers/CSET-2023.Ransomware.pdf)]
+
+  * Raza Ahmad, Aniket Modi, Eunjin Jung, Carolina de Senne Garcia, Hassaan Irshad, and Ashish Gehani, **Analyzing Discrepancies in Whole Network Provenance**, _Critical Infrastructure Protection_, Vol. XVII, Springer, 2023. [[PDF](http://www.csl.sri.com/users/gehani/papers/ICCIP-2023.Discrepancy-Preprint.pdf)]
+
   * Mashal Abbas, Shahpar Khan, Abdul Monum, Fareed Zaffar, Rashid Tahir, David Eyers, Hassaan Irshad, Ashish Gehani, Vinod Yegneswaran, and Thomas Pasquier, **PACED: Provenance-based Automated Container Escape Detection**, _10th IEEE International Conference on Cloud Engineering (IC2E)_, 2022. [[PDF](http://www.csl.sri.com/users/gehani/papers/IC2E-2022.PACED.pdf)]
 
   * Hassaan Irshad, Gabriela Ciocarlie, Ashish Gehani, Vinod Yegneswaran, Kyu Lee, Jignesh Patel, Somesh Jha, Yonghwi Kwon, Dongyan Xu, and Xiangyu Zhang, **TRACE: Enterprise-Wide Provenance Tracking For Real-Time APT Detection**, _IEEE Transactions on Information Forensics and Security (TIFS)_, 2021. [[PDF](http://www.csl.sri.com/users/gehani/papers/TIFS-2021.TRACE.pdf)]
