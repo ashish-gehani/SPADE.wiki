@@ -1,4 +1,4 @@
-This page will guide you through setting up **SPADE** for use with Android.
+This page describes setting up **SPADE** for use with Android, both circa 2015.
 
 ## Emulation platform requirements ##
 
