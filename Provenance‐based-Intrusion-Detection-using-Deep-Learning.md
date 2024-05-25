@@ -5,7 +5,7 @@
 | ATLAS | [US '21](https://www.usenix.org/conference/usenixsecurity21/presentation/alsaheel) | [GitHub](https://github.com/purseclab/ATLAS) |
 | Watson | [NDSS '21](https://www.ndss-symposium.org/ndss-paper/watson-abstracting-behaviors-from-audit-logs-via-aggregation-of-contextual-semantics/) |
 | ShadeWatcher | [S&P '21](https://ieeexplore.ieee.org/document/9833669) | [GitHub](https://github.com/jun-zeng/ShadeWatcher) |
-| Threatrace | [TIFS '22](https://ieeexplore.ieee.org/document/9899459) | [GitHub](https://github.com/threaTrace-detector/threaTrace/) |
+| ThreaTrace | [TIFS '22](https://ieeexplore.ieee.org/document/9899459) | [GitHub](https://github.com/threaTrace-detector/threaTrace/) |
 | DepImpact | [US '22](https://www.usenix.org/conference/usenixsecurity22/presentation/fang) | [GitHub](https://github.com/usenixsub/DepImpact) |
 | AirTag | [US '23](https://www.usenix.org/conference/usenixsecurity23/presentation/ding-hailun-airtag) | [GitHub](https://github.com/dhl123/Airtag-2023) |
 | ProGrapher | [US '23](https://www.usenix.org/conference/usenixsecurity23/presentation/yang-fan) |
