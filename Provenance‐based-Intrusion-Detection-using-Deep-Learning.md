@@ -12,5 +12,5 @@
 | EdgeTorrent | [RAID '23](https://dl.acm.org/doi/pdf/10.1145/3607199.3607201) |
 | Kairos | [S&P '24](https://www.computer.org/csdl/proceedings-article/sp/2024/313000a005/1RjE9KhD4DC) | [GitHub](https://github.com/ProvenanceAnalytics/kairos/) |
 | FLASH | [S&P '24](https://doi.ieeecomputersociety.org/10.1109/SP54263.2024.00139) | [GitHub](https://github.com/DART-Laboratory/Flash-IDS) |
-| R-CAID | [S&P '24](https://doi.ieeecomputersociety.org/10.1109/SP54263.2024.00182) | [BitBucket](https://bitbucket.org/sts-lab/r-caid-code-labeling/) |
+| R-CAID | [S&P '24](https://www.computer.org/csdl/proceedings-article/sp/2024/313000a257/1WPcZfb1laU) | [BitBucket](https://bitbucket.org/sts-lab/r-caid-code-labeling/) |
 | MAGIC | [US '24](https://www.usenix.org/conference/usenixsecurity24/presentation/jia) | [GitHub](https://github.com/fdudsde/magic) |
