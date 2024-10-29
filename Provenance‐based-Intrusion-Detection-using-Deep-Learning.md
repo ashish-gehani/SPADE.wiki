@@ -15,3 +15,4 @@
 | FLASH | [S&P '24](https://doi.ieeecomputersociety.org/10.1109/SP54263.2024.00139) | [GitHub](https://github.com/DART-Laboratory/Flash-IDS) |
 | R-CAID | [S&P '24](https://www.computer.org/csdl/proceedings-article/sp/2024/313000a257/1WPcZfb1laU) | |
 | MAGIC | [US '24](https://www.usenix.org/conference/usenixsecurity24/presentation/jia) | [GitHub](https://github.com/fdudsde/magic) |
+| NodLink | [NDSS '24](https://www.ndss-symposium.org/ndss-paper/nodlink-an-online-system-for-fine-grained-apt-attack-detection-and-investigation/) | [GitHub](https://github.com/PKU-ASAL/Simulated-Data) |
