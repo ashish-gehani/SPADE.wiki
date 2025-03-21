@@ -32,6 +32,14 @@ add storage Prov output=/tmp/provenance.ttl audit=http://spade.csl.sri.com/rdf/a
 Adding storage Prov... done
 ```
 
+or
+
+```
+add storage Prov output=/tmp/provenance.ttl audit=file:///home/ubuntu/SPADE/cfg/audit.rdfs
+
+Adding storage Prov... done
+```
+
 **Note:** The namespace prefixes `prov` and `data` are reserved and cannot be specified.
 
 ---
