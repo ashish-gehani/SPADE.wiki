@@ -36,6 +36,7 @@ The table below outlines the key-value annotations that decorate the OPM element
 | |`pid namespace`|process identifier namespace|integer|optional|
 | |`children pid namespace`|process identifier namespace of children|integer|optional|
 | |`ipc namespace`|inter-process message queue namespace|integer|optional|
+| |`cgroup namespace`|Cgroup namespace|integer|optional|
 | |`source`|can be one of: <br> `syscall` - if information came from a Linux kernel Audit system call record <br> `/proc` - if information came from Linux's /proc pseudofilesystem <br> `beep` - if information came from UBSI<sup>1</sup>|string (as enumerated)|required|
 | | | | | |
 |_Artifact_| | | | |
