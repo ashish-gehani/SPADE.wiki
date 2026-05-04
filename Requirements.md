@@ -6,7 +6,7 @@ This page lists the requirements for setting up **SPADE** on various operating s
 
 **Ubuntu**
 
-On Ubuntu 18, the JDK can be installed with:
+On Ubuntu 24.04, the JDK can be installed with:
 
 ```
 sudo add-apt-repository -y ppa:openjdk-r/ppa
