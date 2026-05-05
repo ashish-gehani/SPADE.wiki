@@ -1,4 +1,4 @@
-This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Open Java Development Kit (OpenJDK 11, 12, 13, or 14) is required to compile **SPADE**. This can be downloaded from [OpenJDK](https://jdk.java.net/archive/). Installation instructions for different platforms are given below. 
+This page lists the requirements for setting up **SPADE** on various operating systems. In all cases, the Open Java Development Kit (OpenJDK 21) is required to compile **SPADE**. This can be downloaded from [OpenJDK](https://jdk.java.net/archive/). Installation instructions for different platforms are given below.
 
 ---
 
@@ -9,9 +9,7 @@ This page lists the requirements for setting up **SPADE** on various operating s
 On Ubuntu 24.04, the JDK can be installed with:
 
 ```
-sudo add-apt-repository -y ppa:openjdk-r/ppa
-sudo apt-get update
-sudo apt-get install -y openjdk-11-jdk
+sudo apt-get install -y openjdk-21-jdk
 ```
 
 In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
@@ -25,7 +23,7 @@ sudo apt-get install -y auditd bison clang cmake curl flex fuse git ifupdown lib
 For Fedora 43, use the following commands to install the JDK:
 
 ```
-sudo dnf install -y java-11-openjdk-devel.x86_64
+sudo dnf install -y java-21-openjdk-devel
 ```
 
 Other dependencies can be installed with:
@@ -39,9 +37,15 @@ sudo dnf install -y audit audispd-plugins bison clang cmake curl flex fuse-devel
 For macOS, the following commands can be used to install the JDK (if no other JDK already present):
 
 ```
-curl -o openjdk-11.0.2_osx-x64_bin.tar.gz https://download.java.net/java/GA/jdk11/9/GPL/openjdk-11.0.2_osx-x64_bin.tar.gz
-tar -zxvf openjdk-11.0.2_osx-x64_bin.tar.gz
-sudo mv jdk-11.0.2.jdk /Library/Java/JavaVirtualMachines/
+# For Apple silicon
+curl -L -o OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.11_10.tar.gz 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.11+10/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.11_10.tar.gz'
+tar -zxvf OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.11_10.tar.gz
+sudo mv jdk-21.0.11+10 /Library/Java/JavaVirtualMachines/
+
+# For Intel
+curl -L -o OpenJDK21U-jdk_x64_mac_hotspot_21.0.11_10.tar.gz 'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.11+10/OpenJDK21U-jdk_x64_mac_hotspot_21.0.11_10.tar.gz'
+tar -zxvf OpenJDK21U-jdk_x64_mac_hotspot_21.0.11_10.tar.gz
+sudo mv jdk-21.0.11+10 /Library/Java/JavaVirtualMachines/
 ```
 
 If you are using macOS, you will need Git to retrieve the **SPADE** source files.
@@ -71,9 +75,7 @@ To use the `ProcMon` reporter for Windows, you will need to download and install
 On Windows, **SPADE** can be installed using [WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Select the Ubuntu distribution. Then install the JDK with:
 
 ```
-sudo add-apt-repository ppa:openjdk-r/ppa
-sudo apt-get update
-sudo apt-get install openjdk-11-jdk
+sudo apt-get install openjdk-21-jdk
 ```
 
 Building **SPADE** also requires [Git](http://git-scm.com) to be installed. It is used to download the source files for compilation. Further, [uthash](https://troydhanson.github.io/uthash/) is also needed. In an Ubuntu shell, these can be installed with:
@@ -95,7 +97,7 @@ Alternatively, **SPADE** can be installed using [Cygwin](http://www.cygwin.com/)
   * `unzip` (under the `Archive` category)
   * `wget` (under the `Web` category)
 
-Download and install `maven`:
+Download and install `maven` using Cygwin:
 
 ```
 # Open Cygwin bash
@@ -116,6 +118,6 @@ echo 'export PATH="${HOME}/apache-maven-3.9.15/bin:${PATH}"' >> ${HOME}/.bash_pr
 
 # Check if mvn is available
 which mvn
-```
 
-For more detailed instructions, please see Maven's [official page](https://maven.apache.org/install.html).
+# For more detailed instructions, please see Maven's official page: https://maven.apache.org/install.html.
+```
