@@ -4,7 +4,6 @@
 
 |Library|Origin|License|
 |---|---|---|
-|akuma-1.9.jar|[Akuma](http://akuma.kohsuke.org)|[MIT License](http://akuma.kohsuke.org)|
 |antlr4-4.13.2.jar|[ANTLR](https://www.antlr.org/)|[BSD 3-Clause License](https://github.com/antlr/antlr4/blob/master/LICENSE.txt)|
 |avro-tools-1.8.1.jar|[Apache Avro](https://avro.apache.org/)|[Apache License 2.0](https://avro.apache.org/)|
 |commons-codec-1.10.jar|[Apache Commons Codec](http://commons.apache.org/proper/commons-codec/)|[Apache License 2.0](http://commons.apache.org/proper/commons-codec/)|
@@ -13,7 +12,6 @@
 |externalsortinginjava-0.1.9.jar|[External-Memory Sorting](https://github.com/lemire/externalsortinginjava)|[Public Domain](https://github.com/lemire/externalsortinginjava/blob/master/LICENSE.txt)|
 |guava-30.1.1-jre.jar|[Guava](https://github.com/google/guava/tree/v30.1)|[Apache License 2.0](https://github.com/google/guava/blob/master/COPYING)|
 |h2-1.4.187.jar|[H2](http://www.h2database.com)|[MPL 2.0 and EPL 1.0](http://www.h2database.com/html/license.html)|
-|hamcrest-core-1.3.jar|[Hamcrest](https://github.com/hamcrest/JavaHamcrest/)|[BSD License](https://github.com/hamcrest/JavaHamcrest/blob/master/LICENSE.txt)|
 |httpclient-4.2.6.jar|[Apache HttpComponents](http://hc.apache.org/)|[Apache License 2.0](http://hc.apache.org/)|
 |httpclient-cache-4.2.6.jar| [Apache HttpComponents](http://hc.apache.org/)|[Apache License 2.0](http://hc.apache.org/)|
 |httpcore-4.2.5.jar| [Apache HttpComponents](http://hc.apache.org/)|[Apache License 2.0](http://hc.apache.org/)|
@@ -36,7 +34,6 @@
 |jetty-ee10-servlet-12.0.10.jar|[Eclipse Jetty](https://jetty.org)|[EPL 2.0 or Apache License 2.0](https://github.com/jetty/jetty.project/blob/jetty-12.0.x/NOTICE.txt)|
 |jetty-server-12.0.10.jar|[Eclipse Jetty](https://jetty.org)|[EPL 2.0 or Apache License 2.0](https://github.com/jetty/jetty.project/blob/jetty-12.0.x/NOTICE.txt)|
 |jgrapht-core-0.9.2.jar|[JGraphT](http://jgrapht.org)|[EPL 2.0](https://github.com/jgrapht/jgrapht/blob/master/license-EPL.txt)|
-|jna-4.1.0.jar|[Java Native Access](https://github.com/twall/jna)|[LGPL 2.1 or later and Apache License 2.0](https://github.com/java-native-access/jna/blob/master/LICENSE)|
 |jsonld-java-0.5.1.jar|[JSONLD](https://github.com/jsonld-java/jsonld-java)|[BSD 3-Clause "New" or "Revised" License](https://github.com/jsonld-java/jsonld-java/blob/master/LICENCE)|
 |junit-jupiter-api-6.0.3.jar|[JUnit](http://junit.org)|[EPL 2.0](https://github.com/junit-team/junit5/blob/master/LICENSE.md)|
 |kafkaclients-CDM20.jar|[Apache Kafka](http://kafka.apache.org/)|[Apache License 2.0](http://kafka.apache.org/)|
