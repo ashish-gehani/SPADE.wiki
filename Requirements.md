@@ -12,10 +12,10 @@ On Ubuntu 24.04, the JDK can be installed with:
 sudo apt-get install -y openjdk-21-jdk
 ```
 
-In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
+In addition to the JDK, building **SPADE** requires that you have [Git](http://git-scm.com) installed on your system. It is used to download the source files for compilation. You will also need [autoconf and automake](https://www.gnu.org/software/automake/) to drive the build, [Linux Audit](http://people.redhat.com/sgrubb/audit/), [FUSE](http://fuse.sourceforge.net/), [lsof](http://people.freebsd.org/~abe/), and [uthash](https://troydhanson.github.io/uthash/). On Ubuntu, all of these can be installed via the following command:
 
 ```
-sudo apt-get install -y auditd bison clang cmake curl flex fuse git ifupdown libaudit-dev libfuse-dev linux-headers-`uname -r` lsof maven pkg-config unzip uthash-dev wget
+sudo apt-get install -y auditd autoconf automake bison clang cmake curl flex fuse git ifupdown libaudit-dev libfuse-dev linux-headers-`uname -r` lsof maven pkg-config unzip uthash-dev wget
 ```
 
 **Fedora**
@@ -28,7 +28,7 @@ sudo dnf install -y java-21-openjdk-devel
 
 Other dependencies can be installed with:
 ```
-sudo dnf install -y audit audispd-plugins bison clang cmake curl flex fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof maven unzip uthash-devel wget
+sudo dnf install -y audit audispd-plugins autoconf automake bison clang cmake curl flex fuse-devel fuse-libs git iptables kernel-devel-`uname -r` lsof maven unzip uthash-devel wget
 ```
 ---
 
@@ -48,20 +48,20 @@ tar -zxvf OpenJDK21U-jdk_x64_mac_hotspot_21.0.11_10.tar.gz
 sudo mv jdk-21.0.11+10 /Library/Java/JavaVirtualMachines/
 ```
 
-If you are using macOS, you will need Git to retrieve the **SPADE** source files.
+If you are using macOS, you will need Git to retrieve the **SPADE** source files, and [autoconf and automake](https://www.gnu.org/software/automake/) to drive the build.
 
 [Fuse4X](http://fuse4x.github.com/) is required, unless you already have [MacFUSE](http://code.google.com/p/macfuse/) installed.
 
 Using [MacPorts](http://www.macports.org/), you can install the required packages with the following command:
 
 ```
-sudo port install git fuse4x pkgconfig
+sudo port install autoconf automake git fuse4x pkgconfig
 ```
 
 Alternatively, you can use [Brew](http://brew.sh) to install the required package with:
 
 ```
-brew install git maven pkgconfig Caskroom/cask/osxfuse
+brew install autoconf automake git maven pkgconfig Caskroom/cask/osxfuse
 ```
 
 ---
