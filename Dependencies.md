@@ -20,6 +20,7 @@
 |jackson-annotations-2.19.2.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jackson-core-2.3.3.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jackson-databind-2.3.3.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
+|jackson-dataformat-yaml-2.3.3.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jackson-mapper-asl-1.9.13.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0 or LGPL 2.1](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jackson-mapper-asl-1.9.13.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0 or LGPL 2.1](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jakarta.servlet-api-6.1.0.jar|[Jakarta Servlet](https://github.com/jakartaee/servlet)|[EPL 2.0 or GPLv2](https://github.com/jakartaee/servlet/blob/main/LICENSE.md)|
