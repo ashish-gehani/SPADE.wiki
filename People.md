@@ -2,12 +2,13 @@
 | ------------- |:-------------:|:-----:|
 | <img src="photos/Ahmad.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/sranasir">Raza Ahmad</a> | Research Engineer <br/> DePaul University <br/> (was International Fellow, SRI)
 | <img src="photos/Ali.jpg" width="140px"/>       | <a href="http://www.linkedin.com/pub/maisem-ali/14/9ba/25">Maisem Ali</a> | Software Engineer <br/> Google <br/> (was International Fellow, SRI)
- <img src="photos/Atiq.png" width="140px"/>       | <a href="https://www.linkedin.com/in/raffay-atiq-7a8297141/">Raffay Atiq</a> | International Fellow <br/> SRI
+ <img src="photos/Atiq.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/raffay-atiq-7a8297141/">Raffay Atiq</a> | International Fellow <br/> SRI
 | <img src="photos/Baig.jpg" width="140px"/>      | <a href="https://www.linkedin.com/in/basimbaig">Basim Baig</a> | Engineering Manager <br/> Yelp <br/> (was International Fellow, SRI)
 | <img src="photos/Barre.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/mathieu-barré-206a61a1/">Mathieu Barre</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
 | <img src="photos/Bayram.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/ulyabayram">Ulya Bayram</a> | Student <br/> University of Cincinnati <br/> (was Student Associate, SRI)
 | <img src="photos/Bru.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/melanie-bru/">Melanie Bru</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
 | <img src="photos/Chan.jpg" width="140px"/>    | <a href="https://www.inf.ed.ac.uk/people/students/Sheung_chi_Chan.html">Arthur Chan</a> | Student <br/> University of Edinburgh <br/> (was International Fellow, SRI)
+| <img src="photos/Chen.jpg" width="140px"/>    | <a href="https://www.linkedin.com/in/xutong-chen-960554102/">Xutong Chen</a> | Senior Security Machine Learning Researcher <br/> Stellar Cyber <br/> (was Student Associate, SRI)
 | <img src="photos/deSenneGarcia.jpg" width="140px"/>       | <a href="https://www.linkedin.com/in/carolina-de-senne-garcia-000887108/">Carolina de Senne Garcia</a> | Student<br />Ecole Polytechnique <br/> (was International Fellow, SRI)
 | <img src="photos/Gehani.jpg" width="140px"/>    | <a href="http://www.csl.sri.com/people/gehani">Ashish Gehani</a> | Principal Computer Scientist <br/> SRI
 | <img src="photos/Husted.jpg" width="140px"/>    | <a href="https://www.linkedin.com/pub/nathaniel-husted/85/9bb/405">Nathaniel Husted</a> | Scientist <br/> Naval Surface Warfare Center <br/> (was Student Associate, SRI)
