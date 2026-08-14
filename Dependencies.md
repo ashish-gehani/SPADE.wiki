@@ -36,6 +36,7 @@
 |jetty-server-12.0.10.jar|[Eclipse Jetty](https://jetty.org)|[EPL 2.0 or Apache License 2.0](https://github.com/jetty/jetty.project/blob/jetty-12.0.x/NOTICE.txt)|
 |jgrapht-core-0.9.2.jar|[JGraphT](http://jgrapht.org)|[EPL 2.0](https://github.com/jgrapht/jgrapht/blob/master/license-EPL.txt)|
 |jsonld-java-0.5.1.jar|[JSONLD](https://github.com/jsonld-java/jsonld-java)|[BSD 3-Clause "New" or "Revised" License](https://github.com/jsonld-java/jsonld-java/blob/master/LICENCE)|
+|jsoup-1.23.1.jar|[jsoup](https://jsoup.org/)|[MIT License](https://jsoup.org/license)|
 |junit-jupiter-api-6.0.3.jar|[JUnit](http://junit.org)|[EPL 2.0](https://github.com/junit-team/junit5/blob/master/LICENSE.md)|
 |kafkaclients-CDM20.jar|[Apache Kafka](http://kafka.apache.org/)|[Apache License 2.0](http://kafka.apache.org/)|
 |leveldbjni-all-1.8.jar|[LevelDB](https://github.com/google/leveldb/releases)|[BSD 3-Clause "New" or "Revised" License](https://github.com/google/leveldb/blob/master/LICENSE)|
