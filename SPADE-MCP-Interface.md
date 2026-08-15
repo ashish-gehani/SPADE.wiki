@@ -31,7 +31,11 @@ claude mcp add --transport http spade http://localhost:3000/mcp
 claude
 ```
 
-The SPADE tools will be available in the session.
+The SPADE tools will be available in the session. For example, ask:
+
+```
+What SPADE tools do you have available?
+```
 
 ---
 
