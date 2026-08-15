@@ -17,10 +17,10 @@
 |httpcore-4.2.5.jar| [Apache HttpComponents](http://hc.apache.org/)|[Apache License 2.0](http://hc.apache.org/)|
 |iris-0.60.jar|[IRIS Reasoner](http://iris-reasoner.org)|[LGPL License](http://www.iris-reasoner.org/license/)|
 |iris-parser-0.60.jar|[IRIS Reasoner](http://iris-reasoner.org)|[LGPL License](http://www.iris-reasoner.org/license/)|
-|jackson-annotations-2.18.8.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
-|jackson-core-2.18.8.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
-|jackson-databind-2.18.9.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
-|jackson-dataformat-yaml-2.18.8.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
+|jackson-annotations-2.21.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
+|jackson-core-2.21.4.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
+|jackson-databind-2.21.5.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
+|jackson-dataformat-yaml-2.21.5.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jackson-mapper-asl-1.9.13.jar|[Jackson](https://github.com/FasterXML/jackson)|[Apache License 2.0 or LGPL 2.1](https://github.com/FasterXML/jackson/wiki/FAQ)|
 |jakarta.servlet-api-6.1.0.jar|[Jakarta Servlet](https://github.com/jakartaee/servlet)|[EPL 2.0 or GPLv2](https://github.com/jakartaee/servlet/blob/main/LICENSE.md)|
 |je-7.3.7.jar|[Oracle Berkeley DB](http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/downloads/)|[Apache License 2.0](https://www.oracle.com/downloads/licenses/berkeleydb-jeoslicense.html)|
