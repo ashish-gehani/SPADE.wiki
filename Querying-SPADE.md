@@ -55,7 +55,7 @@ To query the configured Neo4j graph database:
 set storage Neo4j
 ```
 
-Querying can then commence using the commands described [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md).
+Querying can then commence using the commands described [[here|QuickGrail Reference]].
 
 Use `exit` to leave the query client.
 
@@ -257,4 +257,4 @@ Each line in the file `/tmp/SPADE-queries` is treated as a complete SPADE query.
 ---
 
   * [[An illustration of the use of the query command.|Example illustrating provenance querying]]
-  * [Reference description of complete query surface](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md)
+  * [[Reference description of complete query surface|QuickGrail Reference]]

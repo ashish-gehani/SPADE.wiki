@@ -1,6 +1,6 @@
 ## Overview
 
-SPADE's query client can be used to retrieve stored provenance for subsequent analysis. The complete list of queries that the QuickGrail query surface supports are documented [here](https://github.com/ashish-gehani/SPADE/blob/master/src/spade/query/quickgrail/README.md).
+SPADE's query client can be used to retrieve stored provenance for subsequent analysis. The complete list of queries that the QuickGrail query surface supports are documented [[here|QuickGrail Reference]].
 
 This page documents usage of the query `refineDependencies`. It illustrates this by using an event dependency map provided by [clam-prov](https://github.com/SRI-CSL/clam-prov) to refine a provenance graph.
 
