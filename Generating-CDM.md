@@ -38,7 +38,7 @@ make
 
 Configure SPADE:
 ```
-echo 'add storage CDM output=/tmp/audit_cdm.avro' > cfg/spade.client.Control.config
+echo 'add storage CDM kafka.output.file=/tmp/audit_cdm.avro' > cfg/spade.client.Control.config
 echo 'add reporter Audit fileIO=true netIO=true unixSockets=true versions=false units=true' >> cfg/spade.client.Control.config
 ```
 
