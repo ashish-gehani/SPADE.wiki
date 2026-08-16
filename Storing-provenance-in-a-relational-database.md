@@ -25,11 +25,11 @@ Shutting down storage H2... done
 To use **SPADE** with [PostgreSQL 13](https://www.postgresql.org), the database must be installed, started, and configured. These steps can be effected by running:
 
 ```
-bin/installPostgres
+bin/storage/PostgreSQL/manage-service.sh install
 ```
 When this is done, a database `spadedb` is created by user `spade`.
 
-To store provenance in a PostgreSQL database `spade_pg`, modify the value for the key `database` in `cfg/spade.storage.PostgreSQL.config`. `bin/installPostgres` will create the database with this name. The database `spade_pg` can then be specified in the **SPADE** controller with:
+To store provenance in a PostgreSQL database `spade_pg`, modify the value for the key `database` in `cfg/spade.storage.PostgreSQL.config`. `bin/storage/PostgreSQL/manage-service.sh install` will create the database with this name. The database `spade_pg` can then be specified in the **SPADE** controller with:
 
 ```
 -> add storage PostgreSQL database=spade_pg
