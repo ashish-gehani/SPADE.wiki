@@ -4,13 +4,21 @@ Once connected, a client has access to four tools for SPADE control, query, cont
 
 ---
 
-### Connecting over HTTP (Claude Code) ###
+### Requirements ###
 
-Start the **SPADE** server:
+**SPADE** must be started before the MCP server can be used, since the MCP tools operate by controlling and querying a running instance.
 
 ```
 bin/spade start
 ```
+
+See [[Starting and controlling SPADE]] for details on how to start and stop **SPADE**.
+
+---
+
+### Connecting over HTTP (Claude Code) ###
+
+Start the **SPADE** server, as described above.
 
 Start the MCP server in HTTP mode:
 
