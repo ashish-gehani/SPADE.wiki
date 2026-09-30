@@ -58,6 +58,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) a
       "command": "/path/to/spade/bin/spade",
       "args": [
         "mcp",
+        "--",
         "mcp.server.mode=stdio"
       ]
     }
