@@ -29,6 +29,7 @@ Available commands:
        add reporter|storage <class name> <initialization arguments>
        add analyzer|sketch <class name>
        add filter|transformer <class name> position=<number> <initialization arguments>
+       set storage <class name>
        remove reporter|analyzer|storage|sketch <class name>
        remove filter|transformer <position number>
        list reporters|storages|analyzers|filters|sketches|transformers|all
