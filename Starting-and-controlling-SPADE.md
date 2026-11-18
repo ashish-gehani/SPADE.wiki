@@ -1,3 +1,5 @@
+At shutdown, **SPADE** saves its running configuration to `cfg/spade.client.Control.config` and loads it at startup. Before starting **SPADE**, check that the saved commands and arguments are what you intend to run. A saved `add storage` command with `reset=true` can delete existing provenance data.
+
 To start the **SPADE** server, use the following command (in the `SPADE/bin` directory):
 
 ```
@@ -43,7 +45,7 @@ Available commands:
 ---
 
 
-At the outset, no reporters, storage, filters, transformers, or sketches are present. This can be seen with the `list` command:
+If no modules were saved in the startup configuration, the `list` command shows empty lists:
 
 ```
 -> list reporters

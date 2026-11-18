@@ -6,6 +6,8 @@ Adding storage Neo4j... done
 
 The database corresponding to the above command will be stored in `lib/neo4j-community-4.1.1/spade.graph/` within **SPADE**'s top-level directory.
 
+Reset is disabled by default. Before starting **SPADE**, check `cfg/spade.client.Control.config`. A saved `add storage` command with `reset=true` can override the default and delete existing provenance data.
+
 ---
 
 Storage can be added and removed while the **SPADE** server is running. For example, this will cause the server to stop sending provenance records to the Neo4j database:

@@ -49,6 +49,9 @@ database=spadedb
 username=spade
 password=12345
 buffer=1000
+# WARNING: Enabling reset can delete existing provenance data at startup.
+# Before starting SPADE, check cfg/spade.client.Control.config. A saved
+# reset option in an add storage command can override this setting.
 reset=false
 secondaryIndexes=false
 fetch=100
@@ -86,6 +89,8 @@ Adding storage Quickstep... done
 ```
 
 This will connect the **SPADE** Kernel to the Quickstep database specified in the configuration file `cfg/spade.storage.Quickstep.config`. In particular, the database needs to be running on the host `serverIP` at port `serverPort` specified.
+
+Reset is disabled by default. Before starting **SPADE**, check `cfg/spade.client.Control.config`. A saved `add storage` command with `reset=true` can override the default and delete existing provenance data.
 
 The following command will cause **SPADE** to stop sending provenance records to the Quickstep database:
 
