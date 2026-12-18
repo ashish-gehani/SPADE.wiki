@@ -114,4 +114,29 @@ This transformer composes several others in a specific order. It can be used to 
 
 ---
 
+### ContainerLabels
+
+> **Branch:** Available in the `prov-query` branch of [SPADE](https://github.com/ashish-gehani/SPADE).
+
+A container at runtime is the set of processes in one PID namespace<sup>2</sup>. When the Audit reporter runs with `namespaces=true` (which requires its kernel module), process vertices carry their PID namespace, and this transformer labels the processes of each container with a `container_id` annotation. The result is a copy of the whole input graph, with the label added to the vertices it identifies:
+
+```
+    $labeled = $base.transform(ContainerLabels, '')
+    $all = $labeled.getVertex(container_id like '%')
+    $one = $labeled.getVertex(container_id = '4026532270:1700000000.123:7012')
+    $boundary = $labeled.getLineage($one, 1, 'both')
+```
+
+A container starts with the recorded creation of its first process in a new PID namespace (by `unshare` or `clone` with `CLONE_NEWPID`). Because the kernel reuses a namespace ID once the namespace is gone, a container is a namespace ID from one recorded start to the next start of that ID. Its `container_id` is the namespace ID, then the `time` and `event id` of that creation edge, so `$labeled.getEdge("event id" = '7012')` finds the start. In the query above, `'4026532270:1700000000.123:7012'` is a placeholder example of such a `container_id` (PID namespace `4026532270`, creation timestamp `1700000000.123`, event ID `7012`) used to select one container's vertices and inspect its immediate lineage boundary.
+
+A process is labeled when it is that first process, or was created into the container by one of its processes, by the process that started it, or by one that had joined its namespace (as `docker exec` does). Processes of containers whose start is not in the input, processes not linked to a start, host processes, and what joins a namespace ID after the exit of its container's first process are left unlabeled; nested containers get their own label. Events missing from the input leave processes unlabeled and, in rare cases that the class comment lists, can give a wrong label: for example, if a container's start is missing, a process that joins it can get the label of the container that had its ID before.
+
+A `network socket` with a `net namespace`, and a System V message queue or shared memory with an `ipc namespace`, gets a container's label when every process connected to it has that label and the artifact's namespace. Shared or ambiguous artifacts, and files, are left unlabeled.
+
+The host's PID namespace is the kernel's `PROC_PID_INIT_INO` (4026531836); `hostPidNamespace=<id>` in the initialization argument sets another. Within QuickGrail, the labeled copy is added to the storage, so `$base` grows by the labeled vertices and their edges.
+
+---
+
 <sup>1</sup><sub></sub>Kyu Hyung Lee, Xiangyu Zhang, and Dongyan Xu, High accuracy attack provenance via binary-based execution partition, 20th Network and Distributed System Security Symposium, 2013.
+
+<sup>2</sup><sub></sub>Xutong Chen, Hassaan Irshad, Yan Chen, Ashish Gehani, and Vinod Yegneswaran, CLARION: Sound and Clear Provenance Tracking for Microservice Deployments, 30th USENIX Security Symposium, 2021.
