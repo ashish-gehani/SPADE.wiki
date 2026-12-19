@@ -40,6 +40,7 @@
     * [[Using sanitization|Provenance-Privacy#sanitization]]
     * [[Using attribute-based encryption|Provenance-Privacy#encryption]]
     * [[Using differential privacy|Provenance-Privacy#differential-privacy]]
+  * [[MCP interface|MCP Interface]]
 * Miscellaneous
   * [[External Dependencies|Dependencies]]
   * [[ProvBench Traces|ProvBench Traces]]
